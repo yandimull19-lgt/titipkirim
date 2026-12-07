@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/pembayaran', [TitipanController::class, 'payments'])->name('titipan.payments');
     Route::patch('/titipan/{titipan}/bayar', [TitipanController::class, 'pay'])->name('titipan.pay');
     Route::get('/riwayat-titipan', [TitipanController::class, 'index'])->name('titipan.index');
+    Route::patch('/titipan/{titipan}/nilai', [TitipanController::class, 'rate'])->name('titipan.rate');
 
     // 11-14. Fitur Traveler
     Route::get('/perjalanan/buat', [PerjalananController::class, 'create'])->name('perjalanan.create');
@@ -53,4 +54,29 @@ Route::middleware('auth')->group(function () {
         Route::get('/titipan', [AdminController::class, 'shipments'])->name('shipments');
         Route::get('/transaksi', [AdminController::class, 'transactions'])->name('transactions');
     });
+
+    // 20. Fitur Tambahan Ekosistem (Asuransi, Kurir Lokal & Customer Service)
+    Route::get('/asuransi-kurir', function () {
+        return back()->with('success', 'Layanan Proteksi Asuransi & Kurir Lokal aktif untuk setiap pengiriman antarkota.');
+    })->name('ekosistem.asuransi');
+
+    Route::get('/customer-service', function () {
+        return back()->with('success', 'Customer Service TitipKirim (Kelompok 6) siap membantu 24/7 via WhatsApp & Live Chat.');
+    })->name('ekosistem.cs');
 });
+
+// In-App Live Chat (Ala Shopee)
+Route::middleware('auth')->group(function () {
+    Route::get('/chat/rooms', [\App\Http\Controllers\ChatController::class, 'rooms'])->name('chat.rooms');
+    Route::get('/chat/{titipan}/messages', [\App\Http\Controllers\ChatController::class, 'messages'])->name('chat.messages');
+    Route::post('/chat/{titipan}/send', [\App\Http\Controllers\ChatController::class, 'send'])->name('chat.send');
+    Route::put('/chat/message/{pesan}', [\App\Http\Controllers\ChatController::class, 'update'])->name('chat.update');
+    Route::delete('/chat/message/{pesan}', [\App\Http\Controllers\ChatController::class, 'destroy'])->name('chat.destroy');
+});
+
+// Portal Penerima (Tanpa Login: Lacak & Chat Langsung ke Admin, Kurir & Pengirim)
+Route::get('/portal-penerima', [\App\Http\Controllers\ChatController::class, 'portalPenerima'])->name('portal.penerima');
+Route::get('/chat/{titipan}/messages', [\App\Http\Controllers\ChatController::class, 'messages'])->name('chat.messages.public');
+Route::post('/chat/{titipan}/send', [\App\Http\Controllers\ChatController::class, 'send'])->name('chat.send.public');
+Route::put('/chat/message/{pesan}', [\App\Http\Controllers\ChatController::class, 'update'])->name('chat.update.public');
+Route::delete('/chat/message/{pesan}', [\App\Http\Controllers\ChatController::class, 'destroy'])->name('chat.destroy.public');

@@ -2,146 +2,198 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Titipan;
 use App\Models\Perjalanan;
+use App\Models\Titipan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TitipanController extends Controller
 {
+        private function sinkronStatusOtomatis($titipans): void
+    {
+        foreach ($titipans as $t) {
+            if (in_array($t->status, ['ditolak', 'dibatalkan', 'selesai'])) {
+                continue;
+            }
+            $tgl = $t->perjalanan->tanggal_berangkat ?? null;
+            if (!$tgl) continue;
+
+            $jam = !empty($t->perjalanan->jam_berangkat)
+                ? \Carbon\Carbon::parse($t->perjalanan->jam_berangkat)->format('H:i')
+                : '08:00';
+            $berangkat = \Carbon\Carbon::parse(\Carbon\Carbon::parse($tgl)->format('Y-m-d') . ' ' . $jam);
+
+            $statusBaru = match(true) {
+                now()->greaterThanOrEqualTo($berangkat->copy()->addHours(3)) => 'selesai',
+                now()->greaterThanOrEqualTo($berangkat) => 'dalam_perjalanan',
+                now()->greaterThanOrEqualTo($berangkat->copy()->subMinutes(45)) => 'dijemput',
+                now()->greaterThanOrEqualTo($berangkat->copy()->subHours(2)) => 'diterima',
+                default => 'menunggu',
+            };
+
+            $urutan = ['menunggu' => 1, 'diterima' => 2, 'dijemput' => 3, 'dalam_perjalanan' => 4, 'selesai' => 5];
+            if (($urutan[$statusBaru] ?? 1) > ($urutan[$t->status] ?? 1)) {
+                $t->update(['status' => $statusBaru]);
+            }
+        }
+    }
+
     public function index()
     {
-        $titipans = Titipan::with(['perjalanan.traveler', 'pengirim'])
-            ->where('pengirim_id', auth()->id())
-            ->latest()
-            ->paginate(10);
+        $user = Auth::user();
 
+        if ($user->role === 'admin') {
+            $titipans = Titipan::with(['perjalanan.traveler', 'pengirim'])
+                ->latest()
+                ->paginate(10);
+        } else {
+            $titipans = Titipan::with(['perjalanan.traveler'])
+                ->where('pengirim_id', $user->id)
+                ->latest()
+                ->paginate(10);
+        }
+
+        $this->sinkronStatusOtomatis($titipans);
         return view('titipan.index', compact('titipans'));
-    }
-
-    public function tracking()
-    {
-        $titipans = Titipan::with(['perjalanan.traveler'])
-            ->where('pengirim_id', auth()->id())
-            ->latest()
-            ->get();
-
-        return view('titipan.tracking', compact('titipans'));
-    }
-
-    public function payments()
-    {
-        $titipans = Titipan::with(['perjalanan.traveler'])
-            ->where('pengirim_id', auth()->id())
-            ->latest()
-            ->paginate(10);
-
-        $totalBelumBayar = Titipan::where('pengirim_id', auth()->id())
-            ->where('status', 'diterima')
-            ->where('status_pembayaran', 'belum_bayar')
-            ->sum('biaya_titip');
-
-        $totalSudahBayar = Titipan::where('pengirim_id', auth()->id())
-            ->where('status_pembayaran', 'dibayar')
-            ->sum('biaya_titip');
-
-        return view('titipan.payments', compact('titipans', 'totalBelumBayar', 'totalSudahBayar'));
     }
 
     public function create(Perjalanan $perjalanan)
     {
-        abort_unless($perjalanan->status === 'tersedia', 404);
-        abort_unless($perjalanan->user_id !== auth()->id(), 403);
-
         return view('titipan.create', compact('perjalanan'));
     }
 
     public function store(Request $request, Perjalanan $perjalanan)
     {
-        abort_unless($perjalanan->status === 'tersedia', 404);
-        abort_unless($perjalanan->user_id !== auth()->id(), 403);
-
-        $data = $request->validate([
-            'nama_barang' => 'required|string|max:150',
-            'deskripsi_barang' => 'nullable|string|max:1000',
-            'berat_kg' => 'required|numeric|min:0.1',
-            'nama_penerima' => 'required|string|max:100',
-            'no_hp_penerima' => 'required|string|max:25',
-            'alamat_penerima' => 'required|string|max:1000',
-            'biaya_titip' => 'required|numeric|min:0',
+        $validated = $request->validate([
+            'nama_barang'     => 'required|string|max:255',
+            'berat_kg'        => 'required|numeric|min:0.1',
+            'nama_penerima'   => 'required|string|max:255',
+            'no_hp_penerima'  => 'nullable|string|max:30',
+            'alamat_penerima' => 'nullable|string|max:500',
+            'catatan'         => 'nullable|string|max:500',
+            'foto_barang'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        if ($data['berat_kg'] > $perjalanan->kapasitas_kg) {
-            return back()->withErrors(['berat_kg' => 'Berat melebihi kapasitas perjalanan.'])->withInput();
+        $fotoPath = null;
+        if ($request->hasFile('foto_barang')) {
+            $fotoPath = $request->file('foto_barang')->store('barang-titipan', 'public');
         }
 
-        $data['perjalanan_id'] = $perjalanan->id;
-        $data['pengirim_id'] = auth()->id();
+        $tarifPerKg = $perjalanan->tarif_per_kg ?? $perjalanan->harga_per_kg ?? 10000;
+        $biayaTitip = $validated['berat_kg'] * $tarifPerKg;
 
-        Titipan::create($data);
+        Titipan::create([
+            'perjalanan_id'     => $perjalanan->id,
+            'pengirim_id'       => Auth::id(),
+            'nama_barang'       => $validated['nama_barang'],
+            'berat_kg'          => $validated['berat_kg'],
+            'nama_penerima'     => $validated['nama_penerima'],
+            'no_hp_penerima'    => $validated['no_hp_penerima'] ?? null,
+            'alamat_penerima'   => $validated['alamat_penerima'] ?? null,
+            'catatan'           => $validated['catatan'] ?? $request->input('deskripsi_barang'),
+            'foto_barang'       => $fotoPath,
+            'biaya_titip'       => $biayaTitip,
+            'status'            => 'menunggu',
+            'status_pembayaran' => 'belum_bayar',
+        ]);
 
-        return redirect()->route('titipan.tracking')
-            ->with('success', 'Permintaan titipan berhasil dikirim! Pantau statusnya di sini.');
+        return redirect()->route('titipan.index')->with('success', 'Pengajuan titipan barang berhasil dikirim.');
+    }
+
+    public function tracking()
+    {
+        $user = Auth::user();
+
+        $query = Titipan::with(['perjalanan.traveler', 'pengirim'])->latest();
+
+        if ($user->role !== 'admin') {
+            $query->where('pengirim_id', $user->id);
+        }
+
+        $titipans = $query->get();
+
+        $this->sinkronStatusOtomatis($titipans);
+        return view('titipan.tracking', compact('titipans'));
+    }
+
+    public function payments()
+    {
+        $user = Auth::user();
+
+        $query = Titipan::with(['perjalanan.traveler', 'pengirim'])->latest();
+
+        if ($user->role !== 'admin') {
+            $query->where('pengirim_id', $user->id);
+        }
+
+        $titipans = $query->get();
+
+        return view('titipan.payments', compact('titipans'));
+    }
+
+    public function pay(Request $request, Titipan $titipan)
+    {
+        $titipan->update([
+            'status_pembayaran' => 'dibayar',
+            'metode_pembayaran' => $request->input('metode_pembayaran', 'DANA'),
+        ]);
+
+        return back()->with('success', 'Pembayaran via ' . ($request->input('metode_pembayaran', 'DANA')) . ' berhasil dikonfirmasi.');
+    }
+
+    public function rate(Request $request, Titipan $titipan)
+    {
+        $validated = $request->validate([
+            'rating' => 'required|integer|min:1|max:5',
+            'ulasan' => 'nullable|string|max:500',
+        ]);
+
+        $titipan->update([
+            'rating' => $validated['rating'],
+            'ulasan' => $validated['ulasan'] ?? null,
+        ]);
+
+        return back()->with('success', 'Terima kasih! Penilaian bintang ' . $validated['rating'] . ' untuk traveler berhasil disimpan.');
     }
 
     public function incoming()
     {
+        $user = Auth::user();
+
         $titipans = Titipan::with(['perjalanan', 'pengirim'])
-            ->whereHas('perjalanan', fn ($q) => $q->where('user_id', auth()->id()))
+            ->whereHas('perjalanan', function ($q) use ($user) {
+                $q->where('traveler_id', $user->id);
+            })
             ->latest()
-            ->paginate(10);
+            ->get();
 
         return view('titipan.incoming', compact('titipans'));
     }
 
     public function deliveryUpdates()
     {
+        $user = Auth::user();
+
         $titipans = Titipan::with(['perjalanan', 'pengirim'])
-            ->whereHas('perjalanan', fn ($q) => $q->where('user_id', auth()->id()))
-            ->whereIn('status', ['diterima', 'dijemput', 'dalam_perjalanan', 'selesai'])
+            ->whereHas('perjalanan', function ($q) use ($user) {
+                $q->where('traveler_id', $user->id);
+            })
             ->latest()
-            ->paginate(10);
+            ->get();
 
         return view('titipan.updates', compact('titipans'));
     }
 
     public function updateStatus(Request $request, Titipan $titipan)
     {
-        $isTraveler = $titipan->perjalanan->user_id === auth()->id();
-        abort_unless($isTraveler, 403);
-
-        $data = $request->validate([
-            'status' => 'required|in:diterima,ditolak,dijemput,dalam_perjalanan,selesai',
-        ]);
-
-        $allowed = [
-            'menunggu' => ['diterima', 'ditolak'],
-            'diterima' => ['dijemput'],
-            'dijemput' => ['dalam_perjalanan'],
-            'dalam_perjalanan' => ['selesai'],
-        ];
-
-        abort_unless(in_array($data['status'], $allowed[$titipan->status] ?? []), 422);
-
-        $titipan->update(['status' => $data['status']]);
-
-        return back()->with('success', 'Status pengiriman berhasil diperbarui.');
-    }
-
-    public function pay(Request $request, Titipan $titipan)
-    {
-        abort_unless($titipan->pengirim_id === auth()->id(), 403);
-        abort_unless($titipan->status === 'diterima', 422);
-
-        $data = $request->validate([
-            'metode_pembayaran' => 'required|string|max:50',
+        $request->validate([
+            'status' => 'required|string|max:50',
         ]);
 
         $titipan->update([
-            'status_pembayaran' => 'dibayar',
-            'metode_pembayaran' => $data['metode_pembayaran'],
-            'tanggal_bayar' => now(),
+            'status' => $request->status,
         ]);
 
-        return back()->with('success', 'Pembayaran berhasil dicatat.');
+        return back()->with('success', 'Status pengiriman berhasil diperbarui.');
     }
 }

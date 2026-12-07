@@ -1,66 +1,185 @@
 @extends('layouts.app')
-@section('title', 'Cari Perjalanan')
-@section('heading', 'Cari Perjalanan')
+
+@section('title', 'Cari Rute Traveler')
 
 @section('content')
-<div class="card">
-    <form method="GET" action="{{ route('perjalanan.index') }}">
-        <div class="grid-3">
-            <div>
-                <label>Kota Asal</label>
-                <input name="kota_asal" value="{{ request('kota_asal') }}" placeholder="Contoh: Batusangkar">
-            </div>
-            <div>
-                <label>Kota Tujuan</label>
-                <input name="kota_tujuan" value="{{ request('kota_tujuan') }}" placeholder="Contoh: Padang">
-            </div>
-            <div>
-                <label>Tanggal Berangkat</label>
-                <input type="date" name="tanggal_berangkat" value="{{ request('tanggal_berangkat') }}">
+<!-- Header Halaman -->
+<div class="rounded-3xl bg-gradient-to-r from-[#0F388A] via-[#1D56C9] to-[#4A89F3] p-6 md:p-7 text-white relative overflow-hidden shadow-lg shadow-blue-900/15 mb-6">
+    <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold text-blue-100 mb-2">
+                <span>🧭</span> Jadwal Perjalanan Aktif
+            </span>
+            <h1 class="text-2xl font-extrabold tracking-tight">Cari Rute Traveler</h1>
+            <p class="text-xs md:text-sm text-blue-100 mt-1">
+                Temukan traveler terpercaya sesuai rute kota tujuan dan jadwal keberangkatanmu.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+            <a href="{{ url('/perjalanan-saya') }}"
+               class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs backdrop-blur-sm transition inline-flex items-center gap-2">
+                <span>📋</span>
+                <span>Perjalanan Saya</span>
+            </a>
+
+            @if(Route::has('perjalanan.create'))
+            <a href="{{ route('perjalanan.create') }}"
+               class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs shadow-md transition inline-flex items-center gap-2">
+                <span>+</span>
+                <span>Buka Jadwal Perjalanan</span>
+            </a>
+            @endif
+        </div>
+    </div>
+</div>
+
+<!-- Kartu Form Filter Pencarian -->
+<div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-sm mb-6">
+    <form method="GET" action="{{ route('perjalanan.index') }}" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <!-- Kota Asal -->
+        <div class="md:col-span-3">
+            <label for="kota_asal" class="block text-xs font-bold text-slate-700 mb-1.5">Kota Asal</label>
+            <div class="relative">
+                <span class="absolute inset-y-0 left-3.5 flex items-center text-blue-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+                </span>
+                <input type="text" id="kota_asal" name="kota_asal" value="{{ request('kota_asal') }}"
+                       placeholder="Contoh: Batusangkar"
+                       class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
             </div>
         </div>
-        <div class="actions">
-            <button type="submit" class="btn">Cari Rute</button>
-            <a href="{{ route('perjalanan.index') }}" class="btn light">Reset Filter</a>
+
+        <!-- Kota Tujuan -->
+        <div class="md:col-span-3">
+            <label for="kota_tujuan" class="block text-xs font-bold text-slate-700 mb-1.5">Kota Tujuan</label>
+            <div class="relative">
+                <span class="absolute inset-y-0 left-3.5 flex items-center text-rose-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </span>
+                <input type="text" id="kota_tujuan" name="kota_tujuan" value="{{ request('kota_tujuan') }}"
+                       placeholder="Contoh: Padang"
+                       class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+            </div>
+        </div>
+
+        <!-- Tanggal Berangkat -->
+        <div class="md:col-span-3">
+            <label for="tanggal_berangkat" class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Berangkat</label>
+            <input type="date" id="tanggal_berangkat" name="tanggal_berangkat" value="{{ request('tanggal_berangkat') }}"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="md:col-span-3 flex items-center gap-2">
+            <button type="submit"
+                    class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm shadow-blue-600/25 transition flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span>Cari Rute</span>
+            </button>
+            <a href="{{ route('perjalanan.index') }}"
+               class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition">
+                Reset
+            </a>
         </div>
     </form>
 </div>
 
-<div class="card">
-    <table>
-        <thead>
-            <tr>
-                <th>Rute Perjalanan</th>
-                <th>Tanggal & Jam</th>
-                <th>Traveler</th>
-                <th>Transportasi</th>
-                <th>Kapasitas</th>
-                <th>Tarif/kg</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($perjalanans as $item)
-                <tr>
-                    <td><strong>{{ $item->kota_asal }} &rarr; {{ $item->kota_tujuan }}</strong></td>
-                    <td>{{ $item->tanggal_berangkat->format('d-m-Y') }} {{ $item->jam_berangkat }}</td>
-                    <td>{{ $item->traveler->name }}</td>
-                    <td>{{ $item->jenis_transportasi }}</td>
-                    <td>{{ $item->kapasitas_kg }} kg</td>
-                    <td>Rp {{ number_format($item->tarif_per_kg, 0, ',', '.') }}</td>
-                    <td>
-                        @if($item->user_id !== auth()->id())
-                            <a class="btn sm" href="{{ route('titipan.create', $item) }}">Titip Barang</a>
-                        @else
-                            <span class="badge">Perjalanan Anda</span>
-                        @endif
-                    </td>
+<!-- Kartu Tabel Daftar Rute Perjalanan -->
+<div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-sm">
+    <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            </span>
+            <h2 class="text-base font-bold text-slate-800">Daftar Rute Perjalanan Tersedia</h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">
+            Menampilkan {{ $perjalanans->count() ?? 0 }} rute
+        </span>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-slate-100 bg-slate-50/70 text-[11px] uppercase tracking-wider font-bold text-slate-500">
+                    <th class="py-3.5 px-4 rounded-tl-xl">Rute Perjalanan</th>
+                    <th class="py-3.5 px-4">Tanggal & Jam</th>
+                    <th class="py-3.5 px-4">Traveler</th>
+                    <th class="py-3.5 px-4">Transportasi</th>
+                    <th class="py-3.5 px-4">Kapasitas</th>
+                    <th class="py-3.5 px-4">Tarif/kg</th>
+                    <th class="py-3.5 px-4 text-right rounded-tr-xl">Aksi</th>
                 </tr>
-            @empty
-                <tr><td colspan="7">Tidak ditemukan perjalanan yang sesuai.</td></tr>
-            @endforelse
-        </tbody>
-    </table>
-    <div style="margin-top: 14px;">{{ $perjalanans->links() }}</div>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+                @forelse($perjalanans as $perjalanan)
+                    <tr class="hover:bg-blue-50/40 transition">
+                        <td class="py-4 px-4 font-bold text-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span>{{ $perjalanan->kota_asal }}</span>
+                                <span class="text-blue-500 font-extrabold">→</span>
+                                <span>{{ $perjalanan->kota_tujuan }}</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 text-slate-600">
+                            <div class="font-semibold text-slate-800">
+                                {{ \Carbon\Carbon::parse($perjalanan->tanggal_berangkat)->translatedFormat('d M Y') }}
+                            </div>
+                            <div class="text-[11px] text-slate-400">
+                                Pukul {{ $perjalanan->jam_berangkat ?? '08:00' }} WIB
+                            </div>
+                        </td>
+                        <td class="py-4 px-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-[11px] flex items-center justify-center">
+                                    {{ strtoupper(substr($perjalanan->traveler->name ?? $perjalanan->user->name ?? 'T', 0, 1)) }}
+                                </div>
+                                <span class="font-semibold text-slate-800">{{ $perjalanan->traveler->name ?? $perjalanan->user->name ?? 'Traveler' }}</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
+                                {{ $perjalanan->jenis_transportasi ?? $perjalanan->transportasi ?? 'Mobil / Travel' }}
+                            </span>
+                        </td>
+                        <td class="py-4 px-4">
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold">
+                                {{ $perjalanan->kapasitas_kg ?? $perjalanan->kapasitas_tersedia ?? 10 }} kg
+                            </span>
+                        </td>
+                        <td class="py-4 px-4 font-bold text-blue-600">
+                            Rp {{ number_format($perjalanan->tarif_per_kg ?? $perjalanan->harga_per_kg ?? 10000, 0, ',', '.') }}
+                        </td>
+                        <td class="py-4 px-4 text-right">
+                            @if(Route::has('titipan.create'))
+                                <a href="{{ route('titipan.create', $perjalanan->id) }}"
+                                   class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-sm transition">
+                                    <span>Titip Barang</span>
+                                    <span>→</span>
+                                </a>
+                            @else
+                                <span class="text-slate-400">-</span>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="7" class="py-12 px-4 text-center">
+                            <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <p class="text-sm font-bold text-slate-700">Tidak ditemukan perjalanan yang sesuai</p>
+                                <p class="text-xs text-slate-400 mt-1">
+                                    Coba ubah kata kunci kota asal/tujuan atau klik tombol Reset untuk melihat semua jadwal.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
 @endsection

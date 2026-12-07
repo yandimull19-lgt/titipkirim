@@ -67,14 +67,14 @@ class PerjalananController extends Controller
 
     public function edit(Perjalanan $perjalanan)
     {
-        abort_unless($perjalanan->user_id === auth()->id(), 403);
+        abort_unless($perjalanan->user_id === auth()->id() || auth()->user()->role === 'admin', 403);
 
         return view('perjalanan.edit', compact('perjalanan'));
     }
 
     public function update(Request $request, Perjalanan $perjalanan)
     {
-        abort_unless($perjalanan->user_id === auth()->id(), 403);
+        abort_unless($perjalanan->user_id === auth()->id() || auth()->user()->role === 'admin', 403);
 
         $data = $request->validate([
             'kota_asal' => 'required|string|max:100',
@@ -96,7 +96,7 @@ class PerjalananController extends Controller
 
     public function destroy(Perjalanan $perjalanan)
     {
-        abort_unless($perjalanan->user_id === auth()->id(), 403);
+        abort_unless($perjalanan->user_id === auth()->id() || auth()->user()->role === 'admin', 403);
         $perjalanan->delete();
 
         return redirect()->route('perjalanan.mine')

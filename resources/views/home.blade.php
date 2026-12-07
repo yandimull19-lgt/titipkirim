@@ -4,101 +4,138 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TitipKirim - Titip Barang Lewat Perjalanan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --green: #285943;
-            --green2: #3f7659;
-            --cream: #f6f2e8;
-            --ink: #26352d;
-            --muted: #5c6b62;
-            --line: #e2e4da;
-        }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: Arial, sans-serif; background: var(--cream); color: var(--ink); }
-        header { background: #fff; border-bottom: 1px solid var(--line); padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; }
-        .brand { font-size: 24px; font-weight: 800; color: var(--green); text-decoration: none; }
-        .nav-btns { display: flex; gap: 10px; }
-        .btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
-        .btn:hover { background: var(--green2); }
-        .btn.light { background: #eaf1eb; color: var(--green); }
-        .hero { padding: 70px 8% 55px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
-        .hero h1 { font-size: 40px; line-height: 1.2; margin: 0 0 16px; color: var(--green); }
-        .hero p { font-size: 16px; line-height: 1.6; color: var(--muted); margin: 0 0 26px; }
-        .hero-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: 0 8px 24px #26352d0d; }
-        .section { padding: 50px 8%; }
-        .section h2 { text-align: center; font-size: 28px; color: var(--green); margin: 0 0 10px; }
-        .section p.sub { text-align: center; color: var(--muted); margin: 0 0 34px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-        .step-num { display: inline-block; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; margin-bottom: 12px; }
-        footer { text-align: center; padding: 26px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); background: #fff; margin-top: 40px; }
-        @media (max-width: 820px) {
-            .hero { grid-template-columns: 1fr; padding-top: 40px; }
-            .grid-3 { grid-template-columns: 1fr; }
-        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body>
-    <header>
-        <a href="{{ route('home') }}" class="brand">TitipKirim</a>
-        <div class="nav-btns">
-            @auth
-                <a href="{{ route('dashboard') }}" class="btn">Ke Dashboard</a>
-            @else
-                <a href="{{ route('login') }}" class="btn light">Masuk</a>
-                <a href="{{ route('register') }}" class="btn">Daftar Sekarang</a>
-            @endauth
-        </div>
-    </header>
+<body class="min-h-screen bg-[#F3F6FB] text-slate-800 flex flex-col">
 
-    <section class="hero">
-        <div>
-            <h1>Kirim Barang Lebih Cepat Lewat Perjalanan Traveler Terpercaya</h1>
-            <p>TitipKirim menghubungkan pengirim barang antarkota dengan traveler yang memiliki ruang bagasi kosong. Hemat biaya, aman, dan terpantau dari penjemputan hingga tiba di tujuan.</p>
-            <div class="nav-btns">
+    <!-- Navbar -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/70 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-sm flex items-center justify-center shadow-sm">
+                    📦
+                </div>
+                <div>
+                    <span class="font-extrabold text-base tracking-tight text-[#0F2C67] block leading-none">
+                        TITIPKIRIM
+                    </span>
+                    <span class="text-[10px] font-medium text-slate-400 hidden sm:block">
+                        Sistem Informasi Penitipan & Logistik Perjalanan
+                    </span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2.5">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn">Buka Dashboard Saya</a>
+                    <a href="{{ route('dashboard') }}"
+                       class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+                        Ke Dashboard →
+                    </a>
                 @else
-                    <a href="{{ route('register') }}" class="btn">Mulai Kirim / Jadi Traveler</a>
-                    <a href="{{ route('login') }}" class="btn light">Sudah Punya Akun</a>
+                    <a href="{{ route('login') }}"
+                       class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                        Masuk
+                    </a>
+                    <a href="{{ route('register') }}"
+                       class="px-4 py-2 rounded-xl bg-[#0F388A] hover:bg-[#1D56C9] text-white text-xs font-bold shadow-sm shadow-blue-900/15 transition">
+                        Daftar Sekarang
+                    </a>
                 @endauth
             </div>
         </div>
-        <div class="hero-card">
-            <h3 style="margin-top: 0; color: var(--green);">Kenapa Memilih TitipKirim?</h3>
-            <ul style="line-height: 1.9; color: var(--ink); padding-left: 20px; margin-bottom: 0;">
-                <li><strong>Rute Fleksibel:</strong> Jadwal keberangkatan setiap hari antarkota.</li>
-                <li><strong>Tarif Transparan:</strong> Biaya dihitung jelas per kilogram barang.</li>
-                <li><strong>Pelacakan Real-Time:</strong> Status barang terpantau dari dijemput sampai selesai.</li>
-                <li><strong>Penghasilan Tambahan:</strong> Traveler bisa memanfaatkan sisa kapasitas bagasi.</li>
-            </ul>
-        </div>
-    </section>
+    </header>
 
-    <section class="section">
-        <h2>Cara Kerja TitipKirim</h2>
-        <p class="sub">Tiga langkah mudah untuk mengirim maupun membawa titipan barang</p>
-        <div class="grid-3">
-            <div class="card">
-                <div class="step-num">1</div>
-                <h3 style="margin: 0 0 8px;">Cari Rute Perjalanan</h3>
-                <p style="margin: 0; color: var(--muted); line-height: 1.6;">Pengirim mencari jadwal traveler berdasarkan kota asal, kota tujuan, dan tanggal keberangkatan.</p>
-            </div>
-            <div class="card">
-                <div class="step-num">2</div>
-                <h3 style="margin: 0 0 8px;">Ajukan & Bayar Titipan</h3>
-                <p style="margin: 0; color: var(--muted); line-height: 1.6;">Isi detail barang, berat, serta data penerima. Setelah disetujui traveler, lakukan pembayaran.</p>
-            </div>
-            <div class="card">
-                <div class="step-num">3</div>
-                <h3 style="margin: 0 0 8px;">Pantau Hingga Selesai</h3>
-                <p style="margin: 0; color: var(--muted); line-height: 1.6;">Traveler memperbarui status pengiriman mulai dari dijemput, dalam perjalanan, hingga diterima.</p>
-            </div>
-        </div>
-    </section>
+    <!-- Hero Section -->
+    <section class="py-12 md:py-16">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
-    <footer>
-        &copy; {{ date('Y') }} TitipKirim — Platform Titip Barang Lewat Perjalanan
-    </footer>
-</body>
-</html>
+                <!-- Kolom Kiri -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/80 text-[#0F388A] text-xs font-bold">
+                        <span>🚀</span>
+                        <span>Solusi Kirim Paket Antarkota Lebih Hemat & Terpantau</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B2358] leading-[1.18] tracking-tight">
+                        Kirim Barang Lebih Cepat Lewat Perjalanan Traveler Terpercaya
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                        TitipKirim menghubungkan pengirim barang antarkota dengan traveler yang memiliki ruang bagasi kosong. Hemat biaya, aman, dan terpantau dari penjemputan hingga tiba di tujuan.
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        @auth
+                            <a href="{{ route('dashboard') }}"
+                               class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-600/25 transition">
+                                Buka Dashboard Saya →
+                            </a>
+                        @else
+                            <a href="{{ route('register') }}"
+                               class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#0F388A] to-[#1D56C9] hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-900/20 transition">
+                                Mulai Kirim / Jadi Traveler →
+                            </a>
+                            <a href="{{ route('login') }}"
+                               class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold shadow-sm transition">
+                                Sudah Punya Akun
+                            </a>
+                        @endauth
+                    </div>
+
+                    <!-- Highlight Ringkas -->
+                    <div class="pt-4 grid grid-cols-3 gap-4 max-w-md border-t border-slate-200/80">
+                        <div>
+                            <p class="text-base sm:text-lg font-extrabold text-[#0F388A]">Antarkota</p>
+                            <p class="text-[11px] text-slate-500">Rute fleksibel harian</p>
+                        </div>
+                        <div>
+                            <p class="text-base sm:text-lg font-extrabold text-blue-600">Transparan</p>
+                            <p class="text-[11px] text-slate-500">Tarif jelas per kg</p>
+                        </div>
+                        <div>
+                            <p class="text-base sm:text-lg font-extrabold text-emerald-600">5 Tahap</p>
+                            <p class="text-[11px] text-slate-500">Pelacakan real-time</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Keunggulan -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-xl shadow-blue-950/5">
+                        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0F388A] to-[#2563EB] text-white flex items-center justify-center text-base shadow-sm">
+                                ✨
+                            </div>
+                            <div>
+                                <h2 class="text-base font-extrabold text-slate-800">Kenapa Memilih TitipKirim?</h2>
+                                <p class="text-[11px] text-slate-400">Keuntungan untuk pengirim maupun traveler</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            <div class="flex items-start gap-3.5 p-3 rounded-2xl bg-slate-50/80 border border-slate-100">
+                                <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-sm shrink-0">🧭</span>
+                                <div>
+                                    <h3 class="text-xs font-extrabold text-slate-800">Rute Fleksibel</h3>
+                                    <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                                        Jadwal keberangkatan setiap hari antarkota.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 p-3 rounded-2xl bg-slate-50/80 border border-slate-100">
+                                <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-sm shrink-0">💰</span>
+                                <div>
+                                    <h3 class="text-xs font-extrabold text-slate-800">Tarif Transparan</h3>
+                                    <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                                        Biaya dihitung jelas per kilogram barang.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 p-3 rounded-2xl bg-slate

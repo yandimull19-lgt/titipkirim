@@ -3,117 +3,484 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') - TitipKirim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --green: #285943;
-            --green2: #3f7659;
-            --cream: #f6f2e8;
-            --white: #fff;
-            --ink: #26352d;
-            --muted: #78847c;
-            --line: #e7e8df;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #EEF3FA;
+            color: #1E293B;
         }
-        * { box-sizing: border-box; }
-        body { margin: 0; background: var(--cream); font-family: Arial, sans-serif; color: var(--ink); }
-        .sidebar { position: fixed; inset: 0 auto 0 0; width: 255px; background: var(--green); padding: 26px 16px; color: white; overflow-y: auto; }
-        .brand { font-size: 23px; font-weight: 800; margin: 0 10px 4px; color: white; text-decoration: none; display: block; }
-        .tagline { font-size: 12px; color: #d7e5d9; margin: 0 10px 26px; }
-        .nav a { display: block; color: #e8f0e9; text-decoration: none; padding: 11px 14px; border-radius: 10px; margin: 4px 0; font-size: 14px; }
-        .nav a:hover, .nav a.active { background: #ffffff24; font-weight: 700; color: #fff; }
-        .nav .section { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #bcd0c1; margin: 20px 12px 6px; }
-        .main { margin-left: 255px; padding: 30px; max-width: 1500px; }
-        .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
-        .top h1 { font-size: 25px; margin: 0; }
-        .user-badge { font-size: 13px; background: white; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink); font-weight: 700; }
-        .card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 18px; box-shadow: 0 4px 16px #26352d0d; }
-        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 18px; }
-        .stat small { color: var(--muted); font-size: 13px; }
-        .stat strong { display: block; font-size: 26px; margin-top: 6px; color: var(--green); }
-        .btn { display: inline-block; background: var(--green); color: white; text-decoration: none; border: 0; border-radius: 9px; padding: 10px 15px; cursor: pointer; font: inherit; font-size: 14px; }
-        .btn:hover { background: var(--green2); }
-        .btn.light { background: #eaf1eb; color: var(--green); }
-        .btn.danger { background: #a94442; }
-        .btn.sm { padding: 7px 11px; font-size: 13px; }
-        input, select, textarea { width: 100%; padding: 11px; border: 1px solid #d9ded8; border-radius: 8px; margin: 6px 0 14px; font: inherit; background: #fff; }
-        label { font-size: 13px; font-weight: 700; display: block; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
-        th { color: var(--muted); font-weight: 700; }
-        .badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #eaf1eb; color: var(--green); }
-        .badge.warn { background: #fdf3dc; color: #8a6212; }
-        .badge.danger { background: #fbeaea; color: #a94442; }
-        .alert { padding: 12px 16px; border-radius: 10px; background: #e5f2e8; color: #285943; margin-bottom: 16px; border: 1px solid #c5e1cc; font-weight: 700; }
-        .error { color: #a94442; font-size: 13px; }
-        .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-        @media (max-width: 850px) {
-            .sidebar { position: static; width: auto; }
-            .main { margin: 0; padding: 16px; }
-            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        .sidebar-navy {
+            background: linear-gradient(180deg, #0A1D42 0%, #0E2A63 55%, #163E8C 100%);
+        }
+        .nav-active {
+            background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%);
+            box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
         }
     </style>
 </head>
-<body>
-    @php $role = auth()->user()->role; @endphp
-    <aside class="sidebar">
-        <a href="{{ route('home') }}" class="brand">TitipKirim</a>
-        <p class="tagline">Titip Barang Lewat Perjalanan</p>
+<body class="min-h-screen flex antialiased">
 
-        <nav class="nav">
-            <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                Dashboard {{ ucfirst($role) }}
-            </a>
+    @php
+        $role = auth()->user()->role ?? 'pengirim';
+    @endphp
 
-            @if($role === 'pengirim')
-                <div class="section">Menu Pengirim</div>
-                <a href="{{ route('perjalanan.index') }}" class="{{ request()->routeIs('perjalanan.index') ? 'active' : '' }}">Cari Perjalanan</a>
-                <a href="{{ route('titipan.tracking') }}" class="{{ request()->routeIs('titipan.tracking') ? 'active' : '' }}">Status & Pelacakan</a>
-                <a href="{{ route('titipan.payments') }}" class="{{ request()->routeIs('titipan.payments') ? 'active' : '' }}">Pembayaran</a>
-                <a href="{{ route('titipan.index') }}" class="{{ request()->routeIs('titipan.index') ? 'active' : '' }}">Riwayat Titipan</a>
-            @elseif($role === 'traveler')
-                <div class="section">Menu Traveler</div>
-                <a href="{{ route('perjalanan.create') }}" class="{{ request()->routeIs('perjalanan.create') ? 'active' : '' }}">Tambah Perjalanan</a>
-                <a href="{{ route('perjalanan.mine') }}" class="{{ request()->routeIs('perjalanan.mine') ? 'active' : '' }}">Perjalanan Saya</a>
-                <a href="{{ route('titipan.incoming') }}" class="{{ request()->routeIs('titipan.incoming') ? 'active' : '' }}">Titipan Masuk</a>
-                <a href="{{ route('titipan.updates') }}" class="{{ request()->routeIs('titipan.updates') ? 'active' : '' }}">Update Pengiriman</a>
-            @elseif($role === 'admin')
-                <div class="section">Pengelolaan Admin</div>
-                <a href="{{ route('admin.users') }}" class="{{ request()->routeIs('admin.users') ? 'active' : '' }}">Manajemen Pengguna</a>
-                <a href="{{ route('admin.trips') }}" class="{{ request()->routeIs('admin.trips') ? 'active' : '' }}">Manajemen Perjalanan</a>
-                <a href="{{ route('admin.shipments') }}" class="{{ request()->routeIs('admin.shipments') ? 'active' : '' }}">Manajemen Titipan</a>
-                <a href="{{ route('admin.transactions') }}" class="{{ request()->routeIs('admin.transactions') ? 'active' : '' }}">Laporan Transaksi</a>
-            @endif
+    <!-- Sidebar Kiri (Navy Elegan) -->
+    <aside class="w-64 sidebar-navy text-white flex flex-col justify-between shrink-0 fixed inset-y-0 left-0 z-30 rounded-r-3xl shadow-xl overflow-y-auto">
+        <div class="p-6">
+            <!-- Brand Logo -->
+            <div class="flex flex-col items-center text-center mb-6 pt-2">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/30 mb-3">
+                    <svg class="w-8 h-8 text-[#0A1D42]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-extrabold tracking-wide text-white">TITIPKIRIM</h1>
+                <p class="text-[11px] text-blue-200/80 leading-tight mt-1">Sistem Informasi Penitipan<br>& Logistik Perjalanan</p>
+                <span class="mt-2.5 px-3 py-0.5 rounded-full bg-white/15 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                    Role: {{ $role }}
+                </span>
+            </div>
 
-            <div class="section">Akun</div>
-            <a href="{{ route('home') }}">Halaman Beranda</a>
-            <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit()">Keluar</a>
-            <form id="logout-form" method="POST" action="{{ route('logout') }}">@csrf</form>
-        </nav>
+            <!-- Menu Navigasi Sesuai Role -->
+            <nav class="space-y-1.5 text-sm font-medium">
+                <a href="{{ route('dashboard') }}"
+                   class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('dashboard') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                    <span>Dashboard</span>
+                </a>
+
+                @if($role === 'admin')
+                    <p class="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-blue-300/60">Manajemen Admin</p>
+
+                    <a href="{{ route('admin.users') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('admin.users*') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Kelola Pengguna</span>
+                    </a>
+
+                    <a href="{{ route('admin.trips') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('admin.trips*') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Data Perjalanan</span>
+                    </a>
+
+                    <a href="{{ route('titipan.index') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('titipan.index') || request()->routeIs('admin.shipments*') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Data Titipan</span>
+                    </a>
+
+                    <a href="{{ route('admin.transactions') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('admin.transactions*') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                        <span>Transaksi & Bayar</span>
+                    </a>
+
+                    <a href="{{ route('titipan.tracking') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('titipan.tracking') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        <span>Lacak & Update Status</span>
+                    </a>
+
+                @elseif($role === 'traveler')
+                    <p class="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-blue-300/60">Menu Traveler</p>
+
+                    <a href="{{ route('perjalanan.mine') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('perjalanan.mine') || request()->routeIs('perjalanan.edit') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Perjalanan Saya</span>
+                    </a>
+
+                    <a href="{{ route('perjalanan.create') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('perjalanan.create') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        <span>Buat Jadwal Rute</span>
+                    </a>
+
+                    <a href="{{ route('titipan.incoming') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('titipan.incoming') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
+                        <span>Titipan Masuk</span>
+                    </a>
+
+                    <a href="{{ route('titipan.updates') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('titipan.updates') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        <span>Update Pengiriman</span>
+                    </a>
+
+                @else
+                    <p class="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-blue-300/60">Menu Pengirim</p>
+
+                    <a href="{{ route('perjalanan.index') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('perjalanan.*') || request()->routeIs('titipan.create') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Rute Traveler</span>
+                    </a>
+
+                    <a href="{{ route('titipan.index') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('titipan.index') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Riwayat Titipan</span>
+                    </a>
+
+                    <a href="{{ route('titipan.payments') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('titipan.payments') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                        <span>Pembayaran</span>
+                    </a>
+
+                    <a href="{{ route('titipan.tracking') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition {{ request()->routeIs('titipan.tracking') ? 'nav-active text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        <span>Lacak Barang</span>
+                    </a>
+                @endif
+            </nav>
+        </div>
+
+        <!-- Kartu Aksi Bawah Sesuai Role -->
+        <!-- Tombol Chat Langsung Pojok Kanan Atas (Ala Shopee) -->
+<button type="button" onclick="openShopeeChat()" title="Chat Langsung Pengirim / Traveler / Penerima"
+        class="relative w-10 h-10 rounded-full bg-white hover:bg-blue-50 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-[#0F388A] shadow-xs transition cursor-pointer shrink-0">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+    </svg>
+    <span id="shopeeChatBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
+</button>
+<div class="relative p-5 pt-2">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 relative z-10">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-9 h-9 rounded-full bg-blue-500/30 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-white">Butuh Bantuan?</p>
+                        <p class="text-[10px] text-blue-200">Hubungi Admin TitipKirim</p>
+                    </div>
+                </div>
+                @if($role === 'traveler')
+                    <a href="{{ route('perjalanan.create') }}"
+                       class="w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold flex items-center justify-center gap-1.5 shadow-md transition">
+                        <span>+ Tambah Rute</span>
+                        <span>→</span>
+                    </a>
+                @else
+                    <a href="{{ route('perjalanan.index') }}"
+                       class="w-full py-2 px-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-md transition">
+                        <span>Buat Titipan</span>
+                        <span>→</span>
+                    </a>
+                @endif
+            </div>
+        </div>
     </aside>
 
-    <main class="main">
-        <header class="top">
-            <h1>@yield('heading', 'Dashboard')</h1>
-            <div class="user-badge">{{ auth()->user()->name }} • {{ ucfirst($role) }}</div>
+    <!-- Area Konten Utama -->
+    <div class="flex-1 ml-64 flex flex-col min-h-screen">
+        <!-- Top Bar -->
+        <header class="px-8 pt-5 pb-3 flex items-center justify-between gap-4">
+            <!-- Search Input Terhubung ke Rute Perjalanan -->
+            <form action="{{ route('perjalanan.index') }}" method="GET" class="relative w-full max-w-md">
+                <span class="absolute inset-y-0 left-4 flex items-center text-slate-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </span>
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari rute kota atau traveler lalu tekan Enter..."
+                       class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white border border-slate-200/80 text-sm text-slate-700 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+            </form>
+
+            <!-- Notifikasi & Profil User -->
+            <div class="flex items-center gap-4">
+                <!-- Tombol Chat Langsung Pojok Kanan Atas (Ala Shopee) -->
+<button type="button" onclick="openShopeeChat()" title="Chat Langsung Pengirim / Traveler / Penerima"
+        class="relative w-10 h-10 rounded-full bg-white hover:bg-blue-50 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-[#0F388A] shadow-xs transition cursor-pointer shrink-0">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+    </svg>
+    <span id="shopeeChatBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
+</button>
+<a href="{{ $role === 'traveler' ? route('titipan.incoming') : route('titipan.tracking') }}"
+                   title="Lihat Aktivitas Pengiriman"
+                   class="relative w-10 h-10 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 hover:bg-slate-50 shadow-sm transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+                </a>
+
+                <div class="flex items-center gap-2.5 bg-white pl-2 pr-3.5 py-1.5 rounded-full border border-slate-200/80 shadow-sm">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-bold text-xs flex items-center justify-center">
+                        {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-xs font-bold text-slate-700">{{ auth()->user()->name ?? 'User' }}</span>
+                        <span class="block text-[10px] text-slate-400 capitalize">{{ $role }}</span>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}" class="inline">
+                        @csrf
+                        <button type="submit" title="Keluar" class="text-[11px] text-rose-500 hover:text-rose-700 font-semibold ml-1.5 cursor-pointer">
+                            Keluar
+                        </button>
+                    </form>
+                </div>
+            </div>
         </header>
 
-        @if(session('success'))
-            <div class="alert">{{ session('success') }}</div>
-        @endif
+        <!-- Konten Halaman -->
+        <main class="px-8 pb-10 pt-2 flex-1">
+            @yield('content')
+        </main>
+    </div>
 
-        @if($errors->any())
-            <div class="card error">
-                <ul style="margin: 0; padding-left: 18px;">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+
+<!-- Floating Button + Modal Chat Langsung Ala Shopee -->
+<button type="button" onclick="openShopeeChat()"
+        class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#0F388A] to-[#1D56C9] hover:brightness-110 text-white text-xs font-extrabold shadow-xl shadow-blue-900/25 transition cursor-pointer">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+    </svg>
+    <span>Chat TitipKirim</span>
+    <span id="shopeeChatFloatBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px]">0</span>
+</button>
+
+<div id="shopeeChatModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-3xl h-[85vh] sm:h-[540px] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+        <!-- Header Modal Chat -->
+        <div class="bg-gradient-to-r from-[#0F388A] to-[#1D56C9] px-5 py-3.5 text-white flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center font-extrabold">&#128172;</div>
+                <div>
+                    <h3 class="text-sm font-extrabold leading-tight">Chat Langsung TitipKirim</h3>
+                    <p class="text-[11px] text-blue-100">Komunikasi langsung Pengirim, Traveler &amp; Penerima per No. Resi</p>
+                </div>
             </div>
-        @endif
+            <button type="button" onclick="closeShopeeChat()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer">&#10005;</button>
+        </div>
 
-        @yield('content')
-    </main>
+        <!-- Body Chat: Kiri Daftar Paket, Kanan Ruang Obrolan -->
+        <div class="flex-1 flex overflow-hidden">
+            <!-- Daftar Room per Resi -->
+            <div class="w-1/3 border-r border-slate-200 bg-slate-50/70 overflow-y-auto" id="chatRoomList">
+                <div class="p-4 text-xs text-slate-400 text-center">Memuat daftar obrolan...</div>
+            </div>
+
+            <!-- Area Pesan -->
+            <div class="w-2/3 flex flex-col bg-[#F4F7FB]">
+                <div id="chatActiveHeader" class="px-4 py-2.5 bg-white border-b border-slate-200/80 flex items-center justify-between">
+                    <div>
+                        <p id="chatActiveTitle" class="text-xs font-extrabold text-slate-800">Pilih paket titipan di sebelah kiri</p>
+                        <p id="chatActiveSub" class="text-[11px] text-slate-500">Klik salah satu resi untuk mulai berkirim pesan</p>
+                    </div>
+                </div>
+
+                <div id="chatMessagesBox" class="flex-1 p-4 overflow-y-auto space-y-2.5">
+                    <div class="h-full flex items-center justify-center text-xs text-slate-400 text-center px-6">
+                        Pilih nomor resi di panel kiri untuk melihat &amp; membalas chat secara langsung di dalam aplikasi.
+                    </div>
+                </div>
+
+                <!-- Quick Replies ala Shopee -->
+                <div id="chatQuickReplies" class="hidden px-3 py-1.5 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+                    <button type="button" onclick="kirimCepat('Halo, posisi paket saat ini sudah sampai mana ya?')" class="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] font-bold cursor-pointer">Posisi paket dimana?</button>
+                    <button type="button" onclick="kirimCepat('Barang sudah siap dijemput di titik awal.')" class="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] font-bold cursor-pointer">Barang siap dijemput</button>
+                    <button type="button" onclick="kirimCepat('Terima kasih, paket sudah diterima dengan aman!')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold cursor-pointer">Paket sudah diterima</button>
+                </div>
+
+                <!-- Input Kirim Pesan -->
+                <form id="chatSendForm" onsubmit="submitShopeeChat(event)" class="hidden p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                    <input type="text" id="chatInputText" placeholder="Tulis pesan untuk Traveler / Penerima..." autocomplete="off"
+                           class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-[#0F388A] hover:bg-[#1D56C9] text-white text-xs font-extrabold transition cursor-pointer">
+                        Kirim
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let activeChatTitipanId = null;
+let chatPollTimer = null;
+
+function openShopeeChat(titipanId = null) {
+    document.getElementById('shopeeChatModal').classList.remove('hidden');
+    loadChatRooms(titipanId);
+    if (chatPollTimer) clearInterval(chatPollTimer);
+    chatPollTimer = setInterval(() => {
+        if (activeChatTitipanId) loadChatMessages(activeChatTitipanId, false);
+    }, 4000);
+}
+
+function closeShopeeChat() {
+    document.getElementById('shopeeChatModal').classList.add('hidden');
+    if (chatPollTimer) clearInterval(chatPollTimer);
+}
+
+function updateChatBadges(count) {
+    ['shopeeChatBadge', 'shopeeChatFloatBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (count > 0) {
+            el.textContent = count;
+            el.classList.remove('hidden');
+        } else {
+            el.classList.add('hidden');
+        }
+    });
+}
+
+async function loadChatRooms(autoSelectId = null) {
+    try {
+        const res = await fetch('/chat/rooms' + (autoSelectId ? '?titipan_id=' + autoSelectId : ''), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        const data = await res.json();
+        updateChatBadges(data.unread || 0);
+
+        const listEl = document.getElementById('chatRoomList');
+        if (!data.rooms || data.rooms.length === 0) {
+            listEl.innerHTML = '<div class="p-4 text-xs text-slate-400 text-center">Belum ada transaksi titipan untuk dichat.</div>';
+            return;
+        }
+
+        listEl.innerHTML = data.rooms.map(r => `
+            <button type="button" onclick="selectChatRoom(${r.titipan_id}, '${r.resi} • ${r.nama_barang.replace(/'/g, "\\'")}', 'Rute: ${r.rute} | Kurir: ${r.traveler.replace(/'/g, "\\'")} | Penerima: ${r.penerima.replace(/'/g, "\\'")}')"
+                    class="w-full text-left p-3 border-b border-slate-200/70 hover:bg-white transition cursor-pointer ${activeChatTitipanId == r.titipan_id ? 'bg-white border-l-4 border-l-blue-700' : ''}">
+                <div class="flex items-center justify-between gap-1">
+                    <span class="text-[11px] font-extrabold text-blue-800">${r.resi}</span>
+                    ${r.unread > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[9px] font-bold">${r.unread}</span>` : `<span class="text-[10px] text-slate-400">${r.last_time}</span>`}
+                </div>
+                <p class="text-xs font-bold text-slate-800 truncate mt-0.5">${r.nama_barang}</p>
+                <p class="text-[10px] text-slate-500 truncate">${r.rute}</p>
+                <p class="text-[11px] text-slate-400 truncate mt-1">${r.last_message}</p>
+            </button>
+        `).join('');
+
+        const targetId = autoSelectId || activeChatTitipanId || data.rooms[0].titipan_id;
+        const targetRoom = data.rooms.find(x => x.titipan_id == targetId) || data.rooms[0];
+        if (targetRoom) {
+            selectChatRoom(targetRoom.titipan_id, `${targetRoom.resi} • ${targetRoom.nama_barang}`, `Rute: ${targetRoom.rute} | Kurir: ${targetRoom.traveler} | Penerima: ${targetRoom.penerima}`);
+        }
+    } catch (e) {}
+}
+
+function selectChatRoom(id, title, sub) {
+    activeChatTitipanId = id;
+    document.getElementById('chatActiveTitle').textContent = title;
+    document.getElementById('chatActiveSub').textContent = sub;
+    document.getElementById('chatSendForm').classList.remove('hidden');
+    document.getElementById('chatQuickReplies').classList.remove('hidden');
+    loadChatMessages(id, true);
+}
+
+async function loadChatMessages(id, scrollBottom = true) {
+    const res = await fetch(`/chat/${id}/messages`, { credentials: "same-origin", headers: { "Accept": "application/json" } });
+    const data = await res.json();
+    const box = document.getElementById('chatMessagesBox');
+
+    if (!data.messages || data.messages.length === 0) {
+        box.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-400 text-center">Belum ada pesan. Kirim pesan pertama untuk koordinasi pengiriman!</div>';
+        return;
+    }
+
+    box.innerHTML = data.messages.map(m => `
+        <div class="flex flex-col ${m.is_me ? 'items-end' : 'items-start'} group">
+            <span class="text-[10px] text-slate-400 mb-0.5 px-1">${m.is_me ? 'Anda' : m.nama} (${m.peran}) • ${m.waktu}</span>
+            <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs leading-relaxed shadow-2xs ${m.is_me ? 'bg-[#0F388A] text-white rounded-br-xs' : 'bg-white text-slate-800 border border-slate-200 rounded-bl-xs'}">
+                <span id="msgText_${m.id}">${m.isi}</span>
+            </div>
+            ${m.is_me ? `
+                <div class="flex items-center gap-2 mt-1 px-1">
+                    <button type="button" onclick="editShopeeChat(${m.id})"
+                            class="text-[10px] font-bold text-blue-600 hover:text-blue-800 hover:underline cursor-pointer">
+                        Edit
+                    </button>
+                    <span class="text-slate-300 text-[10px]">•</span>
+                    <button type="button" onclick="hapusShopeeChat(${m.id})"
+                            class="text-[10px] font-bold text-rose-500 hover:text-rose-700 hover:underline cursor-pointer">
+                        Hapus
+                    </button>
+                </div>
+            ` : ''}
+        </div>
+    `).join('');
+
+    if (scrollBottom) {
+        box.scrollTop = box.scrollHeight;
+    }
+}
+
+async function editShopeeChat(pesanId) {
+    const spanEl = document.getElementById('msgText_' + pesanId);
+    const teksLama = spanEl ? spanEl.textContent.trim() : '';
+    const teksBaru = prompt('Edit pesan chat:', teksLama);
+    if (teksBaru === null || teksBaru.trim() === '' || teksBaru.trim() === teksLama) return;
+
+    const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
+    await fetch(`/chat/message/${pesanId}`, {
+        method: 'PUT',
+        credentials: 'same-origin',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': token,
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({ isi_pesan: teksBaru.trim() })
+    });
+
+    await loadChatMessages(activeChatTitipanId, false);
+    loadChatRooms(activeChatTitipanId);
+}
+
+async function hapusShopeeChat(pesanId) {
+    if (!confirm('Hapus pesan ini dari obrolan?')) return;
+
+    const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
+    await fetch(`/chat/message/${pesanId}`, {
+        method: 'DELETE',
+        credentials: 'same-origin',
+        headers: {
+            'X-CSRF-TOKEN': token,
+            'Accept': 'application/json'
+        }
+    });
+
+    await loadChatMessages(activeChatTitipanId, false);
+    loadChatRooms(activeChatTitipanId);
+}
+
+function kirimCepat(teks) {
+    document.getElementById('chatInputText').value = teks;
+    document.getElementById('chatSendForm').dispatchEvent(new Event('submit'));
+}
+
+async function submitShopeeChat(e) {
+    e.preventDefault();
+    const input = document.getElementById('chatInputText');
+    const isi = input.value.trim();
+    if (!isi || !activeChatTitipanId) return;
+
+    input.value = '';
+    const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
+
+    await fetch(`/chat/${activeChatTitipanId}/send`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': token,
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({ isi_pesan: isi })
+    });
+
+    await loadChatMessages(activeChatTitipanId, true);
+    loadChatRooms(activeChatTitipanId);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('/chat/rooms' + (autoSelectId ? '?titipan_id=' + autoSelectId : ''), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } }).then(r => r.json()).then(d => updateChatBadges(d.unread || 0)).catch(() => {});
+});
+</script>
 </body>
 </html>

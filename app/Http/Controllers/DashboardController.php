@@ -5,82 +5,66 @@ namespace App\Http\Controllers;
 use App\Models\Perjalanan;
 use App\Models\Titipan;
 use App\Models\User;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $user = auth()->user();
+        $totalOngkos = Titipan::sum('total_biaya');
+        $totalPaket = Titipan::count();
+        $travelerAktif = Perjalanan::count();
 
-        if ($user->role === 'admin') {
-            $totalPengguna = User::count();
-            $totalPengirim = User::where('role', 'pengirim')->count();
-            $totalTraveler = User::where('role', 'traveler')->count();
-            $totalPerjalanan = Perjalanan::count();
-            $totalTitipan = Titipan::count();
-            $totalTransaksi = Titipan::where('status_pembayaran', 'dibayar')->sum('biaya_titip');
-            $titipanTerbaru = Titipan::with(['pengirim', 'perjalanan.traveler'])->latest()->take(5)->get();
+        // Variabel kompatibilitas penuh
+        $jumlahPerjalanan = $travelerAktif;
+        $jumlahTitipan = $totalPaket;
+        $totalTitipan = $totalPaket;
+        $totalPerjalanan = $travelerAktif;
+        $totalUser = User::count();
+        $totalPendapatan = $totalOngkos;
 
-            return view('admin.dashboard', compact(
-                'totalPengguna',
-                'totalPengirim',
-                'totalTraveler',
-                'totalPerjalanan',
-                'totalTitipan',
-                'totalTransaksi',
-                'titipanTerbaru'
-            ));
-        }
+        $statistikAdmin = [
+            'pengguna' => $totalUser,
+            'perjalanan' => $totalPerjalanan,
+            'titipan' => $totalTitipan,
+            'pendapatan' => $totalPendapatan,
+            'total_user' => $totalUser,
+            'total_perjalanan' => $totalPerjalanan,
+            'total_titipan' => $totalTitipan,
+            'total_pendapatan' => $totalPendapatan,
+        ];
 
-        if ($user->role === 'traveler') {
-            $jumlahPerjalanan = Perjalanan::where('user_id', $user->id)->count();
-            $perjalananAktif = Perjalanan::where('user_id', $user->id)->where('status', 'tersedia')->count();
-            $titipanMasuk = Titipan::whereHas('perjalanan', fn ($q) => $q->where('user_id', $user->id))->count();
-            $titipanMenunggu = Titipan::whereHas('perjalanan', fn ($q) => $q->where('user_id', $user->id))
-                ->where('status', 'menunggu')
-                ->count();
-
-            $permintaanTerbaru = Titipan::with(['pengirim', 'perjalanan'])
-                ->whereHas('perjalanan', fn ($q) => $q->where('user_id', $user->id))
-                ->latest()
-                ->take(5)
-                ->get();
-
-            return view('traveler.dashboard', compact(
-                'jumlahPerjalanan',
-                'perjalananAktif',
-                'titipanMasuk',
-                'titipanMenunggu',
-                'permintaanTerbaru'
-            ));
-        }
-
-        // Default: Role Pengirim
-        $totalTitipan = Titipan::where('pengirim_id', $user->id)->count();
-        $titipanAktif = Titipan::where('pengirim_id', $user->id)
-            ->whereIn('status', ['menunggu', 'diterima', 'dijemput', 'dalam_perjalanan'])
-            ->count();
-        $titipanSelesai = Titipan::where('pengirim_id', $user->id)->where('status', 'selesai')->count();
-
-        $titipanTerbaru = Titipan::with(['perjalanan.traveler'])
-            ->where('pengirim_id', $user->id)
+        $titipanMasuk = Titipan::with(['pengirim', 'perjalanan.traveler'])->latest()->get();
+        $titipanSaya = Titipan::with(['pengirim', 'perjalanan.traveler'])
+            ->where('pengirim_id', auth()->id())
             ->latest()
-            ->take(5)
+            ->get();
+        $perjalananSaya = Perjalanan::with('traveler')
+            ->where('traveler_id', auth()->id())
+            ->latest()
             ->get();
 
-        $perjalananTersedia = Perjalanan::with('traveler')
-            ->where('status', 'tersedia')
-            ->where('user_id', '!=', $user->id)
-            ->latest()
-            ->take(5)
-            ->get();
+        $ruteUtama = Perjalanan::latest()->first();
+        $titipans = Titipan::with(['pengirim', 'perjalanan.traveler'])->latest()->take(10)->get();
+        $perjalanans = Perjalanan::with('traveler')->latest()->take(10)->get();
 
-        return view('pengirim.dashboard', compact(
+        return view('dashboard', compact(
+            'totalOngkos',
+            'totalPaket',
+            'travelerAktif',
+            'jumlahPerjalanan',
+            'jumlahTitipan',
             'totalTitipan',
-            'titipanAktif',
-            'titipanSelesai',
-            'titipanTerbaru',
-            'perjalananTersedia'
+            'totalPerjalanan',
+            'totalUser',
+            'totalPendapatan',
+            'statistikAdmin',
+            'titipanMasuk',
+            'titipanSaya',
+            'perjalananSaya',
+            'ruteUtama',
+            'titipans',
+            'perjalanans'
         ));
     }
 }
