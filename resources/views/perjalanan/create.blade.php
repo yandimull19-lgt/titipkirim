@@ -159,7 +159,7 @@
 
         <!-- Tombol Simpan -->
         @if((auth()->user()->role ?? '') === 'pengirim')
-    <div style="width:100%; margin-top:1.25rem; margin-bottom:1.25rem; padding:1.25rem; border-radius:1rem; background:#fffbeb; border:1px solid #fde68a;">
+    <div style="grid-column: 1 / -1; width:100%; margin-top:0.5rem; margin-bottom:1.25rem; padding:1.25rem; border-radius:1rem; background:#fffbeb; border:1px solid #fde68a;">
         <div style="font-size:0.75rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:#92400e; margin-bottom:0.85rem;">
             📦 Detail Barang & Penerima (Permintaan Titipan Baru)
         </div>

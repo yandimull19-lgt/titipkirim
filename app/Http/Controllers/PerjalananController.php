@@ -69,7 +69,7 @@ class PerjalananController extends Controller
             'jam_tiba' => 'nullable',
             'jenis_transportasi' => 'nullable|string|max:100',
             'kapasitas_kg' => 'nullable|integer|min:1',
-            'tarif_per_kg' => 'required|numeric|min:0',
+            'tarif_per_kg' => 'nullable|numeric|min:0',
             'catatan' => 'nullable|string|max:1000',
         ]);
 
