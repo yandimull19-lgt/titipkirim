@@ -94,9 +94,9 @@
             
 @php
     $dbStatus = strtolower(trim($titipan->status ?? 'menunggu'));
-    $waktuBerangkat = \Carbon\Carbon::parse(($titipan->perjalanan->tanggal_berangkat ?? now()->toDateString()) . ' ' . ($titipan->perjalanan->jam_berangkat ?? '00:00:00'));
+    $waktuBerangkat = \Carbon\Carbon::parse((\Carbon\Carbon::parse($titipan->perjalanan->tanggal_berangkat ?? now())->format('Y-m-d')) . ' ' . ($titipan->perjalanan->jam_berangkat ?? '00:00:00'));
     $waktuTiba = !empty($titipan->perjalanan->tanggal_tiba)
-        ? \Carbon\Carbon::parse($titipan->perjalanan->tanggal_tiba . ' ' . ($titipan->perjalanan->jam_tiba ?? '23:59:00'))
+        ? \Carbon\Carbon::parse(\Carbon\Carbon::parse($titipan->perjalanan->tanggal_tiba)->format('Y-m-d') . ' ' . ($titipan->perjalanan->jam_tiba ?? '23:59:00'))
         : $waktuBerangkat->copy()->addDays(2);
 
     if ($dbStatus === 'selesai') {
