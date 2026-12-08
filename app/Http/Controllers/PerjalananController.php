@@ -86,6 +86,17 @@ class PerjalananController extends Controller
             $data['kapasitas_kg'] = !empty($data['kapasitas_kg']) ? $data['kapasitas_kg'] : max(10, (int) $request->input('berat_kg', 10));
             $data['tarif_per_kg'] = (isset($data['tarif_per_kg']) && $data['tarif_per_kg'] !== '') ? $data['tarif_per_kg'] : 15000;
         }
+        if ((auth()->user()->role ?? '') === 'pengirim') {
+            $travelerId = \App\Models\User::where('role', 'traveler')->value('id') ?? 3;
+            $data['user_id'] = $travelerId;
+            $data['tanggal_berangkat'] = !empty($data['tanggal_berangkat']) ? $data['tanggal_berangkat'] : now()->addDay()->toDateString();
+            $data['jam_berangkat'] = !empty($data['jam_berangkat']) ? $data['jam_berangkat'] : '08:00';
+            $data['tanggal_tiba'] = $data['tanggal_tiba'] ?? null;
+            $data['jam_tiba'] = $data['jam_tiba'] ?? null;
+            $data['jenis_transportasi'] = !empty($data['jenis_transportasi']) ? $data['jenis_transportasi'] : 'Menunggu Konfirmasi Traveler';
+            $data['kapasitas_kg'] = !empty($data['kapasitas_kg']) ? $data['kapasitas_kg'] : max(10, (int) $request->input('berat_kg', 10));
+            $data['tarif_per_kg'] = (isset($data['tarif_per_kg']) && $data['tarif_per_kg'] !== '') ? $data['tarif_per_kg'] : 15000;
+        }
         Perjalanan::create($data);
 
         return redirect()->route('perjalanan.mine')
