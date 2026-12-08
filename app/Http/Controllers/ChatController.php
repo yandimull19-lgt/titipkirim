@@ -73,8 +73,8 @@ class ChatController extends Controller
                 $tUserId = $perjalanan->traveler_id ?? $perjalanan->user_id ?? null;
                 $travelerUser = $tUserId ? User::find($tUserId) : null;
 
-                $lastMsg = Pesan::where('titipan_id', $t->id)->orderBy('id', 'desc')->first();
-                $unreadCount = Pesan::where('titipan_id', $t->id)
+                $lastMsg = Pesan::where('titipan_id', $t->id)->when($request->input('channel'), fn($q, $ch) => $q->where('channel', $ch))->orderBy('id', 'desc')->first();
+                $unreadCount = Pesan::where('titipan_id', $t->id)->when($request->input('channel'), fn($q, $ch) => $q->where('channel', $ch))
                     ->where(function ($q) use ($user) {
                         $q->whereNull('user_id')->orWhere('user_id', '!=', $user->id);
                     })
@@ -88,6 +88,7 @@ class ChatController extends Controller
 
                 $rooms[] = [
                     'titipan_id' => $t->id,
+            'channel' => $request->input('channel', 'pengirim_traveler'),
                     'resi' => '#TK-' . str_pad($t->id, 5, '0', STR_PAD_LEFT),
                     'nama_barang' => $t->nama_barang ?? 'Paket Titipan',
                     'rute' => "{$kotaAsal} -> {$kotaTujuan}",
@@ -117,7 +118,7 @@ class ChatController extends Controller
         try {
             $user = Auth::user();
             if ($user) {
-                Pesan::where('titipan_id', $titipanId)
+                Pesan::where('titipan_id', $titipanId)->when($request->input('channel'), fn($q, $ch) => $q->where('channel', $ch))
                     ->where(function ($q) use ($user) {
                         $q->whereNull('user_id')->orWhere('user_id', '!=', $user->id);
                     })
@@ -125,7 +126,7 @@ class ChatController extends Controller
                     ->update(['dibaca' => true]);
             }
 
-            $messages = Pesan::where('titipan_id', $titipanId)
+            $messages = Pesan::where('titipan_id', $titipanId)->when($request->input('channel'), fn($q, $ch) => $q->where('channel', $ch))
                 ->orderBy('id', 'asc')
                 ->get()
                 ->map(function ($m) use ($user) {
@@ -159,6 +160,7 @@ class ChatController extends Controller
 
         $pesan = Pesan::create([
             'titipan_id' => $titipan->id,
+            'channel' => $request->input('channel', 'pengirim_traveler'),
             'user_id' => $user ? $user->id : null,
             'nama_pengirim' => $user ? $user->name : ($request->input('nama_penerima') ?: ($titipan->nama_penerima ?? 'Penerima')),
             'peran_pengirim' => $user ? ($user->role ?? 'pengirim') : 'penerima',
