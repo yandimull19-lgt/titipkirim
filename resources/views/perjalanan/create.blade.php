@@ -8,11 +8,11 @@
     <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold text-blue-100 mb-2">
-                <span>✈️</span> Rute Traveler Baru
+                <span>✈️</span> {{ (auth()->user()->role ?? "") === "pengirim" ? "Permintaan Titipan Baru" : "Rute Traveler Baru" }}
             </span>
-            <h1 class="text-2xl font-extrabold tracking-tight">Tambah Jadwal Perjalanan</h1>
+            <h1 class="text-2xl font-extrabold tracking-tight">{{ (auth()->user()->role ?? "") === "pengirim" ? "Buat Permintaan Titipan & Rute" : "Tambah Jadwal Perjalanan" }}</h1>
             <p class="text-xs md:text-sm text-blue-100 mt-1">
-                Publikasikan rute perjalananmu agar pengirim dapat menitipkan barang dengan mudah.
+                {{ (auth()->user()->role ?? "") === "pengirim" ? "Tentukan kota asal, kota tujuan, serta detail barang dan penerima agar Traveler dapat segera memproses titipanmu." : "Publikasikan rute perjalananmu agar pengirim dapat menitipkan barang dengan mudah." }}
             </p>
         </div>
 
@@ -147,12 +147,7 @@
         </div>
 
         <!-- Baris 4: Catatan -->
-        @else
-    <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-800 flex items-center gap-2 mb-4">
-        <span>ℹ️</span>
-        <span><strong>Jadwal Berangkat, Estimasi Tiba, Transportasi & Tarif</strong> akan diisi dan dikonfirmasi langsung oleh <strong>Traveler</strong> setelah Anda mengirim permintaan titipan ini.</span>
-    </div>
-@endif
+        @endif
 <div>
             <label for="catatan" class="block text-xs font-bold text-slate-700 mb-1.5">
                 Catatan Tambahan <span class="text-slate-400 font-normal">(Opsional)</span>
@@ -163,42 +158,48 @@
         </div>
 
         <!-- Tombol Simpan -->
-        <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+        @if((auth()->user()->role ?? '') === 'pengirim')
+    <div style="width:100%; margin-top:1.25rem; margin-bottom:1.25rem; padding:1.25rem; border-radius:1rem; background:#fffbeb; border:1px solid #fde68a;">
+        <div style="font-size:0.75rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:#92400e; margin-bottom:0.85rem;">
+            📦 Detail Barang & Penerima (Permintaan Titipan Baru)
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem;">
+            <div>
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Nama Barang Titipan *</label>
+                <input type="text" name="nama_barang" required placeholder="Contoh: Paket Pakaian & Oleh-oleh" style="width:100%; padding:0.65rem 0.85rem; border-radius:0.75rem; border:1px solid #cbd5e1; background:#fff; font-size:0.875rem;">
+            </div>
+            <div>
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Estimasi Berat (Kg) *</label>
+                <input type="number" name="berat_kg" value="2" min="1" required style="width:100%; padding:0.65rem 0.85rem; border-radius:0.75rem; border:1px solid #cbd5e1; background:#fff; font-size:0.875rem;">
+            </div>
+            <div>
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Nama Penerima di Kota Tujuan *</label>
+                <input type="text" name="nama_penerima" required placeholder="Contoh: Rina Marlina" style="width:100%; padding:0.65rem 0.85rem; border-radius:0.75rem; border:1px solid #cbd5e1; background:#fff; font-size:0.875rem;">
+            </div>
+            <div>
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">No. HP / WhatsApp Penerima *</label>
+                <input type="text" name="no_hp_penerima" required placeholder="0812xxxxxxxx" style="width:100%; padding:0.65rem 0.85rem; border-radius:0.75rem; border:1px solid #cbd5e1; background:#fff; font-size:0.875rem;">
+            </div>
+            <div style="grid-column:1 / -1;">
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Alamat Lengkap Penerima *</label>
+                <input type="text" name="alamat_penerima" required placeholder="Contoh: Jl. Dago No. 45, Kec. Coblong, Bandung" style="width:100%; padding:0.65rem 0.85rem; border-radius:0.75rem; border:1px solid #cbd5e1; background:#fff; font-size:0.875rem;">
+            </div>
+        </div>
+        <div style="margin-top:0.9rem; padding:0.65rem 0.85rem; border-radius:0.75rem; background:#eff6ff; border:1px solid #bfdbfe; font-size:0.78rem; color:#1e40af;">
+            ℹ️ <strong>Catatan Jadwal:</strong> Tanggal berangkat, estimasi jam tiba, transportasi, dan tarif akan diisi & dikonfirmasi langsung oleh <strong>Traveler</strong> setelah permintaan ini dikirim.
+        </div>
+    </div>
+@endif
+<div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
             <a href="{{ route('perjalanan.index') }}"
                class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">
                 Batal
             </a>
-            @if((auth()->user()->role ?? '') === 'pengirim')
-    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3 mb-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Detail Barang & Penerima (Permintaan Titipan Baru)</div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Barang Titipan</label>
-                <input type="text" name="nama_barang" required placeholder="Contoh: Paket Pakaian & Oleh-oleh" class="w-full rounded-lg border-slate-300 text-sm">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Berat (Kg)</label>
-                <input type="number" name="berat_kg" value="2" min="1" required class="w-full rounded-lg border-slate-300 text-sm">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penerima di Kota Tujuan</label>
-                <input type="text" name="nama_penerima" required placeholder="Nama penerima di Bandung" class="w-full rounded-lg border-slate-300 text-sm">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WhatsApp Penerima</label>
-                <input type="text" name="no_hp_penerima" required placeholder="0812xxxxxxxx" class="w-full rounded-lg border-slate-300 text-sm">
-            </div>
-            <div class="md:col-span-2">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap Penerima</label>
-                <input type="text" name="alamat_penerima" required placeholder="Contoh: Jl. Dago No. 45, Kec. Coblong, Bandung" class="w-full rounded-lg border-slate-300 text-sm">
-            </div>
-        </div>
-    </div>
-@endif
+            
 <button type="submit"
                     class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/25 transition flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Simpan Perjalanan</span>
+                <span>{{ (auth()->user()->role ?? "") === "pengirim" ? "Kirim Permintaan Titipan" : "Simpan Perjalanan" }}</span>
             </button>
         </div>
     </form>
