@@ -162,10 +162,10 @@ class TitipanController extends Controller
 
         $titipans = Titipan::with(['perjalanan', 'pengirim'])
             ->whereHas('perjalanan', function ($q) use ($user) {
-                $q->where('traveler_id', $user->id);
+                $q->where('user_id', $user->id);
             })
             ->latest()
-            ->get();
+            ->paginate(10);
 
         return view('titipan.incoming', compact('titipans'));
     }
@@ -176,10 +176,10 @@ class TitipanController extends Controller
 
         $titipans = Titipan::with(['perjalanan', 'pengirim'])
             ->whereHas('perjalanan', function ($q) use ($user) {
-                $q->where('traveler_id', $user->id);
+                $q->where('user_id', $user->id);
             })
             ->latest()
-            ->get();
+            ->paginate(10);
 
         return view('titipan.updates', compact('titipans'));
     }
