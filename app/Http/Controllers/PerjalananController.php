@@ -78,6 +78,7 @@ class PerjalananController extends Controller
         if ((auth()->user()->role ?? '') === 'pengirim') {
             $travelerId = \App\Models\User::where('role', 'traveler')->value('id') ?? 3;
             $data['user_id'] = $travelerId;
+            $data['status'] = 'tersedia';
             $data['tanggal_berangkat'] = !empty($data['tanggal_berangkat']) ? $data['tanggal_berangkat'] : now()->addDay()->toDateString();
             $data['jam_berangkat'] = !empty($data['jam_berangkat']) ? $data['jam_berangkat'] : '08:00';
             $data['tanggal_tiba'] = $data['tanggal_tiba'] ?? null;
@@ -89,6 +90,7 @@ class PerjalananController extends Controller
         if ((auth()->user()->role ?? '') === 'pengirim') {
             $travelerId = \App\Models\User::where('role', 'traveler')->value('id') ?? 3;
             $data['user_id'] = $travelerId;
+            $data['status'] = 'tersedia';
             $data['tanggal_berangkat'] = !empty($data['tanggal_berangkat']) ? $data['tanggal_berangkat'] : now()->addDay()->toDateString();
             $data['jam_berangkat'] = !empty($data['jam_berangkat']) ? $data['jam_berangkat'] : '08:00';
             $data['tanggal_tiba'] = $data['tanggal_tiba'] ?? null;
@@ -115,6 +117,13 @@ class PerjalananController extends Controller
 
     public function update(Request $request, Perjalanan $perjalanan)
     {
+        if (!in_array($request->input('status'), array (
+  0 => 'tersedia',
+  1 => 'ditutup',
+), true)) {
+            $request->merge(['status' => 'tersedia']);
+        }
+
         if (auth()->check() && auth()->user()->role === 'pengirim') {
         // abort(403, 'Hanya akun Traveler yang dapat mengelola jadwal rute perjalanan.');
         }
