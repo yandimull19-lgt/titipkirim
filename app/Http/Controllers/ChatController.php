@@ -73,8 +73,8 @@ class ChatController extends Controller
                 $tUserId = $perjalanan->traveler_id ?? $perjalanan->user_id ?? null;
                 $travelerUser = $tUserId ? User::find($tUserId) : null;
 
-                $lastMsg = Pesan::where('titipan_id', $t->id)->when($request->input('channel'), fn($q, $ch) => $q->where('channel', $ch))->orderBy('id', 'desc')->first();
-                $unreadCount = Pesan::where('titipan_id', $t->id)->when($request->input('channel'), fn($q, $ch) => $q->where('channel', $ch))
+                $lastMsg = Pesan::where('titipan_id', $t->id)->when($request->input('channel'), function($q, $ch) { $q->where(function($sub) use ($ch) { $sub->where('channel', $ch)->orWhereNull('channel'); }); })->orderBy('id', 'desc')->first();
+                $unreadCount = Pesan::where('titipan_id', $t->id)->when($request->input('channel'), function($q, $ch) { $q->where(function($sub) use ($ch) { $sub->where('channel', $ch)->orWhereNull('channel'); }); })
                     ->where(function ($q) use ($user) {
                         $q->whereNull('user_id')->orWhere('user_id', '!=', $user->id);
                     })
@@ -118,7 +118,7 @@ class ChatController extends Controller
         try {
             $user = Auth::user();
             if ($user) {
-                Pesan::where('titipan_id', $titipanId)->when($request->input('channel'), fn($q, $ch) => $q->where('channel', $ch))
+                Pesan::where('titipan_id', $titipanId)->when($request->input('channel'), function($q, $ch) { $q->where(function($sub) use ($ch) { $sub->where('channel', $ch)->orWhereNull('channel'); }); })
                     ->where(function ($q) use ($user) {
                         $q->whereNull('user_id')->orWhere('user_id', '!=', $user->id);
                     })
@@ -126,7 +126,7 @@ class ChatController extends Controller
                     ->update(['dibaca' => true]);
             }
 
-            $messages = Pesan::where('titipan_id', $titipanId)->when($request->input('channel'), fn($q, $ch) => $q->where('channel', $ch))
+            $messages = Pesan::where('titipan_id', $titipanId)->when($request->input('channel'), function($q, $ch) { $q->where(function($sub) use ($ch) { $sub->where('channel', $ch)->orWhereNull('channel'); }); })
                 ->orderBy('id', 'asc')
                 ->get()
                 ->map(function ($m) use ($user) {

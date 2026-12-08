@@ -256,7 +256,7 @@
                     <p class="text-[11px] text-blue-100">Komunikasi langsung Pengirim, Traveler &amp; Penerima per No. Resi</p>
                 </div>
             </div>
-        <div id="chatChannelBar" style="display:flex; gap:0.5rem; padding:0.65rem 1.25rem; background:#f8fafc; border-bottom:1px solid #e2e8f0; flex-wrap:wrap; align-items:center;">
+        <div id="chatChannelBar" style="display:flex; gap:0.4rem; padding:0.5rem 0.85rem; background:#f8fafc; border-radius:0.85rem; flex-wrap:nowrap; align-items:center; white-space:nowrap;">
             @php $uRole = auth()->user()->role ?? 'pengirim'; @endphp
             <span style="font-size:0.72rem; font-weight:700; color:#64748b; margin-right:0.25rem;">Saluran Chat:</span>
             @if($uRole === 'admin')
@@ -528,6 +528,61 @@ async function submitShopeeChat(e) {
 document.addEventListener('DOMContentLoaded', () => {
     fetch('/chat/rooms' + (autoSelectId ? '?titipan_id=' + autoSelectId : ''), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } }).then(r => r.json()).then(d => updateChatBadges(d.unread || 0)).catch(() => {});
 });
+</script>
+<script>
+window.updateChatPartnerSubtitle = function() {
+    const ch = document.getElementById('activeChatChannel')?.value || 'pengirim_traveler';
+    const subEl = Array.from(document.querySelectorAll('#chatModal div, #chatModal p, #chatModal span')).find(el =>
+        el.children.length === 0 && el.textContent.includes('Rute:') && (el.textContent.includes('Kurir:') || el.textContent.includes('Pengirim:') || el.textContent.includes('Penerima:'))
+    );
+    if (!subEl) return;
+    if (!subEl.dataset.origText) subEl.dataset.origText = subEl.textContent.trim();
+    const orig = subEl.dataset.origText;
+    const ruteMatch = orig.match(/Rute:\s*[^|]+/);
+    const kurirMatch = orig.match(/Kurir:\s*[^|]+/);
+    const penerimaMatch = orig.match(/Penerima:\s*[^|]+/);
+    const ruteStr = ruteMatch ? ruteMatch[0].trim() : '';
+    const kurirStr = kurirMatch ? kurirMatch[0].trim() : '';
+    const penerimaStr = penerimaMatch ? penerimaMatch[0].trim() : '';
+
+    if (ch === 'admin_pengirim') {
+        subEl.textContent = `${ruteStr} | Lawan Chat: Pengirim Paket`;
+    } else if (ch === 'admin_penerima') {
+        subEl.textContent = `${ruteStr} | Lawan Chat: ${penerimaStr || 'Penerima'}`;
+    } else if (ch === 'pengirim_traveler') {
+        subEl.textContent = `${ruteStr} | Lawan Chat: ${kurirStr || 'Kurir / Traveler'} ↔ Pengirim`;
+    } else if (ch === 'traveler_penerima') {
+        subEl.textContent = `${ruteStr} | Lawan Chat: ${kurirStr || 'Kurir'} ↔ ${penerimaStr || 'Penerima'}`;
+    }
+};
+
+// Otomatis panggil saat saluran diubah atau saat daftar paket diklik
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.chat-ch-btn') || e.target.closest('#chatRoomList')) {
+        setTimeout(window.updateChatPartnerSubtitle, 80);
+    }
+});
+
+// Pastikan setiap request GET/POST ke endpoint chat membawa parameter channel yang sedang dipilih
+(function() {
+    const origFetch = window.fetch;
+    window.fetch = function(url, opts = {}) {
+        const ch = document.getElementById('activeChatChannel')?.value || 'pengirim_traveler';
+        if (typeof url === 'string' && url.includes('/chat/')) {
+            if (!opts.method || opts.method.toUpperCase() === 'GET') {
+                const sep = url.includes('?') ? '&' : '?';
+                if (!url.includes('channel=')) url = url + sep + 'channel=' + encodeURIComponent(ch);
+            } else if (opts.method.toUpperCase() === 'POST' && typeof opts.body === 'string') {
+                try {
+                    const bodyObj = JSON.parse(opts.body);
+                    bodyObj.channel = ch;
+                    opts.body = JSON.stringify(bodyObj);
+                } catch (e) {}
+            }
+        }
+        return origFetch.call(this, url, opts);
+    };
+})();
 </script>
 </body>
 </html>
