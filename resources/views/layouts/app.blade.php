@@ -606,5 +606,93 @@ window.setChatChannel = function(ch, btn) {
     };
 })();
 </script>
+<script>
+window.__lastKnownChatCount = window.__lastKnownChatCount ?? null;
+
+window.showIncomingChatToast = function(senderName, text, channelLabel) {
+    let toast = document.getElementById('titipkirimChatToast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'titipkirimChatToast';
+        toast.style.cssText = 'position:fixed; top:1.1rem; right:1.1rem; z-index:99999; background:#1e293b; color:#fff; padding:0.75rem 1rem; border-radius:0.85rem; box-shadow:0 10px 25px rgba(15,23,42,0.25); font-size:0.8rem; max-width:310px; display:none; cursor:pointer; border-left:4px solid #3b82f6;';
+        toast.onclick = function() {
+            toast.style.display = 'none';
+            const chatBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Chat TitipKirim'));
+            if (chatBtn) chatBtn.click();
+        };
+        document.body.appendChild(toast);
+    }
+    toast.innerHTML = `<div style="font-weight:800; color:#93c5fd; font-size:0.72rem; margin-bottom:0.15rem;">💬 Pesan Masuk (${channelLabel})</div>
+        <div style="font-weight:700;">${senderName}</div>
+        <div style="color:#e2e8f0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${text}</div>`;
+    toast.style.display = 'block';
+    clearTimeout(window.__chatToastTimer);
+    window.__chatToastTimer = setTimeout(() => { toast.style.display = 'none'; }, 4500);
+};
+
+window.updateChannelNotifBadges = function(unreadMap) {
+    const channelNames = {
+        'admin_pengirim': 'Admin ↔ Pengirim',
+        'admin_penerima': 'Admin ↔ Penerima',
+        'pengirim_traveler': 'Pengirim ↔ Kurir',
+        'traveler_penerima': 'Kurir ↔ Penerima'
+    };
+    document.querySelectorAll('.chat-ch-btn').forEach(btn => {
+        const onclickStr = btn.getAttribute('onclick') || '';
+        const match = onclickStr.match(/setChatChannel\('([^']+)'/);
+        if (!match) return;
+        const ch = match[1];
+        const count = (unreadMap && unreadMap[ch]) ? parseInt(unreadMap[ch], 10) : 0;
+
+        let badge = btn.querySelector('.ch-unread-badge');
+        if (count > 0) {
+            if (!badge) {
+                badge = document.createElement('span');
+                badge.className = 'ch-unread-badge';
+                badge.style.cssText = 'display:inline-flex; align-items:center; justify-content:center; margin-left:0.4rem; min-width:1.15rem; height:1.15rem; padding:0 0.3rem; border-radius:9999px; background:#ef4444; color:#fff; font-size:0.65rem; font-weight:800;';
+                btn.appendChild(badge);
+            }
+            badge.textContent = count;
+        } else if (badge) {
+            badge.remove();
+        }
+    });
+};
+
+// Pantau respons endpoint chat untuk memperbarui badge saluran & memunculkan toast saat ada pesan baru
+(function() {
+    const origFetch = window.fetch;
+    window.fetch = async function(url, opts = {}) {
+        const res = await origFetch.apply(this, arguments);
+        if (typeof url === 'string' && url.includes('/chat')) {
+            res.clone().json().then(data => {
+                if (data && data.unread_by_channel) {
+                    window.updateChannelNotifBadges(data.unread_by_channel);
+                }
+                const msgs = Array.isArray(data) ? data : (data.messages || null);
+                if (Array.isArray(msgs)) {
+                    const incoming = msgs.filter(m => !m.is_me);
+                    if (window.__lastKnownChatCount !== null && incoming.length > window.__lastKnownChatCount) {
+                        const newest = incoming[incoming.length - 1];
+                        const chMap = {
+                            'admin_pengirim': 'Admin ↔ Pengirim',
+                            'admin_penerima': 'Admin ↔ Penerima',
+                            'pengirim_traveler': 'Pengirim ↔ Kurir',
+                            'traveler_penerima': 'Kurir ↔ Penerima'
+                        };
+                        window.showIncomingChatToast(
+                            newest.nama || newest.sender_name || 'Pesan Baru',
+                            newest.isi_pesan || newest.pesan || newest.message || '',
+                            chMap[newest.channel] || 'TitipKirim'
+                        );
+                    }
+                    window.__lastKnownChatCount = incoming.length;
+                }
+            }).catch(() => {});
+        }
+        return res;
+    };
+})();
+</script>
 </body>
 </html>
