@@ -117,6 +117,15 @@
                            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                             Lacak Paket
                         </a>
+                    @if(($item->status ?? '') === 'menunggu')
+                        <form action="{{ route('titipan.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus/membatalkan titipan ini?');" style="display:inline-block;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" style="background:#ef4444; color:#fff; border:none; padding:8px 14px; border-radius:9999px; font-size:12px; font-weight:700; cursor:pointer;">
+                                🗑️ Hapus
+                            </button>
+                        </form>
+                    @endif
 
                         @if($isSelesai && empty($item->rating) && auth()->id() === $item->pengirim_id)
                             <button type="button"
