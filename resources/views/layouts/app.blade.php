@@ -291,6 +291,14 @@
                 };
                 const msgInput = document.querySelector('input[placeholder*="Tulis pesan"]');
                 if (msgInput && placeholderMap[ch]) msgInput.placeholder = placeholderMap[ch];
+                const targetBadge = document.getElementById('activeChannelTargetLabel');
+                const targetNames = {
+                    'admin_pengirim': '🔒 Ruang Privat: Admin ↔ Pengirim',
+                    'admin_penerima': '🔒 Ruang Privat: Admin ↔ Penerima',
+                    'pengirim_traveler': '🔒 Ruang Privat: Pengirim ↔ Kurir / Traveler',
+                    'traveler_penerima': '🔒 Ruang Privat: Kurir / Traveler ↔ Penerima'
+                };
+                if (targetBadge && targetNames[ch]) targetBadge.textContent = targetNames[ch];
                 if (typeof loadChatMessages === 'function') loadChatMessages();
                 else if (typeof fetchMessages === 'function') fetchMessages();
             };
