@@ -550,7 +550,8 @@ window.updateChatPartnerSubtitle = function() {
     } else if (ch === 'admin_penerima') {
         subEl.textContent = `${ruteStr} | Lawan Chat: ${penerimaStr}`;
     } else if (ch === 'pengirim_traveler') {
-        subEl.textContent = `${ruteStr} | Lawan Chat: ${kurirStr}`;
+        const myRole = '{{ auth()->user()->role ?? "pengirim" }}';
+        subEl.textContent = myRole === 'traveler' ? `${ruteStr} | Lawan Chat: Pengirim Paket` : `${ruteStr} | Lawan Chat: ${kurirStr}`;
     } else if (ch === 'traveler_penerima') {
         subEl.textContent = `${ruteStr} | Lawan Chat: ${penerimaStr}`;
     }

@@ -141,19 +141,19 @@ class ChatController extends Controller
                     ];
                 });
 
-            return response()->json(['unread_by_channel' => \Illuminate\Support\Facades\DB::table('titipan_chats')
+            return response()->json(['unread_by_channel' => \Illuminate\Support\Facades\DB::table('pesans')
                 ->where('titipan_id', $titipanId ?? ($titipan->id ?? 0))
                 ->where('sender_id', '!=', auth()->id() ?? 0)
-                ->when(\Illuminate\Support\Facades\Schema::hasColumn('titipan_chats', 'is_read'), fn($q) => $q->where('is_read', false))
+                ->when(\Illuminate\Support\Facades\Schema::hasColumn('pesans', 'is_read'), fn($q) => $q->where('is_read', false))
                 ->selectRaw('COALESCE(channel, "pengirim_traveler") as ch, COUNT(*) as total')
                 ->groupBy('ch')
                 ->pluck('total', 'ch'),
             'messages' => $messages]);
         } catch (\Throwable $e) {
-            return response()->json(['unread_by_channel' => \Illuminate\Support\Facades\DB::table('titipan_chats')
+            return response()->json(['unread_by_channel' => \Illuminate\Support\Facades\DB::table('pesans')
                 ->where('titipan_id', $titipanId ?? ($titipan->id ?? 0))
                 ->where('sender_id', '!=', auth()->id() ?? 0)
-                ->when(\Illuminate\Support\Facades\Schema::hasColumn('titipan_chats', 'is_read'), fn($q) => $q->where('is_read', false))
+                ->when(\Illuminate\Support\Facades\Schema::hasColumn('pesans', 'is_read'), fn($q) => $q->where('is_read', false))
                 ->selectRaw('COALESCE(channel, "pengirim_traveler") as ch, COUNT(*) as total')
                 ->groupBy('ch')
                 ->pluck('total', 'ch'),
