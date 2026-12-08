@@ -90,6 +90,25 @@
             </div>
         </div>
 
+        <!-- Estimasi Tiba -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="tanggal_tiba" class="block text-xs font-bold text-slate-700 mb-1.5">
+                    Estimasi Tanggal Tiba <span class="text-slate-400 font-normal">(Opsional)</span>
+                </label>
+                <input type="date" id="tanggal_tiba" name="tanggal_tiba" value="{{ old('tanggal_tiba', $perjalanan->tanggal_tiba ?? '') }}"
+                       class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+            </div>
+
+            <div>
+                <label for="jam_tiba" class="block text-xs font-bold text-slate-700 mb-1.5">
+                    Estimasi Jam Tiba <span class="text-slate-400 font-normal">(WIB)</span>
+                </label>
+                <input type="time" id="jam_tiba" name="jam_tiba" value="{{ old('jam_tiba', $perjalanan->jam_tiba ?? '15:00') }}"
+                       class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+            </div>
+        </div>
+
         <!-- Baris 3: Jenis Transportasi, Kapasitas & Tarif -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div>

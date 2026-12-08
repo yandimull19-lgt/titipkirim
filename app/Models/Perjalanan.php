@@ -14,6 +14,8 @@ class Perjalanan extends Model
         'kota_tujuan',
         'tanggal_berangkat',
         'jam_berangkat',
+        'tanggal_tiba',
+        'jam_tiba',
         'jenis_transportasi',
         'kapasitas_kg',
         'tarif_per_kg',
