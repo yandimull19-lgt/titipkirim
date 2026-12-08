@@ -529,46 +529,66 @@ document.addEventListener('DOMContentLoaded', () => {
     fetch('/chat/rooms' + (autoSelectId ? '?titipan_id=' + autoSelectId : ''), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } }).then(r => r.json()).then(d => updateChatBadges(d.unread || 0)).catch(() => {});
 });
 </script>
+
 <script>
 window.updateChatPartnerSubtitle = function() {
     const ch = document.getElementById('activeChatChannel')?.value || 'pengirim_traveler';
-    const subEl = Array.from(document.querySelectorAll('#chatModal div, #chatModal p, #chatModal span')).find(el =>
-        el.children.length === 0 && el.textContent.includes('Rute:') && (el.textContent.includes('Kurir:') || el.textContent.includes('Pengirim:') || el.textContent.includes('Penerima:'))
+    const subEl = Array.from(document.querySelectorAll('div, p, span')).find(el =>
+        el.children.length === 0 &&
+        el.textContent.includes('Rute:') &&
+        (el.textContent.includes('Kurir:') || el.textContent.includes('Lawan Chat:'))
     );
     if (!subEl) return;
     if (!subEl.dataset.origText) subEl.dataset.origText = subEl.textContent.trim();
     const orig = subEl.dataset.origText;
-    const ruteMatch = orig.match(/Rute:\s*[^|]+/);
-    const kurirMatch = orig.match(/Kurir:\s*[^|]+/);
-    const penerimaMatch = orig.match(/Penerima:\s*[^|]+/);
-    const ruteStr = ruteMatch ? ruteMatch[0].trim() : '';
-    const kurirStr = kurirMatch ? kurirMatch[0].trim() : '';
-    const penerimaStr = penerimaMatch ? penerimaMatch[0].trim() : '';
+    const ruteStr = (orig.match(/Rute:\s*[^|]+/) || [''])[0].trim();
+    const kurirStr = (orig.match(/Kurir:\s*[^|]+/) || ['Kurir: Mull Yandi'])[0].trim();
+    const penerimaStr = (orig.match(/Penerima:\s*[^|]+/) || ['Penerima'])[0].trim();
 
     if (ch === 'admin_pengirim') {
         subEl.textContent = `${ruteStr} | Lawan Chat: Pengirim Paket`;
     } else if (ch === 'admin_penerima') {
-        subEl.textContent = `${ruteStr} | Lawan Chat: ${penerimaStr || 'Penerima'}`;
+        subEl.textContent = `${ruteStr} | Lawan Chat: ${penerimaStr}`;
     } else if (ch === 'pengirim_traveler') {
-        subEl.textContent = `${ruteStr} | Lawan Chat: ${kurirStr || 'Kurir / Traveler'} ↔ Pengirim`;
+        subEl.textContent = `${ruteStr} | Lawan Chat: ${kurirStr}`;
     } else if (ch === 'traveler_penerima') {
-        subEl.textContent = `${ruteStr} | Lawan Chat: ${kurirStr || 'Kurir'} ↔ ${penerimaStr || 'Penerima'}`;
+        subEl.textContent = `${ruteStr} | Lawan Chat: ${penerimaStr}`;
     }
 };
 
-// Otomatis panggil saat saluran diubah atau saat daftar paket diklik
-document.addEventListener('click', function(e) {
-    if (e.target.closest('.chat-ch-btn') || e.target.closest('#chatRoomList')) {
-        setTimeout(window.updateChatPartnerSubtitle, 80);
+// Pastikan saat tombol saluran chat diklik, pesan langsung dimuat ulang untuk channel baru
+window.setChatChannel = function(ch, btn) {
+    const inp = document.getElementById('activeChatChannel');
+    if (inp) inp.value = ch;
+    document.querySelectorAll('.chat-ch-btn').forEach(b => {
+        b.style.background = '#e2e8f0';
+        b.style.color = '#334155';
+    });
+    if (btn) {
+        btn.style.background = '#1d4ed8';
+        btn.style.color = '#fff';
     }
-});
+    const placeholderMap = {
+        'admin_pengirim': 'Tulis pesan Admin untuk Pengirim...',
+        'admin_penerima': 'Tulis pesan Admin untuk Penerima...',
+        'pengirim_traveler': 'Tulis pesan untuk Kurir / Traveler...',
+        'traveler_penerima': 'Tulis pesan untuk Penerima...'
+    };
+    const msgInput = document.querySelector('input[placeholder*="Tulis pesan"]');
+    if (msgInput && placeholderMap[ch]) msgInput.placeholder = placeholderMap[ch];
 
-// Pastikan setiap request GET/POST ke endpoint chat membawa parameter channel yang sedang dipilih
+    window.updateChatPartnerSubtitle();
+    if (typeof window.activeChatTitipanId !== 'undefined' && window.activeChatTitipanId && typeof loadChatMessages === 'function') {
+        loadChatMessages(window.activeChatTitipanId);
+    }
+};
+
+// Sisipkan channel aktif pada setiap fetch ke /chat/
 (function() {
     const origFetch = window.fetch;
     window.fetch = function(url, opts = {}) {
         const ch = document.getElementById('activeChatChannel')?.value || 'pengirim_traveler';
-        if (typeof url === 'string' && url.includes('/chat/')) {
+        if (typeof url === 'string' && url.includes('/chat')) {
             if (!opts.method || opts.method.toUpperCase() === 'GET') {
                 const sep = url.includes('?') ? '&' : '?';
                 if (!url.includes('channel=')) url = url + sep + 'channel=' + encodeURIComponent(ch);
@@ -580,7 +600,9 @@ document.addEventListener('click', function(e) {
                 } catch (e) {}
             }
         }
-        return origFetch.call(this, url, opts);
+        const p = origFetch.call(this, url, opts);
+        p.then(() => setTimeout(window.updateChatPartnerSubtitle, 60)).catch(() => {});
+        return p;
     };
 })();
 </script>
