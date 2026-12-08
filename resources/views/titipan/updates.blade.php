@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Update Pengiriman')
+@section('title', 'Update Pengiriman & Rute Antar Multi-Drop')
 
 @section('content')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -11,36 +11,44 @@
     <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold text-blue-100 mb-2">
-                <span>&#128666;</span> Kendali Status Kurir / Traveler
+                <span>&#128666;</span> Kendali Kurir / Traveler (Multi-Drop)
             </span>
-            <h1 class="text-2xl font-extrabold tracking-tight">Update Pengiriman</h1>
+            <h1 class="text-2xl font-extrabold tracking-tight">Update Pengiriman &amp; Titik Antar</h1>
             <p class="text-xs md:text-sm text-blue-100 mt-1">
-                Perbarui status perjalanan paket secara real-time. Peta rute di bawah otomatis memperbarui titik posisi kurir.
+                Setiap paket memiliki titik alamat penerima masing-masing di kota tujuan. Perbarui status per resi saat paket diantarkan satu per satu.
             </p>
         </div>
-        <div class="bg-white/15 backdrop-blur-xs px-4 py-3 rounded-2xl border border-white/20">
-            <p class="text-[11px] text-blue-100 font-semibold">Total Paket</p>
-            <p class="text-xl font-extrabold">{{ $titipans->total() ?? $titipans->count() }} Paket</p>
+        <div class="flex items-center gap-3">
+            <div class="bg-white/15 backdrop-blur-xs px-4 py-3 rounded-2xl border border-white/20">
+                <p class="text-[11px] text-blue-100 font-semibold">Total Muatan</p>
+                <p class="text-xl font-extrabold">{{ $titipans->total() ?? $titipans->count() }} Paket</p>
+            </div>
         </div>
     </div>
 </div>
 
-<!-- Peta Monitoring Rute Traveler -->
+@if(session('success'))
+    <div class="mb-5 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-bold flex items-center gap-2">
+        <span>&#10003;</span> {{ session('success') }}
+    </div>
+@endif
+
+<!-- Peta Monitoring Multi-Titik Traveler -->
 @if($titipans->count() > 0)
 <div class="bg-white rounded-3xl shadow-xs border border-slate-200/80 overflow-hidden mb-6">
     <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
             <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm">&#128506;</span>
             <div>
-                <h2 class="text-sm md:text-base font-extrabold text-slate-800">Peta Pantauan Posisi Paket Aktif</h2>
-                <p class="text-[11px] text-slate-400">Klik marker pada peta untuk melihat detail resi dan status pengiriman</p>
+                <h2 class="text-sm md:text-base font-extrabold text-slate-800">Peta Sebaran Titik Antar Penerima (Multi-Drop)</h2>
+                <p class="text-[11px] text-slate-400">Pin merah menandai alamat spesifik tiap penerima di kota tujuan; pin biru menandai posisi paket</p>
             </div>
         </div>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Tracking Active
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Multi-Drop Tracking Active
         </span>
     </div>
-    <div id="travelerTrackingMap" class="w-full h-72 z-0"></div>
+    <div id="travelerTrackingMap" class="w-full h-80 z-0"></div>
 </div>
 @endif
 
@@ -49,9 +57,9 @@
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
         <div class="flex items-center gap-2">
             <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-sm">&#128205;</span>
-            <h2 class="text-sm md:text-base font-extrabold text-slate-800">Daftar Paket Aktif &amp; Riwayat Pengiriman</h2>
+            <h2 class="text-sm md:text-base font-extrabold text-slate-800">Daftar Paket &amp; Alamat Spesifik Penerima</h2>
         </div>
-        <span class="text-xs font-bold text-slate-500">Menampilkan {{ $titipans->count() }} data</span>
+        <span class="text-xs font-bold text-slate-500">Menampilkan {{ $titipans->count() }} paket</span>
     </div>
 
     <div class="overflow-x-auto">
@@ -59,23 +67,24 @@
             <thead>
                 <tr class="bg-slate-50/80 border-b border-slate-200/70 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                     <th class="py-3.5 px-5">Resi &amp; Barang</th>
-                    <th class="py-3.5 px-4">Rute &amp; Penerima</th>
-                    <th class="py-3.5 px-4">Status Peta Saat Ini</th>
-                    <th class="py-3.5 px-5 text-right">Ubah Progres &amp; Komunikasi</th>
+                    <th class="py-3.5 px-4">Penerima &amp; Alamat Spesifik</th>
+                    <th class="py-3.5 px-4">Status &amp; Posisi</th>
+                    <th class="py-3.5 px-5 text-right">Update Per Paket &amp; Chat</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-xs md:text-sm">
                 @php $mapItems = []; @endphp
-                @forelse($titipans as $titipan)
+                @forelse($titipans as $idx => $titipan)
                     @php
                         $kodeResi = '#TK-' . str_pad($titipan->id, 5, '0', STR_PAD_LEFT);
                         $statusRaw = strtolower($titipan->status ?? 'menunggu');
                         $beratTampil = $titipan->berat_kg ?? $titipan->berat ?? 0;
-                        $kotaAsal = $titipan->perjalanan->kota_asal ?? 'Padang';
-                        $kotaTujuan = $titipan->perjalanan->kota_tujuan ?? 'Pekanbaru';
+                        $kotaAsal = $titipan->perjalanan->kota_asal ?? 'Batusangkar';
+                        $kotaTujuan = $titipan->perjalanan->kota_tujuan ?? 'Jakarta Pusat';
+                        $alamatDetail = $titipan->alamat_penerima ?? $titipan->catatan ?? $kotaTujuan;
                         $progres = match($statusRaw) {
                             'selesai' => 1.0,
-                            'dalam_perjalanan' => 0.6,
+                            'dalam_perjalanan' => 0.65,
                             'dijemput' => 0.3,
                             'diterima', 'diproses' => 0.15,
                             default => 0.0,
@@ -88,19 +97,22 @@
                             default => 'bg-amber-50 text-amber-700 border-amber-200',
                         };
                         $posisiPeta = match($statusRaw) {
-                            'selesai' => 'Tiba di ' . $kotaTujuan . ' (100%)',
-                            'dalam_perjalanan' => 'Sedang melintas menuju ' . $kotaTujuan . ' (60%)',
-                            'dijemput' => 'Paket sudah dijemput di ' . $kotaAsal . ' (30%)',
+                            'selesai' => 'Tiba di alamat penerima (' . $kotaTujuan . ' - 100%)',
+                            'dalam_perjalanan' => 'Menuju titik antar di ' . $kotaTujuan . ' (65%)',
+                            'dijemput' => 'Dijemput di ' . $kotaAsal . ' (30%)',
                             'diterima', 'diproses' => 'Dikonfirmasi di ' . $kotaAsal . ' (15%)',
                             default => 'Menunggu di ' . $kotaAsal . ' (0%)',
                         };
                         $mapItems[] = [
+                            'index' => $idx,
                             'resi' => $kodeResi,
                             'barang' => $titipan->nama_barang,
+                            'penerima' => $titipan->nama_penerima ?? 'Penerima',
                             'asal' => strtolower(trim($kotaAsal)),
                             'tujuan' => strtolower(trim($kotaTujuan)),
                             'asalLabel' => $kotaAsal,
                             'tujuanLabel' => $kotaTujuan,
+                            'alamat' => $alamatDetail,
                             'progres' => $progres,
                             'statusLabel' => $posisiPeta,
                         ];
@@ -111,15 +123,15 @@
                             <div class="font-extrabold text-slate-900">{{ $titipan->nama_barang }} ({{ $beratTampil }} kg)</div>
                             <div class="text-[11px] text-slate-500">Pengirim: {{ $titipan->user->name ?? 'Pengirim' }}</div>
                         </td>
-                        <td class="py-4 px-4">
-                            <div class="font-bold text-slate-800">{{ $kotaAsal }} &rarr; {{ $kotaTujuan }}</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Penerima: <strong>{{ $titipan->nama_penerima ?? '-' }}</strong></div>
+                        <td class="py-4 px-4 max-w-xs">
+                            <div class="font-bold text-slate-800">{{ $titipan->nama_penerima ?? '-' }} <span class="text-[11px] font-normal text-slate-500">({{ $kotaAsal }} &rarr; {{ $kotaTujuan }})</span></div>
+                            <div class="text-[11px] text-blue-700 font-semibold mt-0.5">&#128204; {{ $alamatDetail }}</div>
                         </td>
                         <td class="py-4 px-4">
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-extrabold capitalize {{ $badgeClass }}">
                                 <span class="w-1.5 h-1.5 rounded-full bg-current"></span> {{ str_replace('_', ' ', $statusRaw) }}
                             </span>
-                            <div class="text-[11px] text-slate-500 mt-1">&#128205; {{ $posisiPeta }}</div>
+                            <div class="text-[11px] text-slate-500 mt-1">{{ $posisiPeta }}</div>
                         </td>
                         <td class="py-4 px-5 text-right">
                             <div class="inline-flex flex-wrap items-center justify-end gap-2">
@@ -129,7 +141,7 @@
                                         <option value="diterima" {{ in_array($statusRaw, ['diterima', 'diproses']) ? 'selected' : '' }}>Diterima Traveler</option>
                                         <option value="dijemput" {{ $statusRaw === 'dijemput' ? 'selected' : '' }}>Dijemput dari Pengirim</option>
                                         <option value="dalam_perjalanan" {{ $statusRaw === 'dalam_perjalanan' ? 'selected' : '' }}>Dalam Perjalanan</option>
-                                        <option value="selesai" {{ $statusRaw === 'selesai' ? 'selected' : '' }}>Selesai / Tiba di Tujuan</option>
+                                        <option value="selesai" {{ $statusRaw === 'selesai' ? 'selected' : '' }}>Selesai / Tiba di Penerima</option>
                                     </select>
                                     <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">Simpan</button>
                                 </form>
@@ -168,50 +180,60 @@ document.addEventListener('DOMContentLoaded', function () {
         'padang panjang': [-0.4667, 100.4000],
         'sinjunjung': [-0.6928, 100.9553],
         'sijunjung': [-0.6928, 100.9553],
-        'dharmasraya': [-1.0458, 101.5642],
-        'pasaman': [0.1453, 100.1653],
         'pekanbaru': [0.5071, 101.4478],
-        'jambi': [-1.6101, 103.6131],
-        'medan': [3.5952, 98.6722],
-        'jakarta': [-6.2088, 106.8456]
+        'jakarta': [-6.2088, 106.8456],
+        'jakarta pusat': [-6.1862, 106.8341]
+    };
+
+    const subCoords = {
+        'menteng': [-6.1950, 106.8322],
+        'tanah abang': [-6.2014, 106.8147],
+        'kemayoran': [-6.1618, 106.8549],
+        'senen': [-6.1781, 106.8427],
+        'gambir': [-6.1754, 106.8272],
+        'cempaka putih': [-6.1764, 106.8689],
+        'johar baru': [-6.1839, 106.8569],
+        'sawah besar': [-6.1536, 106.8336],
+        'cikini': [-6.1903, 106.8404],
+        'sudirman': [-6.2088, 106.8218]
     };
 
     const items = @json($mapItems);
-    const map = L.map('travelerTrackingMap').setView([-0.45, 100.85], 8);
+    const map = L.map('travelerTrackingMap').setView([-3.2, 103.5], 6);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap'
     }).addTo(map);
 
     const bounds = [];
     items.forEach(item => {
-        const subCoords = {
-            'menteng': [-6.1950, 106.8322],
-            'tanah abang': [-6.2014, 106.8147],
-            'kemayoran': [-6.1618, 106.8549],
-            'senen': [-6.1781, 106.8427],
-            'gambir': [-6.1754, 106.8272],
-            'cempaka putih': [-6.1764, 106.8689],
-            'johar baru': [-6.1839, 106.8569],
-            'sawah besar': [-6.1536, 106.8336]
-        };
-        const start = coords[item.asal] || [-0.9471, 100.4172];
-        let end = coords[item.tujuan] || [0.5071, 101.4478];
-        const detailLower = (item.alamat || item.tujuan || '').toLowerCase();
+        const start = coords[item.asal] || [-0.4556, 100.5919];
+        let end = coords[item.tujuan] || [-6.1862, 106.8341];
+        const detailLower = (item.alamat || '').toLowerCase();
+
+        let matchedSub = false;
         for (const [k, v] of Object.entries(subCoords)) {
-            if (detailLower.includes(k)) { end = v; break; }
+            if (detailLower.includes(k)) { end = v; matchedSub = true; break; }
         }
+        // Jika kecamatan belum spesifik, beri offset kecil agar tiap titik multi-drop tetap terlihat terpisah
+        if (!matchedSub && item.index > 0) {
+            const angle = (item.index * 0.9);
+            end = [end[0] + Math.sin(angle) * 0.012, end[1] + Math.cos(angle) * 0.012];
+        }
+
         const curLat = start[0] + (end[0] - start[0]) * item.progres;
         const curLng = start[1] + (end[1] - start[1]) * item.progres;
 
-        L.polyline([start, end], { color: '#2563EB', weight: 3, dashArray: '6, 6' }).addTo(map);
-        L.circleMarker(end, { radius: 6, color: '#DC2626', fillColor: '#EF4444', fillOpacity: 0.9 })
-            .addTo(map).bindPopup(`<strong>Tujuan: ${item.tujuanLabel}</strong>`);
+        L.polyline([start, end], { color: '#2563EB', weight: 2.5, dashArray: '6, 6' }).addTo(map);
+        L.circleMarker(end, { radius: 6, color: '#DC2626', fillColor: '#EF4444', fillOpacity: 0.95 })
+            .addTo(map)
+            .bindPopup(`<strong>Titik Antar ${item.resi}</strong><br>Penerima: ${item.penerima}<br>Alamat: ${item.alamat}`);
 
         const marker = L.marker([curLat, curLng]).addTo(map);
         marker.bindPopup(`
             <div style="font-size:12px;">
                 <strong>${item.resi} - ${item.barang}</strong><br>
-                Rute: ${item.asalLabel} &rarr; ${item.tujuanLabel}<br>
+                Penerima: <strong>${item.penerima}</strong><br>
+                Alamat: ${item.alamat}<br>
                 <span style="color:#0F388A;font-weight:bold;">${item.statusLabel}</span>
             </div>
         `);
