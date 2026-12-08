@@ -91,7 +91,40 @@
 @if($daftarTitipan->count() > 0)
     <div class="space-y-6">
         @foreach($daftarTitipan as $titipan)
-            @php
+            
+@php
+    $dbStatus = strtolower(trim($titipan->status ?? 'menunggu'));
+    $waktuBerangkat = \Carbon\Carbon::parse(($titipan->perjalanan->tanggal_berangkat ?? now()->toDateString()) . ' ' . ($titipan->perjalanan->jam_berangkat ?? '00:00:00'));
+    $waktuTiba = !empty($titipan->perjalanan->tanggal_tiba)
+        ? \Carbon\Carbon::parse($titipan->perjalanan->tanggal_tiba . ' ' . ($titipan->perjalanan->jam_tiba ?? '23:59:00'))
+        : $waktuBerangkat->copy()->addDays(2);
+
+    if ($dbStatus === 'selesai') {
+        $stepAktif = 5;
+        $persenPeta = 100;
+        $labelStatus = 'Selesai';
+    } elseif ($dbStatus === 'dalam_perjalanan') {
+        $stepAktif = 4;
+        $totalDetik = max(1, $waktuBerangkat->diffInSeconds($waktuTiba, false));
+        $berjalanDetik = max(0, $waktuBerangkat->diffInSeconds(now(), false));
+        $rasio = min(0.85, max(0.25, $berjalanDetik / $totalDetik));
+        $persenPeta = (int) round($rasio * 100);
+        $labelStatus = 'Dalam Perjalanan';
+    } elseif ($dbStatus === 'dijemput') {
+        $stepAktif = 3;
+        $persenPeta = 15;
+        $labelStatus = 'Dijemput';
+    } elseif (in_array($dbStatus, ['diterima', 'diproses'])) {
+        $stepAktif = 2;
+        $persenPeta = 5;
+        $labelStatus = 'Diterima Traveler';
+    } else {
+        $stepAktif = 1;
+        $persenPeta = 0;
+        $labelStatus = 'Dikemas / Menunggu';
+    }
+@endphp
+@php
                 $statusRaw = strtolower(str_replace('_', ' ', $titipan->status ?? 'menunggu'));
                 $isDitolak = in_array($statusRaw, ['ditolak', 'dibatalkan', 'cancelled', 'rejected']);
 
@@ -104,16 +137,16 @@
                     : '08:00';
                 $jadwalBerangkatAuto = \Carbon\Carbon::parse($tglBerangkatAuto->format('Y-m-d') . ' ' . $jamBerangkatAuto);
 
-                $autoStep = 1;
+                $stepAktif = 1;
                 if (!$isDitolak) {
                     if (now()->greaterThanOrEqualTo($jadwalBerangkatAuto->copy()->addHours(3))) {
-                        $autoStep = 5;
+                        $stepAktif = ($titipan->status === 'selesai' ? 5 : 4);
                     } elseif (now()->greaterThanOrEqualTo($jadwalBerangkatAuto)) {
-                        $autoStep = 4;
+                        $stepAktif = 4;
                     } elseif (now()->greaterThanOrEqualTo($jadwalBerangkatAuto->copy()->subMinutes(45))) {
-                        $autoStep = 3;
+                        $stepAktif = 3;
                     } elseif (now()->greaterThanOrEqualTo($jadwalBerangkatAuto->copy()->subHours(2))) {
-                        $autoStep = 2;
+                        $stepAktif = 2;
                     }
                 }
 
@@ -126,16 +159,16 @@
                     default => 1,
                 };
 
-                $currentStep = $isDitolak ? 1 : max($dbStep, $autoStep);
+                $stepAktif = $isDitolak ? 1 : max($dbStep, $stepAktif);
 
                 $statusKeyMap = [1 => 'menunggu', 2 => 'diterima', 3 => 'dijemput', 4 => 'dalam_perjalanan', 5 => 'selesai'];
-                if (!$isDitolak && $currentStep > $dbStep && isset($statusKeyMap[$currentStep])) {
-                    $titipan->update(['status' => $statusKeyMap[$currentStep]]);
-                    $statusRaw = str_replace('_', ' ', $statusKeyMap[$currentStep]);
+                if (!$isDitolak && $stepAktif > $dbStep && isset($statusKeyMap[$stepAktif])) {
+                    $titipan->update(['status' => $statusKeyMap[$stepAktif]]);
+                    $statusRaw = str_replace('_', ' ', $statusKeyMap[$stepAktif]);
                 }
 
                 // Persentase posisi kurir di peta berdasarkan tahap pengiriman
-                $progressRatio = match($currentStep) {
+                $progressRatio = match($stepAktif) {
                     1 => 0.0,
                     2 => 0.18,
                     3 => 0.38,
@@ -184,12 +217,12 @@
                 $waktuDijemput =$waktuBerangkatFull->copy()->subMinutes(45);
                 $waktuSampai =$titipan->updated_at ? \Carbon\Carbon::parse($titipan->updated_at) :$waktuBerangkatFull->copy()->addHours(4);
 
-                $statusPetaLabel = match($currentStep) {
+                $statusPetaLabel = match($stepAktif) {
                     1 => 'Menunggu konfirmasi traveler di ' . $kotaAsal,
                     2 => 'Traveler bersiap menjemput paket di ' .$kotaAsal,
                     3 => 'Paket sudah dijemput di ' . $kotaAsal . ', siap berangkat',
                     4 => 'Traveler sedang dalam perjalanan menuju ' .$kotaTujuan,
-                    5 => 'Paket telah tiba di ' . $kotaTujuan . ' & diterima oleh ' .$titipan->nama_penerima,
+                    5 => '{{ $dbStatus === "selesai" ? "Paket telah tiba di" : "Kurir dalam perjalanan menuju" }} ' . $kotaTujuan . ' & diterima oleh ' .$titipan->nama_penerima,
                     default => 'Dalam proses',
                 };
 
@@ -204,32 +237,32 @@
                         'danger' => true,
                     ];
                 } else {
-                    if ($currentStep >= 5) {$logs[] = [
+                    if ($stepAktif >= 5) {$logs[] = [
                             'title' => 'Paket Telah Sampai & Diterima (' . $kotaTujuan . ')',
                             'desc'  => 'Barang diterima oleh ' . $titipan->nama_penerima . ' dengan selamat. Transaksi selesai.',
                             'time'  => $waktuSampai->format('d M Y H:i'),
-                            'active' => $currentStep === 5,
+                            'active' => $stepAktif === 5,
                         ];
                     }
-                    if ($currentStep >= 4) {$logs[] = [
+                    if ($stepAktif >= 4) {$logs[] = [
                             'title' => 'Dalam Perjalanan Menuju ' . $kotaTujuan,
                             'desc'  => 'Traveler (' . $namaTraveler . ') sedang menempuh rute ' . $kotaAsal . ' → ' .$kotaTujuan . '.',
                             'time'  => $waktuBerangkatFull->format('d M Y H:i'),
-                            'active' => $currentStep === 4,
+                            'active' => $stepAktif === 4,
                         ];
                     }
-                    if ($currentStep >= 3) {$logs[] = [
+                    if ($stepAktif >= 3) {$logs[] = [
                             'title' => 'Barang Telah Dijemput / Diserahkan ke Traveler',
                             'desc'  => 'Paket (' . $titipan->berat_kg . ' kg) sudah berada di tangan traveler di titik jemput ' .$kotaAsal . '.',
                             'time'  => $waktuDijemput->format('d M Y H:i'),
-                            'active' => $currentStep === 3,
+                            'active' => $stepAktif === 3,
                         ];
                     }
-                    if ($currentStep >= 2) {$logs[] = [
+                    if ($stepAktif >= 2) {$logs[] = [
                             'title' => 'Permintaan Diterima oleh Traveler',
                             'desc'  => $namaTraveler . ' menyetujui titipan dan menyiapkan kapasitas bagasi.',
                             'time'  => $waktuDiterima->format('d M Y H:i'),
-                            'active' => $currentStep === 2,
+                            'active' => $stepAktif === 2,
                         ];
                     }
                 }
@@ -238,19 +271,19 @@
                     'title' => 'Permintaan Titipan Dibuat',
                     'desc'  => 'Pengajuan pengiriman ' . $titipan->nama_barang . ' tujuan ' .$kotaTujuan . ' berhasil dikirim.',
                     'time'  => $waktuBuat->format('d M Y H:i'),
-                    'active' => $currentStep === 1 && !$isDitolak,
+                    'active' => $stepAktif === 1 && !$isDitolak,
                 ];
             @endphp
 
             <div class="bg-white rounded-3xl border border-slate-200/70 shadow-sm hover:shadow-md transition overflow-hidden">
                 <!-- Banner Estimasi Tiba ala Shopee -->
                 @if(!$isDitolak)
-                    <div class="px-6 py-3.5 {{ $currentStep === 5 ? 'bg-emerald-600' : 'bg-gradient-to-r from-teal-600 to-emerald-600' }} text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="px-6 py-3.5 {{ $stepAktif === 5 ? 'bg-emerald-600' : 'bg-gradient-to-r from-teal-600 to-emerald-600' }} text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
-                            <span class="text-lg">{{ $currentStep === 5 ? '🎉' : '🚚' }}</span>
+                            <span class="text-lg">{{ $stepAktif === 5 ? '🎉' : '🚚' }}</span>
                             <div>
                                 <p class="text-xs md:text-sm font-extrabold tracking-tight">
-                                    @if($currentStep === 5)
+                                    @if($stepAktif === 5)
                                         Pesanan Selesai • Diterima pada {{ $waktuSampai->format('d M Y, H:i') }} WIB
                                     @else
                                         Estimasi barang tiba: {{ $rentangEstimasi }}
@@ -273,7 +306,7 @@
                                     <span>Salin</span>
                                 </button>
                             </div>
-                            @if($currentStep === 5 && empty($titipan->rating) && auth()->id() ===$titipan->pengirim_id)
+                            @if($stepAktif === 5 && empty($titipan->rating) && auth()->id() ===$titipan->pengirim_id)
                                 <a href="{{ route('titipan.index') }}"
                                    class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-extrabold transition">
                                     ★ Nilai Traveler
@@ -428,7 +461,7 @@
                                 <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
                                     {{ ucfirst($statusRaw) }}
                                 </span>
-                            @elseif($currentStep == 5)
+                            @elseif($stepAktif == 5)
                                 <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
                                     Selesai
                                 </span>
@@ -438,7 +471,7 @@
                                 </span>
                             @endif
 
-                            @if($canUpdateStatus && !$isDitolak &&$currentStep < 5)
+                            @if($canUpdateStatus && !$isDitolak &&$stepAktif < 5)
                                 <form action="{{ route('titipan.status', $titipan->id) }}" method="POST" onsubmit="return confirm('Tolak atau batalkan titipan ini?')">
                                     @csrf
                                     @method('PATCH')
@@ -456,14 +489,14 @@
                     @if(!$isDitolak)
                         <div class="mt-5 pb-5 border-b border-slate-100">
                                                         <div class="flex items-center justify-between mb-2">
-                                <p class="text-[11px] text-slate-500 font-medium">Progres Pengiriman (Berjalan Otomatis Sesuai Jadwal Keberangkatan):</p>
-                                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">Auto-Tracking Aktif</span>
+                                <p class="text-[11px] text-slate-500 font-medium">Status & Progres Pengiriman (Disinkronkan Langsung dengan Traveler):</p>
+                                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">Sinkronisasi Real-Time Traveler</span>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
                                 @foreach($tahapan as $stepNum => $step)
                                     @php
-                                        $isActive = $stepNum === $currentStep;
-                                        $isPassed = $stepNum < $currentStep;
+                                        $isActive = $stepNum === $stepAktif;
+                                        $isPassed = $stepNum < $stepAktif;
                                         $btnClass = $isActive
                                             ? 'bg-gradient-to-r from-[#0F388A] to-[#1D56C9] border-blue-700 text-white font-bold shadow-md shadow-blue-900/15'
                                             : ($isPassed
