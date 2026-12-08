@@ -32,6 +32,9 @@ class PerjalananController extends Controller
 
     public function mine()
     {
+        if (auth()->check() && auth()->user()->role === 'pengirim') {
+            abort(403, 'Hanya akun Traveler yang dapat mengelola jadwal rute perjalanan.');
+        }
         $perjalanans = Perjalanan::where('user_id', auth()->id())
             ->latest()
             ->paginate(10);
@@ -41,11 +44,17 @@ class PerjalananController extends Controller
 
     public function create()
     {
+        if (auth()->check() && auth()->user()->role === 'pengirim') {
+            abort(403, 'Hanya akun Traveler yang dapat mengelola jadwal rute perjalanan.');
+        }
         return view('perjalanan.create');
     }
 
     public function store(Request $request)
     {
+        if (auth()->check() && auth()->user()->role === 'pengirim') {
+            abort(403, 'Hanya akun Traveler yang dapat mengelola jadwal rute perjalanan.');
+        }
         $data = $request->validate([
             'kota_asal' => 'required|string|max:100',
             'kota_tujuan' => 'required|string|max:100',
@@ -67,6 +76,9 @@ class PerjalananController extends Controller
 
     public function edit(Perjalanan $perjalanan)
     {
+        if (auth()->check() && auth()->user()->role === 'pengirim') {
+            abort(403, 'Hanya akun Traveler yang dapat mengelola jadwal rute perjalanan.');
+        }
         abort_unless($perjalanan->user_id === auth()->id() || auth()->user()->role === 'admin', 403);
 
         return view('perjalanan.edit', compact('perjalanan'));
@@ -74,6 +86,9 @@ class PerjalananController extends Controller
 
     public function update(Request $request, Perjalanan $perjalanan)
     {
+        if (auth()->check() && auth()->user()->role === 'pengirim') {
+            abort(403, 'Hanya akun Traveler yang dapat mengelola jadwal rute perjalanan.');
+        }
         abort_unless($perjalanan->user_id === auth()->id() || auth()->user()->role === 'admin', 403);
 
         $data = $request->validate([
@@ -96,6 +111,9 @@ class PerjalananController extends Controller
 
     public function destroy(Perjalanan $perjalanan)
     {
+        if (auth()->check() && auth()->user()->role === 'pengirim') {
+            abort(403, 'Hanya akun Traveler yang dapat mengelola jadwal rute perjalanan.');
+        }
         abort_unless($perjalanan->user_id === auth()->id() || auth()->user()->role === 'admin', 403);
         $perjalanan->delete();
 

@@ -186,6 +186,13 @@ class TitipanController extends Controller
 
     public function updateStatus(Request $request, Titipan $titipan)
     {
+        $user = auth()->user();
+        $pemilikRuteId = $titipan->perjalanan->user_id ?? null;
+
+        if ($user->role !== 'admin' && (int) $pemilikRuteId !== (int) $user->id) {
+            abort(403, 'Anda tidak berhak mengonfirmasi titipan pada rute traveler lain.');
+        }
+
         $request->validate([
             'status' => 'required|string|max:50',
         ]);
@@ -194,6 +201,12 @@ class TitipanController extends Controller
             'status' => $request->status,
         ]);
 
-        return back()->with('success', 'Status pengiriman berhasil diperbarui.');
+        $pesan = match($request->status) {
+            'diproses', 'diterima' => 'Titipan berhasil diterima! Silakan koordinasi penjemputan melalui Chat TitipKirim.',
+            'ditolak' => 'Permintaan titipan telah ditolak.',
+            default => 'Status pengiriman berhasil diperbarui.',
+        };
+
+        return back()->with('success', $pesan);
     }
 }
