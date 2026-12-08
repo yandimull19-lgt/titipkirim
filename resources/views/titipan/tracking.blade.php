@@ -750,4 +750,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+
+<script>setInterval(() => { if (!document.hidden) window.location.reload(); }, 15000);</script>
 @endsection
