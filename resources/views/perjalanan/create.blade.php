@@ -161,7 +161,34 @@
                class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">
                 Batal
             </a>
-            <button type="submit"
+            @if((auth()->user()->role ?? '') === 'pengirim')
+    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3 mb-4">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Detail Barang & Penerima (Permintaan Titipan Baru)</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Barang Titipan</label>
+                <input type="text" name="nama_barang" required placeholder="Contoh: Paket Pakaian & Oleh-oleh" class="w-full rounded-lg border-slate-300 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Berat (Kg)</label>
+                <input type="number" name="berat_kg" value="2" min="1" required class="w-full rounded-lg border-slate-300 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penerima di Kota Tujuan</label>
+                <input type="text" name="nama_penerima" required placeholder="Nama penerima di Bandung" class="w-full rounded-lg border-slate-300 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WhatsApp Penerima</label>
+                <input type="text" name="no_hp_penerima" required placeholder="0812xxxxxxxx" class="w-full rounded-lg border-slate-300 text-sm">
+            </div>
+            <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap Penerima</label>
+                <input type="text" name="alamat_penerima" required placeholder="Contoh: Jl. Dago No. 45, Kec. Coblong, Bandung" class="w-full rounded-lg border-slate-300 text-sm">
+            </div>
+        </div>
+    </div>
+@endif
+<button type="submit"
                     class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/25 transition flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 <span>Simpan Perjalanan</span>

@@ -52,6 +52,11 @@ class PerjalananController extends Controller
 
     public function store(Request $request)
     {
+        $isPengirim = (auth()->user()->role ?? '') === 'pengirim';
+        $travelerId = $isPengirim
+            ? (\App\Models\User::where('role', 'traveler')->value('id') ?? 3)
+            : auth()->id();
+
         if (auth()->check() && auth()->user()->role === 'pengirim') {
             abort(403, 'Hanya akun Traveler yang dapat mengelola jadwal rute perjalanan.');
         }
