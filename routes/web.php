@@ -80,3 +80,4 @@ Route::get('/chat/{titipan}/messages', [\App\Http\Controllers\ChatController::cl
 Route::post('/chat/{titipan}/send', [\App\Http\Controllers\ChatController::class, 'send'])->name('chat.send.public');
 Route::put('/chat/message/{pesan}', [\App\Http\Controllers\ChatController::class, 'update'])->name('chat.update.public');
 Route::delete('/chat/message/{pesan}', [\App\Http\Controllers\ChatController::class, 'destroy'])->name('chat.destroy.public');
+Route::delete('/titipan/{titipan}', [\App\Http\Controllers\TitipanController::class, 'destroy'])->middleware('auth')->name('titipan.destroy');

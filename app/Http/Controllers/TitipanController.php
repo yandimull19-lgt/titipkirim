@@ -221,4 +221,28 @@ class TitipanController extends Controller
 
         return back()->with('success', $pesan);
     }
+
+    public function destroy(\App\Models\Titipan $titipan)
+    {
+        $user = auth()->user();
+        $isTravelerOwner = $titipan->perjalanan && $titipan->perjalanan->user_id === $user->id;
+        $isPengirimOwner = $titipan->pengirim_id === $user->id;
+
+        if (!$isTravelerOwner && !$isPengirimOwner && ($user->role ?? '') !== 'admin') {
+            abort(403, 'Anda tidak memiliki izin menghapus titipan ini.');
+        }
+
+        $perjalananId = $titipan->perjalanan_id;
+        $titipan->delete();
+
+        // Hapus otomatis rute perjalanan jika tidak ada lagi titipan di dalamnya
+        if ($perjalananId && \App\Models\Titipan::where('perjalanan_id', $perjalananId)->count() === 0) {
+            $perjalanan = \App\Models\Perjalanan::find($perjalananId);
+            if ($perjalanan && str_contains($perjalanan->jenis_transportasi ?? '', 'Menunggu Konfirmasi')) {
+                $perjalanan->delete();
+            }
+        }
+
+        return back()->with('success', 'Data titipan berhasil dihapus.');
+    }
 }
