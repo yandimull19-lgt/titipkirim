@@ -73,7 +73,8 @@
 
         <!-- Baris 2: Tanggal Berangkat & Jam Berangkat -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div>
+            @if((auth()->user()->role ?? '') !== 'pengirim')
+<div>
                 <label for="tanggal_berangkat" class="block text-xs font-bold text-slate-700 mb-1.5">
                     Tanggal Berangkat <span class="text-rose-500">*</span>
                 </label>
@@ -146,7 +147,13 @@
         </div>
 
         <!-- Baris 4: Catatan -->
-        <div>
+        @else
+    <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-800 flex items-center gap-2 mb-4">
+        <span>ℹ️</span>
+        <span><strong>Jadwal Berangkat, Estimasi Tiba, Transportasi & Tarif</strong> akan diisi dan dikonfirmasi langsung oleh <strong>Traveler</strong> setelah Anda mengirim permintaan titipan ini.</span>
+    </div>
+@endif
+<div>
             <label for="catatan" class="block text-xs font-bold text-slate-700 mb-1.5">
                 Catatan Tambahan <span class="text-slate-400 font-normal">(Opsional)</span>
             </label>

@@ -63,12 +63,12 @@ class PerjalananController extends Controller
         $data = $request->validate([
             'kota_asal' => 'required|string|max:100',
             'kota_tujuan' => 'required|string|max:100',
-            'tanggal_berangkat' => 'required|date|after_or_equal:today',
+            'tanggal_berangkat' => 'nullable|date',
             'jam_berangkat' => 'nullable',
             'tanggal_tiba' => 'nullable|date|after_or_equal:tanggal_berangkat',
             'jam_tiba' => 'nullable',
-            'jenis_transportasi' => 'required|string|max:50',
-            'kapasitas_kg' => 'required|numeric|min:0.1',
+            'jenis_transportasi' => 'nullable|string|max:100',
+            'kapasitas_kg' => 'nullable|integer|min:1',
             'tarif_per_kg' => 'required|numeric|min:0',
             'catatan' => 'nullable|string|max:1000',
         ]);
