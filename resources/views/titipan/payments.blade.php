@@ -161,7 +161,14 @@
                                     </button>
                                 </form>
                             @else
-                                <span class="text-[11px] font-bold text-emerald-600">✔ Terkonfirmasi</span>
+                                <span class="text-[11px] font-bold text-emerald-600">✔ Terkonfirmasi
+                                    <button type="button"
+                                        onclick="openEditPembayaranModal({{ $item->id }}, '{{ addslashes($item->nama_barang ?? 'Paket') }}', '{{ addslashes($item->metode_pembayaran ?? $item->payment_method ?? 'QRIS') }}', '{{ $item->total_harga ?? $item->biaya ?? $item->harga ?? $item->ongkir ?? 0 }}', '{{ addslashes($item->status_pembayaran ?? $item->payment_status ?? 'Lunas') }}')"
+                                        style="margin-left:0.5rem; padding:0.3rem 0.65rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#ffffff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; box-shadow:0 1px 2px rgba(0,0,0,0.05);"
+                                        onmouseover="this.style.background='#eff6ff'; this.style.borderColor='#93c5fd';"
+                                        onmouseout="this.style.background='#ffffff'; this.style.borderColor='#cbd5e1';">
+                                        ✏️ Edit
+                                    </button></span>
                             @endif
                         </td>
                     </tr>
@@ -176,4 +183,76 @@
         </table>
     </div>
 </div>
+
+<!-- Modal Edit Pembayaran -->
+<div id="modalEditPembayaran" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.55); align-items:center; justify-content:center; padding:1rem;">
+    <div style="background:#ffffff; border-radius:1rem; width:100%; max-width:440px; overflow:hidden; box-shadow:0 20px 35px rgba(15,23,42,0.25);">
+        <div style="background:linear-gradient(135deg,#1d4ed8,#2563eb); color:#fff; padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <div style="font-weight:800; font-size:1rem;">✏️ Edit Pembayaran Titipan</div>
+                <div id="editPaySubtitle" style="font-size:0.78rem; color:#dbeafe;">Ubah metode atau nominal pembayaran</div>
+            </div>
+            <button type="button" onclick="closeEditPembayaranModal()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;">✕</button>
+        </div>
+        <form id="formEditPembayaran" method="POST" action="" style="padding:1.25rem; display:flex; flex-direction:column; gap:0.9rem;">
+            @csrf
+            <div>
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Metode Pembayaran</label>
+                <select id="editPayMetode" name="metode_pembayaran" style="width:100%; padding:0.6rem 0.75rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.875rem; color:#0f172a; background:#f8fafc;">
+                    <option value="QRIS">QRIS</option>
+                    <option value="DANA">DANA</option>
+                    <option value="OVO">OVO</option>
+                    <option value="GoPay">GoPay</option>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                    <option value="COD (BAYAR DI TEMPAT)">COD (Bayar di Tempat)</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Nominal Tagihan (Rp)</label>
+                <input type="number" id="editPayNominal" name="nominal" min="0" step="500" style="width:100%; padding:0.6rem 0.75rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.875rem; color:#0f172a; background:#f8fafc;" required>
+            </div>
+            <div>
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Status Pembayaran</label>
+                <select id="editPayStatus" name="status_pembayaran" style="width:100%; padding:0.6rem 0.75rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.875rem; color:#0f172a; background:#f8fafc;">
+                    <option value="Lunas">Lunas</option>
+                    <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+                </select>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.4rem;">
+                <button type="button" onclick="closeEditPembayaranModal()" style="padding:0.55rem 1rem; border-radius:0.6rem; border:1px solid #cbd5e1; background:#fff; color:#475569; font-weight:600; font-size:0.82rem; cursor:pointer;">Batal</button>
+                <button type="submit" style="padding:0.55rem 1.15rem; border-radius:0.6rem; border:none; background:#1d4ed8; color:#fff; font-weight:700; font-size:0.82rem; cursor:pointer;">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openEditPembayaranModal(id, namaBarang, metode, nominal, status) {
+    const modal = document.getElementById('modalEditPembayaran');
+    const form = document.getElementById('formEditPembayaran');
+    form.action = `/pembayaran/${id}/edit-metode`;
+    document.getElementById('editPaySubtitle').textContent = `Paket: ${namaBarang}`;
+
+    const metodeSelect = document.getElementById('editPayMetode');
+    let matched = false;
+    for (let opt of metodeSelect.options) {
+        if (metode && metode.toUpperCase().includes(opt.value.toUpperCase())) {
+            metodeSelect.value = opt.value;
+            matched = true;
+            break;
+        }
+    }
+    if (!matched) metodeSelect.value = 'QRIS';
+
+    document.getElementById('editPayNominal').value = nominal || 0;
+    const statusSelect = document.getElementById('editPayStatus');
+    statusSelect.value = (status && status.toLowerCase().includes('menunggu')) ? 'Menunggu Pembayaran' : 'Lunas';
+
+    modal.style.display = 'flex';
+}
+
+function closeEditPembayaranModal() {
+    document.getElementById('modalEditPembayaran').style.display = 'none';
+}
+</script>
 @endsection
