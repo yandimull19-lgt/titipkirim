@@ -184,8 +184,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const bounds = [];
     items.forEach(item => {
+        const subCoords = {
+            'menteng': [-6.1950, 106.8322],
+            'tanah abang': [-6.2014, 106.8147],
+            'kemayoran': [-6.1618, 106.8549],
+            'senen': [-6.1781, 106.8427],
+            'gambir': [-6.1754, 106.8272],
+            'cempaka putih': [-6.1764, 106.8689],
+            'johar baru': [-6.1839, 106.8569],
+            'sawah besar': [-6.1536, 106.8336]
+        };
         const start = coords[item.asal] || [-0.9471, 100.4172];
-        const end = coords[item.tujuan] || [0.5071, 101.4478];
+        let end = coords[item.tujuan] || [0.5071, 101.4478];
+        const detailLower = (item.alamat || item.tujuan || '').toLowerCase();
+        for (const [k, v] of Object.entries(subCoords)) {
+            if (detailLower.includes(k)) { end = v; break; }
+        }
         const curLat = start[0] + (end[0] - start[0]) * item.progres;
         const curLng = start[1] + (end[1] - start[1]) * item.progres;
 
