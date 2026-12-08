@@ -256,7 +256,53 @@
                     <p class="text-[11px] text-blue-100">Komunikasi langsung Pengirim, Traveler &amp; Penerima per No. Resi</p>
                 </div>
             </div>
-        
+        <div id="chatChannelBar" style="display:flex; gap:0.5rem; padding:0.65rem 1.25rem; background:#f8fafc; border-bottom:1px solid #e2e8f0; flex-wrap:wrap; align-items:center;">
+            @php $uRole = auth()->user()->role ?? 'pengirim'; @endphp
+            <span style="font-size:0.72rem; font-weight:700; color:#64748b; margin-right:0.25rem;">Saluran Chat:</span>
+            @if($uRole === 'admin')
+                <button type="button" onclick="setChatChannel('admin_pengirim', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#1d4ed8; color:#fff; border:none; cursor:pointer;">📦 Admin ↔ Pengirim</button>
+                <button type="button" onclick="setChatChannel('admin_penerima', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#e2e8f0; color:#334155; border:none; cursor:pointer;">🏠 Admin ↔ Penerima</button>
+            @elseif($uRole === 'traveler')
+                <button type="button" onclick="setChatChannel('pengirim_traveler', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#1d4ed8; color:#fff; border:none; cursor:pointer;">📦 Kurir ↔ Pengirim</button>
+                <button type="button" onclick="setChatChannel('traveler_penerima', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#e2e8f0; color:#334155; border:none; cursor:pointer;">🏠 Kurir ↔ Penerima</button>
+            @else
+                <button type="button" onclick="setChatChannel('pengirim_traveler', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#1d4ed8; color:#fff; border:none; cursor:pointer;">🚗 Pengirim ↔ Kurir</button>
+                <button type="button" onclick="setChatChannel('admin_pengirim', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#e2e8f0; color:#334155; border:none; cursor:pointer;">🛡️ Pengirim ↔ Admin</button>
+            @endif
+            <input type="hidden" id="activeChatChannel" name="channel" value="{{ $uRole === 'admin' ? 'admin_pengirim' : 'pengirim_traveler' }}">
+        </div>
+        <script>
+            window.setChatChannel = function(ch, btn) {
+                const inp = document.getElementById('activeChatChannel');
+                if (inp) inp.value = ch;
+                document.querySelectorAll('.chat-ch-btn').forEach(b => {
+                    b.style.background = '#e2e8f0';
+                    b.style.color = '#334155';
+                });
+                if (btn) {
+                    btn.style.background = '#1d4ed8';
+                    btn.style.color = '#fff';
+                }
+                const placeholderMap = {
+                    'admin_pengirim': 'Tulis pesan Admin untuk Pengirim...',
+                    'admin_penerima': 'Tulis pesan Admin untuk Penerima...',
+                    'pengirim_traveler': 'Tulis pesan koordinasi Pengirim ↔ Kurir...',
+                    'traveler_penerima': 'Tulis pesan koordinasi Kurir ↔ Penerima...'
+                };
+                const msgInput = document.querySelector('input[placeholder*="Tulis pesan"]');
+                if (msgInput && placeholderMap[ch]) msgInput.placeholder = placeholderMap[ch];
+                const targetBadge = document.getElementById('activeChannelTargetLabel');
+                const targetNames = {
+                    'admin_pengirim': '🔒 Ruang Privat: Admin ↔ Pengirim',
+                    'admin_penerima': '🔒 Ruang Privat: Admin ↔ Penerima',
+                    'pengirim_traveler': '🔒 Ruang Privat: Pengirim ↔ Kurir / Traveler',
+                    'traveler_penerima': '🔒 Ruang Privat: Kurir / Traveler ↔ Penerima'
+                };
+                if (targetBadge && targetNames[ch]) targetBadge.textContent = targetNames[ch];
+                if (typeof loadChatMessages === 'function') loadChatMessages();
+                else if (typeof fetchMessages === 'function') fetchMessages();
+            };
+        </script>
             <button type="button" onclick="closeShopeeChat()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer">&#10005;</button>
         </div>
 
@@ -381,135 +427,107 @@ async function loadChatMessages(id, scrollBottom = true) {
     const box = document.getElementById('chatMessagesBox');
 
     if (!data.messages || data.messages.length === 0) {
-        box.innerHTML = '
-        @php
-            $uRole = auth()->user()->role ?? 'pengirim';
-            if ($uRole === 'admin') {
-                $room1 = ['key' => 'admin_pengirim', 'title' => '📦 Beranda Chat: Admin ↔ Pengirim', 'bg' => '#eff6ff', 'border' => '#bfdbfe', 'accent' => '#1d4ed8', 'ph' => 'Tulis pesan untuk Pengirim...'];
-                $room2 = ['key' => 'admin_penerima', 'title' => '🏠 Beranda Chat: Admin ↔ Penerima', 'bg' => '#f0fdf4', 'border' => '#bbf7d0', 'accent' => '#15803d', 'ph' => 'Tulis pesan untuk Penerima...'];
-            } elseif ($uRole === 'traveler') {
-                $room1 = ['key' => 'pengirim_traveler', 'title' => '📦 Beranda Chat: Kurir ↔ Pengirim', 'bg' => '#eff6ff', 'border' => '#bfdbfe', 'accent' => '#1d4ed8', 'ph' => 'Tulis pesan untuk Pengirim...'];
-                $room2 = ['key' => 'traveler_penerima', 'title' => '🏠 Beranda Chat: Kurir ↔ Penerima', 'bg' => '#f0fdf4', 'border' => '#bbf7d0', 'accent' => '#15803d', 'ph' => 'Tulis pesan untuk Penerima...'];
-            } else {
-                $room1 = ['key' => 'pengirim_traveler', 'title' => '🚗 Beranda Chat: Pengirim ↔ Kurir', 'bg' => '#eff6ff', 'border' => '#bfdbfe', 'accent' => '#1d4ed8', 'ph' => 'Tulis pesan untuk Kurir / Traveler...'];
-                $room2 = ['key' => 'admin_pengirim', 'title' => '🛡️ Beranda Chat: Pengirim ↔ Admin', 'bg' => '#fefce8', 'border' => '#fef08a', 'accent' => '#b45309', 'ph' => 'Tulis pesan untuk Admin TitipKirim...'];
-            }
-        @endphp
+        box.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-400 text-center">Belum ada pesan. Kirim pesan pertama untuk koordinasi pengiriman!</div>';
+        return;
+    }
 
-        <div id="dualChatBerandaWrapper" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; padding:0.75rem; background:#f8fafc; border-top:1px solid #e2e8f0; flex:1; min-height:280px;">
-            <!-- BERANDA 1 -->
-            <div style="display:flex; flex-direction:column; border:1.5px solid {{ $room1['border'] }}; border-radius:0.85rem; background:#fff; overflow:hidden;">
-                <div style="padding:0.55rem 0.85rem; background:{{ $room1['bg'] }}; border-bottom:1px solid {{ $room1['border'] }}; font-size:0.78rem; font-weight:800; color:{{ $room1['accent'] }};">
-                    {{ $room1['title'] }}
-                </div>
-                <div id="berandaBox_{{ $room1['key'] }}" class="beranda-msg-list" data-channel="{{ $room1['key'] }}" style="flex:1; padding:0.75rem; overflow-y:auto; font-size:0.8rem; color:#475569; min-height:175px;">
-                    <div style="text-align:center; color:#94a3b8; margin-top:3.5rem;">Belum ada chat di beranda ini.</div>
-                </div>
-                <div style="display:flex; gap:0.4rem; padding:0.5rem; border-top:1px solid #f1f5f9; background:#fff;">
-                    <input type="text" id="input_{{ $room1['key'] }}" placeholder="{{ $room1['ph'] }}" style="flex:1; padding:0.45rem 0.7rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.78rem;" onkeydown="if(event.key==='Enter'){event.preventDefault(); sendSplitChat('{{ $room1['key'] }}');}">
-                    <button type="button" onclick="sendSplitChat('{{ $room1['key'] }}')" style="padding:0.45rem 0.85rem; background:{{ $room1['accent'] }}; color:#fff; border:none; border-radius:0.6rem; font-size:0.78rem; font-weight:700; cursor:pointer;">Kirim</button>
-                </div>
+    box.innerHTML = data.messages.map(m => `
+        <div class="flex flex-col ${m.is_me ? 'items-end' : 'items-start'} group">
+            <span class="text-[10px] text-slate-400 mb-0.5 px-1">${m.is_me ? 'Anda' : m.nama} (${m.peran}) • ${m.waktu}</span>
+            <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs leading-relaxed shadow-2xs ${m.is_me ? 'bg-[#0F388A] text-white rounded-br-xs' : 'bg-white text-slate-800 border border-slate-200 rounded-bl-xs'}">
+                <span id="msgText_${m.id}">${m.isi}</span>
             </div>
-
-            <!-- BERANDA 2 -->
-            <div style="display:flex; flex-direction:column; border:1.5px solid {{ $room2['border'] }}; border-radius:0.85rem; background:#fff; overflow:hidden;">
-                <div style="padding:0.55rem 0.85rem; background:{{ $room2['bg'] }}; border-bottom:1px solid {{ $room2['border'] }}; font-size:0.78rem; font-weight:800; color:{{ $room2['accent'] }};">
-                    {{ $room2['title'] }}
+            ${m.is_me ? `
+                <div class="flex items-center gap-2 mt-1 px-1">
+                    <button type="button" onclick="editShopeeChat(${m.id})"
+                            class="text-[10px] font-bold text-blue-600 hover:text-blue-800 hover:underline cursor-pointer">
+                        Edit
+                    </button>
+                    <span class="text-slate-300 text-[10px]">•</span>
+                    <button type="button" onclick="hapusShopeeChat(${m.id})"
+                            class="text-[10px] font-bold text-rose-500 hover:text-rose-700 hover:underline cursor-pointer">
+                        Hapus
+                    </button>
                 </div>
-                <div id="berandaBox_{{ $room2['key'] }}" class="beranda-msg-list" data-channel="{{ $room2['key'] }}" style="flex:1; padding:0.75rem; overflow-y:auto; font-size:0.8rem; color:#475569; min-height:175px;">
-                    <div style="text-align:center; color:#94a3b8; margin-top:3.5rem;">Belum ada chat di beranda ini.</div>
-                </div>
-                <div style="display:flex; gap:0.4rem; padding:0.5rem; border-top:1px solid #f1f5f9; background:#fff;">
-                    <input type="text" id="input_{{ $room2['key'] }}" placeholder="{{ $room2['ph'] }}" style="flex:1; padding:0.45rem 0.7rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.78rem;" onkeydown="if(event.key==='Enter'){event.preventDefault(); sendSplitChat('{{ $room2['key'] }}');}">
-                    <button type="button" onclick="sendSplitChat('{{ $room2['key'] }}')" style="padding:0.45rem 0.85rem; background:{{ $room2['accent'] }}; color:#fff; border:none; border-radius:0.6rem; font-size:0.78rem; font-weight:700; cursor:pointer;">Kirim</button>
-                </div>
-            </div>
+            ` : ''}
         </div>
+    `).join('');
 
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                // Sembunyikan kotak pesan tunggal bawaan agar tidak dobel dengan 2 Beranda Chat Terpisah
-                const oldSingleInput = document.querySelector('input[placeholder*="Tulis pesan untuk Traveler"]');
-                if (oldSingleInput) {
-                    const footerBar = oldSingleInput.closest('div');
-                    if (footerBar) footerBar.style.display = 'none';
-                    if (footerBar && footerBar.previousElementSibling) footerBar.previousElementSibling.style.display = 'none';
-                    if (footerBar && footerBar.previousElementSibling && footerBar.previousElementSibling.previousElementSibling) {
-                        footerBar.previousElementSibling.previousElementSibling.style.display = 'none';
-                    }
-                }
-            });
+    if (scrollBottom) {
+        box.scrollTop = box.scrollHeight;
+    }
+}
 
-            window.renderSplitChats = function(messages) {
-                const boxes = document.querySelectorAll('.beranda-msg-list');
-                if (!boxes.length) return;
-                boxes.forEach(box => {
-                    const ch = box.getAttribute('data-channel');
-                    const filtered = (messages || []).filter(m => (m.channel || 'pengirim_traveler') === ch);
-                    if (!filtered.length) {
-                        box.innerHTML = '<div style="text-align:center; color:#94a3b8; margin-top:3.5rem;">Belum ada pesan di beranda ini.</div>';
-                        return;
-                    }
-                    box.innerHTML = filtered.map(m => {
-                        const isMe = m.is_me || (m.sender_id == {{ auth()->id() ?? 0 }});
-                        const align = isMe ? 'flex-end' : 'flex-start';
-                        const bg = isMe ? '#1d4ed8' : '#f1f5f9';
-                        const col = isMe ? '#fff' : '#1e293b';
-                        const sender = m.sender_name || m.role || 'User';
-                        const text = m.message || m.pesan || m.isi || '';
-                        const time = m.time || m.created_at_formatted || '';
-                        return `<div style="display:flex; flex-direction:column; align-items:${align}; margin-bottom:0.5rem;">
-                            <span style="font-size:0.65rem; color:#64748b; margin-bottom:0.15rem;">${sender} ${time}</span>
-                            <div style="background:${bg}; color:${col}; padding:0.45rem 0.75rem; border-radius:0.75rem; max-width:85%; word-break:break-word;">${text}</div>
-                        </div>`;
-                    }).join('');
-                    box.scrollTop = box.scrollHeight;
-                });
-            };
+async function editShopeeChat(pesanId) {
+    const spanEl = document.getElementById('msgText_' + pesanId);
+    const teksLama = spanEl ? spanEl.textContent.trim() : '';
+    const teksBaru = prompt('Edit pesan chat:', teksLama);
+    if (teksBaru === null || teksBaru.trim() === '' || teksBaru.trim() === teksLama) return;
 
-            window.sendSplitChat = function(channelKey) {
-                const inp = document.getElementById('input_' + channelKey);
-                if (!inp || !inp.value.trim()) return;
-                const text = inp.value.trim();
-                inp.value = '';
+    const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
+    await fetch(`/chat/message/${pesanId}`, {
+        method: 'PUT',
+        credentials: 'same-origin',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': token,
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({ isi_pesan: teksBaru.trim() })
+    });
 
-                const mainInput = document.querySelector('input[placeholder*="Tulis pesan"], input[id*="chatInput"], input[name="message"], input[name="pesan"]');
-                const sendBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === 'Kirim' && !b.closest('#dualChatBerandaWrapper'));
-                window.__pendingChatChannel = channelKey;
+    await loadChatMessages(activeChatTitipanId, false);
+    loadChatRooms(activeChatTitipanId);
+}
 
-                if (mainInput && sendBtn) {
-                    mainInput.value = text;
-                    mainInput.dispatchEvent(new Event('input', { bubbles: true }));
-                    sendBtn.click();
-                }
-            };
+async function hapusShopeeChat(pesanId) {
+    if (!confirm('Hapus pesan ini dari obrolan?')) return;
 
-            (function() {
-                const origFetch = window.fetch;
-                window.fetch = async function(url, opts = {}) {
-                    if (typeof url === 'string' && (url.includes('chat') || url.includes('pesan')) && opts.method && opts.method.toUpperCase() === 'POST') {
-                        if (typeof opts.body === 'string') {
-                            try {
-                                const parsed = JSON.parse(opts.body);
-                                parsed.channel = window.__pendingChatChannel || 'pengirim_traveler';
-                                opts.body = JSON.stringify(parsed);
-                            } catch (e) {}
-                        } else if (opts.body instanceof FormData) {
-                            opts.body.set('channel', window.__pendingChatChannel || 'pengirim_traveler');
-                        }
-                    }
-                    const res = await origFetch.apply(this, arguments);
-                    if (typeof url === 'string' && (url.includes('chat') || url.includes('pesan'))) {
-                        res.clone().json().then(data => {
-                            const list = Array.isArray(data) ? data : (data.messages || data.chats || data.data || null);
-                            if (Array.isArray(list)) window.renderSplitChats(list);
-                        }).catch(() => {});
-                    }
-                    return res;
-                };
-            })();
-        </script>
-Belum ada pesan. Kirim pesan pertama untuk koordinasi pengiriman!</div>`; return; }
+    const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
+    await fetch(`/chat/message/${pesanId}`, {
+        method: 'DELETE',
+        credentials: 'same-origin',
+        headers: {
+            'X-CSRF-TOKEN': token,
+            'Accept': 'application/json'
+        }
+    });
+
+    await loadChatMessages(activeChatTitipanId, false);
+    loadChatRooms(activeChatTitipanId);
+}
+
+function kirimCepat(teks) {
+    document.getElementById('chatInputText').value = teks;
+    document.getElementById('chatSendForm').dispatchEvent(new Event('submit'));
+}
+
+async function submitShopeeChat(e) {
+    e.preventDefault();
+    const input = document.getElementById('chatInputText');
+    const isi = input.value.trim();
+    if (!isi || !activeChatTitipanId) return;
+
+    input.value = '';
+    const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
+
+    await fetch(`/chat/${activeChatTitipanId}/send`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': token,
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({ isi_pesan: isi })
+    });
+
+    await loadChatMessages(activeChatTitipanId, true);
+    loadChatRooms(activeChatTitipanId);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('/chat/rooms' + (autoSelectId ? '?titipan_id=' + autoSelectId : ''), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } }).then(r => r.json()).then(d => updateChatBadges(d.unread || 0)).catch(() => {});
+});
 </script>
 </body>
 </html>
