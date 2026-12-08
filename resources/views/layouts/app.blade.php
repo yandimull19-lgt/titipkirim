@@ -256,6 +256,45 @@
                     <p class="text-[11px] text-blue-100">Komunikasi langsung Pengirim, Traveler &amp; Penerima per No. Resi</p>
                 </div>
             </div>
+        <div id="chatChannelBar" style="display:flex; gap:0.5rem; padding:0.65rem 1.25rem; background:#f8fafc; border-bottom:1px solid #e2e8f0; flex-wrap:wrap; align-items:center;">
+            @php $uRole = auth()->user()->role ?? 'pengirim'; @endphp
+            <span style="font-size:0.72rem; font-weight:700; color:#64748b; margin-right:0.25rem;">Saluran Chat:</span>
+            @if($uRole === 'admin')
+                <button type="button" onclick="setChatChannel('admin_pengirim', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#1d4ed8; color:#fff; border:none; cursor:pointer;">📦 Admin ↔ Pengirim</button>
+                <button type="button" onclick="setChatChannel('admin_penerima', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#e2e8f0; color:#334155; border:none; cursor:pointer;">🏠 Admin ↔ Penerima</button>
+            @elseif($uRole === 'traveler')
+                <button type="button" onclick="setChatChannel('pengirim_traveler', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#1d4ed8; color:#fff; border:none; cursor:pointer;">📦 Kurir ↔ Pengirim</button>
+                <button type="button" onclick="setChatChannel('traveler_penerima', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#e2e8f0; color:#334155; border:none; cursor:pointer;">🏠 Kurir ↔ Penerima</button>
+            @else
+                <button type="button" onclick="setChatChannel('pengirim_traveler', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#1d4ed8; color:#fff; border:none; cursor:pointer;">🚗 Pengirim ↔ Kurir</button>
+                <button type="button" onclick="setChatChannel('admin_pengirim', this)" class="chat-ch-btn" style="padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#e2e8f0; color:#334155; border:none; cursor:pointer;">🛡️ Pengirim ↔ Admin</button>
+            @endif
+            <input type="hidden" id="activeChatChannel" name="channel" value="{{ $uRole === 'admin' ? 'admin_pengirim' : 'pengirim_traveler' }}">
+        </div>
+        <script>
+            window.setChatChannel = function(ch, btn) {
+                const inp = document.getElementById('activeChatChannel');
+                if (inp) inp.value = ch;
+                document.querySelectorAll('.chat-ch-btn').forEach(b => {
+                    b.style.background = '#e2e8f0';
+                    b.style.color = '#334155';
+                });
+                if (btn) {
+                    btn.style.background = '#1d4ed8';
+                    btn.style.color = '#fff';
+                }
+                const placeholderMap = {
+                    'admin_pengirim': 'Tulis pesan Admin untuk Pengirim...',
+                    'admin_penerima': 'Tulis pesan Admin untuk Penerima...',
+                    'pengirim_traveler': 'Tulis pesan koordinasi Pengirim ↔ Kurir...',
+                    'traveler_penerima': 'Tulis pesan koordinasi Kurir ↔ Penerima...'
+                };
+                const msgInput = document.querySelector('input[placeholder*="Tulis pesan"]');
+                if (msgInput && placeholderMap[ch]) msgInput.placeholder = placeholderMap[ch];
+                if (typeof loadChatMessages === 'function') loadChatMessages();
+                else if (typeof fetchMessages === 'function') fetchMessages();
+            };
+        </script>
             <button type="button" onclick="closeShopeeChat()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer">&#10005;</button>
         </div>
 
