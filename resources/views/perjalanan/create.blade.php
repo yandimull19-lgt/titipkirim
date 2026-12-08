@@ -50,9 +50,7 @@
                     <span class="absolute inset-y-0 left-3.5 flex items-center text-blue-500">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
                     </span>
-                    <input type="text" id="kota_asal" name="kota_asal" value="{{ old('kota_asal') }}" required
-                           placeholder="Contoh: Batusangkar"
-                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+                    <input type="text" name="kota_asal" value="{{ old('kota_asal', 'Batusangkar') }}" required placeholder="Contoh: Batusangkar (Lokasi jemput barang)" class="w-full rounded-xl border-slate-200 focus:border-blue-500 focus:ring-blue-500">
                 </div>
             </div>
 
