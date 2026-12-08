@@ -81,3 +81,29 @@ Route::post('/chat/{titipan}/send', [\App\Http\Controllers\ChatController::class
 Route::put('/chat/message/{pesan}', [\App\Http\Controllers\ChatController::class, 'update'])->name('chat.update.public');
 Route::delete('/chat/message/{pesan}', [\App\Http\Controllers\ChatController::class, 'destroy'])->name('chat.destroy.public');
 Route::delete('/titipan/{titipan}', [\App\Http\Controllers\TitipanController::class, 'destroy'])->middleware('auth')->name('titipan.destroy');
+
+
+Route::post('/pembayaran/{id}/edit-metode', function (\Illuminate\Http\Request $request, $id) {
+    $titipan = \App\Models\Titipan::findOrFail($id);
+    $cols = \Illuminate\Support\Facades\Schema::getColumnListing('titipans');
+
+    $updateData = ['updated_at' => now()];
+    if ($request->filled('metode_pembayaran')) {
+        if (in_array('metode_pembayaran', $cols)) $updateData['metode_pembayaran'] = $request->metode_pembayaran;
+        if (in_array('payment_method', $cols)) $updateData['payment_method'] = $request->metode_pembayaran;
+    }
+    if ($request->filled('nominal')) {
+        $nom = (int) preg_replace('/[^0-9]/', '', $request->nominal);
+        if (in_array('total_harga', $cols)) $updateData['total_harga'] = $nom;
+        if (in_array('harga', $cols)) $updateData['harga'] = $nom;
+        if (in_array('biaya', $cols)) $updateData['biaya'] = $nom;
+        if (in_array('ongkir', $cols)) $updateData['ongkir'] = $nom;
+    }
+    if ($request->filled('status_pembayaran')) {
+        if (in_array('status_pembayaran', $cols)) $updateData['status_pembayaran'] = $request->status_pembayaran;
+        if (in_array('payment_status', $cols)) $updateData['payment_status'] = $request->status_pembayaran;
+    }
+
+    \Illuminate\Support\Facades\DB::table('titipans')->where('id', $id)->update($updateData);
+    return back()->with('success', 'Data pembayaran berhasil diperbarui!');
+})->name('pembayaran.update.custom');
