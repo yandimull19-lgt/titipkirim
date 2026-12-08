@@ -381,7 +381,135 @@ async function loadChatMessages(id, scrollBottom = true) {
     const box = document.getElementById('chatMessagesBox');
 
     if (!data.messages || data.messages.length === 0) {
-        box.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-400 text-center">Belum ada pesan. Kirim pesan pertama untuk koordinasi pengiriman!</div>';
+        box.innerHTML = '
+        @php
+            $uRole = auth()->user()->role ?? 'pengirim';
+            if ($uRole === 'admin') {
+                $room1 = ['key' => 'admin_pengirim', 'title' => '📦 Beranda Chat: Admin ↔ Pengirim', 'bg' => '#eff6ff', 'border' => '#bfdbfe', 'accent' => '#1d4ed8', 'ph' => 'Tulis pesan untuk Pengirim...'];
+                $room2 = ['key' => 'admin_penerima', 'title' => '🏠 Beranda Chat: Admin ↔ Penerima', 'bg' => '#f0fdf4', 'border' => '#bbf7d0', 'accent' => '#15803d', 'ph' => 'Tulis pesan untuk Penerima...'];
+            } elseif ($uRole === 'traveler') {
+                $room1 = ['key' => 'pengirim_traveler', 'title' => '📦 Beranda Chat: Kurir ↔ Pengirim', 'bg' => '#eff6ff', 'border' => '#bfdbfe', 'accent' => '#1d4ed8', 'ph' => 'Tulis pesan untuk Pengirim...'];
+                $room2 = ['key' => 'traveler_penerima', 'title' => '🏠 Beranda Chat: Kurir ↔ Penerima', 'bg' => '#f0fdf4', 'border' => '#bbf7d0', 'accent' => '#15803d', 'ph' => 'Tulis pesan untuk Penerima...'];
+            } else {
+                $room1 = ['key' => 'pengirim_traveler', 'title' => '🚗 Beranda Chat: Pengirim ↔ Kurir', 'bg' => '#eff6ff', 'border' => '#bfdbfe', 'accent' => '#1d4ed8', 'ph' => 'Tulis pesan untuk Kurir / Traveler...'];
+                $room2 = ['key' => 'admin_pengirim', 'title' => '🛡️ Beranda Chat: Pengirim ↔ Admin', 'bg' => '#fefce8', 'border' => '#fef08a', 'accent' => '#b45309', 'ph' => 'Tulis pesan untuk Admin TitipKirim...'];
+            }
+        @endphp
+
+        <div id="dualChatBerandaWrapper" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; padding:0.75rem; background:#f8fafc; border-top:1px solid #e2e8f0; flex:1; min-height:280px;">
+            <!-- BERANDA 1 -->
+            <div style="display:flex; flex-direction:column; border:1.5px solid {{ $room1['border'] }}; border-radius:0.85rem; background:#fff; overflow:hidden;">
+                <div style="padding:0.55rem 0.85rem; background:{{ $room1['bg'] }}; border-bottom:1px solid {{ $room1['border'] }}; font-size:0.78rem; font-weight:800; color:{{ $room1['accent'] }};">
+                    {{ $room1['title'] }}
+                </div>
+                <div id="berandaBox_{{ $room1['key'] }}" class="beranda-msg-list" data-channel="{{ $room1['key'] }}" style="flex:1; padding:0.75rem; overflow-y:auto; font-size:0.8rem; color:#475569; min-height:175px;">
+                    <div style="text-align:center; color:#94a3b8; margin-top:3.5rem;">Belum ada chat di beranda ini.</div>
+                </div>
+                <div style="display:flex; gap:0.4rem; padding:0.5rem; border-top:1px solid #f1f5f9; background:#fff;">
+                    <input type="text" id="input_{{ $room1['key'] }}" placeholder="{{ $room1['ph'] }}" style="flex:1; padding:0.45rem 0.7rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.78rem;" onkeydown="if(event.key==='Enter'){event.preventDefault(); sendSplitChat('{{ $room1['key'] }}');}">
+                    <button type="button" onclick="sendSplitChat('{{ $room1['key'] }}')" style="padding:0.45rem 0.85rem; background:{{ $room1['accent'] }}; color:#fff; border:none; border-radius:0.6rem; font-size:0.78rem; font-weight:700; cursor:pointer;">Kirim</button>
+                </div>
+            </div>
+
+            <!-- BERANDA 2 -->
+            <div style="display:flex; flex-direction:column; border:1.5px solid {{ $room2['border'] }}; border-radius:0.85rem; background:#fff; overflow:hidden;">
+                <div style="padding:0.55rem 0.85rem; background:{{ $room2['bg'] }}; border-bottom:1px solid {{ $room2['border'] }}; font-size:0.78rem; font-weight:800; color:{{ $room2['accent'] }};">
+                    {{ $room2['title'] }}
+                </div>
+                <div id="berandaBox_{{ $room2['key'] }}" class="beranda-msg-list" data-channel="{{ $room2['key'] }}" style="flex:1; padding:0.75rem; overflow-y:auto; font-size:0.8rem; color:#475569; min-height:175px;">
+                    <div style="text-align:center; color:#94a3b8; margin-top:3.5rem;">Belum ada chat di beranda ini.</div>
+                </div>
+                <div style="display:flex; gap:0.4rem; padding:0.5rem; border-top:1px solid #f1f5f9; background:#fff;">
+                    <input type="text" id="input_{{ $room2['key'] }}" placeholder="{{ $room2['ph'] }}" style="flex:1; padding:0.45rem 0.7rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.78rem;" onkeydown="if(event.key==='Enter'){event.preventDefault(); sendSplitChat('{{ $room2['key'] }}');}">
+                    <button type="button" onclick="sendSplitChat('{{ $room2['key'] }}')" style="padding:0.45rem 0.85rem; background:{{ $room2['accent'] }}; color:#fff; border:none; border-radius:0.6rem; font-size:0.78rem; font-weight:700; cursor:pointer;">Kirim</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Sembunyikan kotak pesan tunggal bawaan agar tidak dobel dengan 2 Beranda Chat Terpisah
+                const oldSingleInput = document.querySelector('input[placeholder*="Tulis pesan untuk Traveler"]');
+                if (oldSingleInput) {
+                    const footerBar = oldSingleInput.closest('div');
+                    if (footerBar) footerBar.style.display = 'none';
+                    if (footerBar && footerBar.previousElementSibling) footerBar.previousElementSibling.style.display = 'none';
+                    if (footerBar && footerBar.previousElementSibling && footerBar.previousElementSibling.previousElementSibling) {
+                        footerBar.previousElementSibling.previousElementSibling.style.display = 'none';
+                    }
+                }
+            });
+
+            window.renderSplitChats = function(messages) {
+                const boxes = document.querySelectorAll('.beranda-msg-list');
+                if (!boxes.length) return;
+                boxes.forEach(box => {
+                    const ch = box.getAttribute('data-channel');
+                    const filtered = (messages || []).filter(m => (m.channel || 'pengirim_traveler') === ch);
+                    if (!filtered.length) {
+                        box.innerHTML = '<div style="text-align:center; color:#94a3b8; margin-top:3.5rem;">Belum ada pesan di beranda ini.</div>';
+                        return;
+                    }
+                    box.innerHTML = filtered.map(m => {
+                        const isMe = m.is_me || (m.sender_id == {{ auth()->id() ?? 0 }});
+                        const align = isMe ? 'flex-end' : 'flex-start';
+                        const bg = isMe ? '#1d4ed8' : '#f1f5f9';
+                        const col = isMe ? '#fff' : '#1e293b';
+                        const sender = m.sender_name || m.role || 'User';
+                        const text = m.message || m.pesan || m.isi || '';
+                        const time = m.time || m.created_at_formatted || '';
+                        return `<div style="display:flex; flex-direction:column; align-items:${align}; margin-bottom:0.5rem;">
+                            <span style="font-size:0.65rem; color:#64748b; margin-bottom:0.15rem;">${sender} ${time}</span>
+                            <div style="background:${bg}; color:${col}; padding:0.45rem 0.75rem; border-radius:0.75rem; max-width:85%; word-break:break-word;">${text}</div>
+                        </div>`;
+                    }).join('');
+                    box.scrollTop = box.scrollHeight;
+                });
+            };
+
+            window.sendSplitChat = function(channelKey) {
+                const inp = document.getElementById('input_' + channelKey);
+                if (!inp || !inp.value.trim()) return;
+                const text = inp.value.trim();
+                inp.value = '';
+
+                const mainInput = document.querySelector('input[placeholder*="Tulis pesan"], input[id*="chatInput"], input[name="message"], input[name="pesan"]');
+                const sendBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === 'Kirim' && !b.closest('#dualChatBerandaWrapper'));
+                window.__pendingChatChannel = channelKey;
+
+                if (mainInput && sendBtn) {
+                    mainInput.value = text;
+                    mainInput.dispatchEvent(new Event('input', { bubbles: true }));
+                    sendBtn.click();
+                }
+            };
+
+            (function() {
+                const origFetch = window.fetch;
+                window.fetch = async function(url, opts = {}) {
+                    if (typeof url === 'string' && (url.includes('chat') || url.includes('pesan')) && opts.method && opts.method.toUpperCase() === 'POST') {
+                        if (typeof opts.body === 'string') {
+                            try {
+                                const parsed = JSON.parse(opts.body);
+                                parsed.channel = window.__pendingChatChannel || 'pengirim_traveler';
+                                opts.body = JSON.stringify(parsed);
+                            } catch (e) {}
+                        } else if (opts.body instanceof FormData) {
+                            opts.body.set('channel', window.__pendingChatChannel || 'pengirim_traveler');
+                        }
+                    }
+                    const res = await origFetch.apply(this, arguments);
+                    if (typeof url === 'string' && (url.includes('chat') || url.includes('pesan'))) {
+                        res.clone().json().then(data => {
+                            const list = Array.isArray(data) ? data : (data.messages || data.chats || data.data || null);
+                            if (Array.isArray(list)) window.renderSplitChats(list);
+                        }).catch(() => {});
+                    }
+                    return res;
+                };
+            })();
+        </script>
+<div class="h-full flex items-center justify-center text-xs text-slate-400 text-center">Belum ada pesan. Kirim pesan pertama untuk koordinasi pengiriman!</div>';
         return;
     }
 
