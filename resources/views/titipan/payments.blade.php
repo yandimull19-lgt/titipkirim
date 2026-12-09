@@ -201,14 +201,14 @@
                                         <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
                                     </select>
                                     <button type="submit"
-                                            class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                                            class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer" data-id="{{ $item->id }}" data-barang="{{ $item->nama_barang ?? $item->barang ?? "Paket Titipan" }}" data-penerima="{{ $item->nama_penerima ?? $item->penerima ?? "Penerima Paket" }}" data-traveler="{{ $item->perjalanan->traveler->name ?? $item->traveler->name ?? "Traveler TitipKirim" }}" data-rute="{{ ($item->perjalanan->kota_asal ?? $item->asal ?? "") . " → " . ($item->perjalanan->kota_tujuan ?? $item->tujuan ?? "") }}" data-berat="{{ floatval($item->berat ?? $item->berat_kg ?? 1) ?: 1 }}" data-kosjalan="{{ (int) ($item->kos_jalan ?? 0) }}">
                                         Bayar
                                     </button>
                                 </form>
                             @else
                                 <span class="text-[11px] font-bold text-emerald-600">✔ Terkonfirmasi
-                                    <button type="button" class="btn-trigger-edit-pay" data-id="{{ $item->id }}" data-barang="{{ $item->nama_barang ?? 'Paket Titipan' }}" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-nominal="{{ ((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)) }}" data-status="{{ $item->status_pembayaran ?? $item->payment_status ?? 'Lunas' }}" style="margin-left:0.45rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#fff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">✏️ Edit</button>
-<button type="button" class="btn-trigger-kuitansi" data-id="{{ $item->id }}" data-barang="{{ $item->nama_barang ?? 'Paket Titipan' }}" data-rute="{{ ($item->kota_asal ?? optional($item->perjalanan)->kota_asal ?? 'Asal') . ' → ' . ($item->kota_tujuan ?? optional($item->perjalanan)->kota_tujuan ?? 'Tujuan') }}" data-berat="{{ $item->berat ?? 1 }}" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-nominal="{{ ((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)) }}" data-tanggal="{{ optional($item->updated_at)->format('d M Y, H:i') ?? date('d M Y, H:i') }}" style="margin-left:0.35rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">🧾 Kuitansi</button></span>
+                                    <button type="button" class="btn-trigger-edit-pay" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-status="{{ $item->status_pembayaran ?? $item->payment_status ?? 'Lunas' }}" style="margin-left:0.45rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#fff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">✏️ Edit</button>
+<button type="button" class="btn-trigger-kuitansi" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-tanggal="{{ optional($item->updated_at)->format('d M Y, H:i') ?? date('d M Y, H:i') }}" style="margin-left:0.35rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">🧾 Kuitansi</button></span>
                             @endif
                         </td>
                     </tr>
@@ -234,7 +234,7 @@
                 <div style="font-weight:800; font-size:1rem;">✏️ Edit Pembayaran Titipan</div>
                 <div id="editPaySubtitle" style="font-size:0.78rem; color:#dbeafe;">Ubah metode atau nominal</div>
             </div>
-            <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;">✕</button>
+            <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;" data-id="{{ $item->id }}" data-barang="{{ $item->nama_barang ?? $item->barang ?? "Paket Titipan" }}" data-penerima="{{ $item->nama_penerima ?? $item->penerima ?? "Penerima Paket" }}" data-traveler="{{ $item->perjalanan->traveler->name ?? $item->traveler->name ?? "Traveler TitipKirim" }}" data-rute="{{ ($item->perjalanan->kota_asal ?? $item->asal ?? "") . " → " . ($item->perjalanan->kota_tujuan ?? $item->tujuan ?? "") }}" data-berat="{{ floatval($item->berat ?? $item->berat_kg ?? 1) ?: 1 }}" data-kosjalan="{{ (int) ($item->kos_jalan ?? 0) }}">✕</button>
         </div>
         <form id="formEditPembayaran" method="POST" action="" style="padding:1.25rem; display:flex; flex-direction:column; gap:0.85rem;">
             @csrf
@@ -359,6 +359,6 @@
     </div>
 </div>
 
-<script src="/js/titipkirim-pay.js?v=1796831169"></script>
+<script src="/js/titipkirim-pay.js?v=1796833128"></script>
 <!-- TK_DIRECT_PAY_END -->
 @endsection
