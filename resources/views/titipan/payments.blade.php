@@ -162,20 +162,8 @@
                                 </form>
                             @else
                                 <span class="text-[11px] font-bold text-emerald-600">✔ Terkonfirmasi
-                                    <button type="button"
-                                        onclick="openEditPembayaranModal({{ $item->id }}, '{{ addslashes($item->nama_barang ?? 'Paket') }}', '{{ addslashes($item->metode_pembayaran ?? $item->payment_method ?? 'QRIS') }}', '{{ $item->total_harga ?? $item->biaya ?? $item->harga ?? $item->ongkir ?? 0 }}', '{{ addslashes($item->status_pembayaran ?? $item->payment_status ?? 'Lunas') }}')"
-                                        style="margin-left:0.5rem; padding:0.3rem 0.65rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#ffffff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; box-shadow:0 1px 2px rgba(0,0,0,0.05);"
-                                        onmouseover="this.style.background='#eff6ff'; this.style.borderColor='#93c5fd';"
-                                        onmouseout="this.style.background='#ffffff'; this.style.borderColor='#cbd5e1';">
-                                        ✏️ Edit
-                                    </button>
-                                    <button type="button"
-                                        onclick="openKuitansiModal({{ $item->id }}, '{{ addslashes($item->nama_barang ?? 'Paket Titipan') }}', '{{ addslashes(($item->kota_asal ?? optional($item->perjalanan)->kota_asal ?? 'Asal') . ' → ' . ($item->kota_tujuan ?? optional($item->perjalanan)->kota_tujuan ?? 'Tujuan')) }}', '{{ $item->berat ?? 1 }}', '{{ addslashes($item->metode_pembayaran ?? $item->payment_method ?? 'QRIS') }}', '{{ $item->total_harga ?? $item->biaya ?? $item->harga ?? $item->ongkir ?? 0 }}', '{{ optional($item->updated_at)->format('d M Y, H:i') ?? now()->format('d M Y, H:i') }}')"
-                                        style="margin-left:0.35rem; padding:0.3rem 0.65rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; box-shadow:0 1px 2px rgba(0,0,0,0.05);"
-                                        onmouseover="this.style.background='#d1fae5';"
-                                        onmouseout="this.style.background='#ecfdf5';">
-                                        🧾 Kuitansi
-                                    </button></span>
+                                    <button type="button" class="btn-trigger-edit-pay" data-id="{{ $item->id }}" data-barang="{{ $item->nama_barang ?? 'Paket Titipan' }}" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-nominal="{{ $item->total_harga ?? $item->biaya ?? $item->harga ?? $item->ongkir ?? 0 }}" data-status="{{ $item->status_pembayaran ?? $item->payment_status ?? 'Lunas' }}" style="margin-left:0.45rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#fff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">✏️ Edit</button>
+<button type="button" class="btn-trigger-kuitansi" data-id="{{ $item->id }}" data-barang="{{ $item->nama_barang ?? 'Paket Titipan' }}" data-rute="{{ ($item->kota_asal ?? optional($item->perjalanan)->kota_asal ?? 'Asal') . ' → ' . ($item->kota_tujuan ?? optional($item->perjalanan)->kota_tujuan ?? 'Tujuan') }}" data-berat="{{ $item->berat ?? 1 }}" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-nominal="{{ $item->total_harga ?? $item->biaya ?? $item->harga ?? $item->ongkir ?? 0 }}" data-tanggal="{{ optional($item->updated_at)->format('d M Y, H:i') ?? date('d M Y, H:i') }}" style="margin-left:0.35rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">🧾 Kuitansi</button></span>
                             @endif
                         </td>
                     </tr>
@@ -191,288 +179,115 @@
     </div>
 </div>
 
-<!-- Modal Edit Pembayaran -->
-<div id="modalEditPembayaran" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.55); align-items:center; justify-content:center; padding:1rem;">
-    <div style="background:#ffffff; border-radius:1rem; width:100%; max-width:440px; overflow:hidden; box-shadow:0 20px 35px rgba(15,23,42,0.25);">
+
+
+<!-- TK_DIRECT_PAY_START -->
+<div id="modalEditPembayaran" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(15,23,42,0.65); align-items:center; justify-content:center; padding:1rem;">
+    <div style="background:#fff; border-radius:1rem; width:100%; max-width:430px; overflow:hidden; box-shadow:0 20px 35px rgba(15,23,42,0.35);">
         <div style="background:linear-gradient(135deg,#1d4ed8,#2563eb); color:#fff; padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center;">
             <div>
                 <div style="font-weight:800; font-size:1rem;">✏️ Edit Pembayaran Titipan</div>
-                <div id="editPaySubtitle" style="font-size:0.78rem; color:#dbeafe;">Ubah metode atau nominal pembayaran</div>
+                <div id="editPaySubtitle" style="font-size:0.78rem; color:#dbeafe;">Ubah metode atau nominal</div>
             </div>
-            <button type="button" onclick="closeEditPembayaranModal()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;">✕</button>
+            <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;">✕</button>
         </div>
-        <form id="formEditPembayaran" method="POST" action="" style="padding:1.25rem; display:flex; flex-direction:column; gap:0.9rem;">
+        <form id="formEditPembayaran" method="POST" action="" style="padding:1.25rem; display:flex; flex-direction:column; gap:0.85rem;">
             @csrf
             <div>
-                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Metode Pembayaran</label>
-                <select id="editPayMetode" name="metode_pembayaran" style="width:100%; padding:0.6rem 0.75rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.875rem; color:#0f172a; background:#f8fafc;">
-                    <option value="QRIS">QRIS</option>
+                <label style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.3rem; color:#334155;">Metode Pembayaran</label>
+                <select id="editPayMetode" name="metode_pembayaran" style="width:100%; padding:0.6rem; border:1px solid #cbd5e1; border-radius:0.6rem; background:#f8fafc;">
                     <option value="DANA">DANA</option>
                     <option value="OVO">OVO</option>
                     <option value="GoPay">GoPay</option>
+                    <option value="QRIS">QRIS</option>
                     <option value="Transfer Bank">Transfer Bank</option>
                     <option value="COD (BAYAR DI TEMPAT)">COD (Bayar di Tempat)</option>
                 </select>
             </div>
             <div>
-                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Nominal Tagihan (Rp)</label>
-                <input type="number" id="editPayNominal" name="nominal" min="0" step="500" style="width:100%; padding:0.6rem 0.75rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.875rem; color:#0f172a; background:#f8fafc;" required>
+                <label style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.3rem; color:#334155;">Nominal Tagihan (Rp)</label>
+                <input type="number" id="editPayNominal" name="nominal" min="0" step="500" style="width:100%; padding:0.6rem; border:1px solid #cbd5e1; border-radius:0.6rem; background:#f8fafc;" required>
             </div>
             <div>
-                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Status Pembayaran</label>
-                <select id="editPayStatus" name="status_pembayaran" style="width:100%; padding:0.6rem 0.75rem; border:1px solid #cbd5e1; border-radius:0.6rem; font-size:0.875rem; color:#0f172a; background:#f8fafc;">
+                <label style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.3rem; color:#334155;">Status Pembayaran</label>
+                <select id="editPayStatus" name="status_pembayaran" style="width:100%; padding:0.6rem; border:1px solid #cbd5e1; border-radius:0.6rem; background:#f8fafc;">
                     <option value="Lunas">Lunas</option>
                     <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
                 </select>
             </div>
-            <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.4rem;">
-                <button type="button" onclick="closeEditPembayaranModal()" style="padding:0.55rem 1rem; border-radius:0.6rem; border:1px solid #cbd5e1; background:#fff; color:#475569; font-weight:600; font-size:0.82rem; cursor:pointer;">Batal</button>
-                <button type="submit" style="padding:0.55rem 1.15rem; border-radius:0.6rem; border:none; background:#1d4ed8; color:#fff; font-weight:700; font-size:0.82rem; cursor:pointer;">Simpan Perubahan</button>
+            <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.3rem;">
+                <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="padding:0.55rem 1rem; border-radius:0.6rem; border:1px solid #cbd5e1; background:#fff; font-weight:600; cursor:pointer;">Batal</button>
+                <button type="submit" style="padding:0.55rem 1.15rem; border-radius:0.6rem; border:none; background:#1d4ed8; color:#fff; font-weight:700; cursor:pointer;">Simpan Perubahan</button>
             </div>
         </form>
     </div>
 </div>
 
-<script>
-function openEditPembayaranModal(id, namaBarang, metode, nominal, status) {
-    const modal = document.getElementById('modalEditPembayaran');
-    const form = document.getElementById('formEditPembayaran');
-    form.action = `/pembayaran/${id}/edit-metode`;
-    document.getElementById('editPaySubtitle').textContent = `Paket: ${namaBarang}`;
-
-    const metodeSelect = document.getElementById('editPayMetode');
-    let matched = false;
-    for (let opt of metodeSelect.options) {
-        if (metode && metode.toUpperCase().includes(opt.value.toUpperCase())) {
-            metodeSelect.value = opt.value;
-            matched = true;
-            break;
-        }
-    }
-    if (!matched) metodeSelect.value = 'QRIS';
-
-    document.getElementById('editPayNominal').value = nominal || 0;
-    const statusSelect = document.getElementById('editPayStatus');
-    statusSelect.value = (status && status.toLowerCase().includes('menunggu')) ? 'Menunggu Pembayaran' : 'Lunas';
-
-    modal.style.display = 'flex';
-}
-
-function closeEditPembayaranModal() {
-    document.getElementById('modalEditPembayaran').style.display = 'none';
-}
-</script>
-
-<!-- Modal Barcode / QR Scan Pembayaran -->
-<div id="modalBarcodePembayaran" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(15,23,42,0.65); align-items:center; justify-content:center; padding:1rem;">
-    <div style="background:#ffffff; border-radius:1.25rem; width:100%; max-width:410px; overflow:hidden; box-shadow:0 25px 40px rgba(15,23,42,0.3); text-align:center;">
-        <div id="qrHeaderBg" style="background:linear-gradient(135deg,#0284c7,#0369a1); color:#fff; padding:1.15rem 1.25rem; position:relative;">
-            <button type="button" onclick="closeBarcodeModal()" style="position:absolute; right:1rem; top:1rem; background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;">✕</button>
-            <div id="qrMethodBadge" style="display:inline-block; background:rgba(255,255,255,0.2); padding:0.2rem 0.75rem; border-radius:9999px; font-size:0.72rem; font-weight:800; letter-spacing:0.05em; margin-bottom:0.35rem;">DANA E-WALLET</div>
+<div id="modalBarcodePembayaran" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(15,23,42,0.65); align-items:center; justify-content:center; padding:1rem;">
+    <div style="background:#fff; border-radius:1.25rem; width:100%; max-width:400px; overflow:hidden; box-shadow:0 25px 40px rgba(15,23,42,0.35); text-align:center;">
+        <div id="qrHeaderBg" style="background:linear-gradient(135deg,#118eea,#0066b2); color:#fff; padding:1.1rem; position:relative;">
+            <button type="button" onclick="document.getElementById('modalBarcodePembayaran').style.display='none'" style="position:absolute; right:1rem; top:1rem; background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;">✕</button>
+            <div id="qrMethodBadge" style="display:inline-block; background:rgba(255,255,255,0.2); padding:0.2rem 0.75rem; border-radius:9999px; font-size:0.72rem; font-weight:800; margin-bottom:0.3rem;">DANA E-WALLET</div>
             <div style="font-size:1.05rem; font-weight:800;">Scan Barcode Pembayaran</div>
-            <div id="qrItemTitle" style="font-size:0.78rem; opacity:0.9; margin-top:0.15rem;">Paket Titipan</div>
+            <div id="qrItemTitle" style="font-size:0.78rem; opacity:0.9;">Paket Titipan</div>
         </div>
-
-        <div style="padding:1.35rem 1.5rem;">
-            <div style="font-size:0.75rem; color:#64748b; font-weight:600;">Total Tagihan Pembayaran</div>
-            <div id="qrNominalText" style="font-size:1.55rem; font-weight:900; color:#0f172a; margin:0.15rem 0 0.9rem;">Rp 0</div>
-
-            <!-- Kotak Barcode QR -->
-            <div id="qrBoxContainer" style="display:inline-block; padding:0.85rem; background:#ffffff; border:2px dashed #94a3b8; border-radius:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
-                <img id="qrBarcodeImg" src="" alt="Barcode Pembayaran" style="width:190px; height:190px; display:block; margin:0 auto;">
+        <div style="padding:1.25rem;">
+            <div style="font-size:0.75rem; color:#64748b; font-weight:600;">Total Tagihan</div>
+            <div id="qrNominalText" style="font-size:1.5rem; font-weight:900; color:#0f172a; margin:0.15rem 0 0.85rem;">Rp 0</div>
+            <div style="display:inline-block; padding:0.8rem; background:#fff; border:2px dashed #94a3b8; border-radius:1rem;">
+                <img id="qrBarcodeImg" src="" alt="Barcode" style="width:185px; height:185px; display:block;">
             </div>
-
-            <div id="qrAccountInfo" style="margin-top:0.85rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:0.75rem; padding:0.65rem 0.85rem; font-size:0.78rem; color:#334155;">
-                Scan menggunakan aplikasi <strong id="qrAppName">DANA</strong> Anda atau transfer ke akun resmi <strong>TitipKirim (0812-6700-8899)</strong>
-            </div>
-
-            <div style="display:flex; gap:0.6rem; margin-top:1.15rem;">
-                <button type="button" onclick="closeBarcodeModal()" style="flex:1; padding:0.65rem; border-radius:0.7rem; border:1px solid #cbd5e1; background:#fff; color:#475569; font-weight:700; font-size:0.82rem; cursor:pointer;">Batal</button>
-                <button type="button" id="btnConfirmBarcodePay" style="flex:1.6; padding:0.65rem; border-radius:0.7rem; border:none; background:#16a34a; color:#fff; font-weight:800; font-size:0.82rem; cursor:pointer; box-shadow:0 4px 10px rgba(22,163,74,0.25);">✅ Sudah Bayar & Konfirmasi</button>
+            <div id="qrAccountInfo" style="margin-top:0.8rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:0.7rem; padding:0.6rem 0.8rem; font-size:0.78rem; color:#334155;"></div>
+            <div style="display:flex; gap:0.6rem; margin-top:1rem;">
+                <button type="button" onclick="document.getElementById('modalBarcodePembayaran').style.display='none'" style="flex:1; padding:0.62rem; border-radius:0.7rem; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">Batal</button>
+                <button type="button" id="btnConfirmBarcodePay" style="flex:1.6; padding:0.62rem; border-radius:0.7rem; border:none; background:#16a34a; color:#fff; font-weight:800; cursor:pointer;">✅ Sudah Bayar</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Modal Kuitansi Resmi Pembayaran -->
-<div id="modalKuitansiPembayaran" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(15,23,42,0.65); align-items:center; justify-content:center; padding:1rem;">
-    <div id="printableKuitansiArea" style="background:#ffffff; border-radius:1.1rem; width:100%; max-width:460px; overflow:hidden; box-shadow:0 25px 40px rgba(15,23,42,0.3); border:1px solid #e2e8f0;">
-        <div style="background:#0f172a; color:#fff; padding:1.15rem 1.4rem; display:flex; justify-content:space-between; align-items:center;">
+<div id="modalKuitansiPembayaran" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(15,23,42,0.65); align-items:center; justify-content:center; padding:1rem;">
+    <div id="printableKuitansiArea" style="background:#fff; border-radius:1.1rem; width:100%; max-width:450px; overflow:hidden; box-shadow:0 25px 40px rgba(15,23,42,0.35); border:1px solid #e2e8f0;">
+        <div style="background:#0f172a; color:#fff; padding:1.1rem 1.35rem; display:flex; justify-content:space-between; align-items:center;">
             <div>
-                <div style="font-weight:900; font-size:1.05rem; letter-spacing:0.03em;">TITIPKIRIM LOGISTIK</div>
-                <div style="font-size:0.72rem; color:#94a3b8;">Kuitansi & Bukti Pembayaran Resmi</div>
+                <div style="font-weight:900; font-size:1rem;">TITIPKIRIM LOGISTIK</div>
+                <div style="font-size:0.72rem; color:#94a3b8;">Kuitansi Pembayaran Resmi</div>
             </div>
-            <div style="text-align:right;">
-                <span style="background:#10b981; color:#fff; font-size:0.7rem; font-weight:800; padding:0.25rem 0.65rem; border-radius:9999px;">✓ LUNAS</span>
-            </div>
+            <span style="background:#10b981; color:#fff; font-size:0.7rem; font-weight:800; padding:0.25rem 0.65rem; border-radius:9999px;">✓ LUNAS</span>
         </div>
-
-        <div style="padding:1.35rem 1.4rem; font-size:0.83rem; color:#1e293b;">
-            <div style="display:flex; justify-content:space-between; padding-bottom:0.75rem; border-bottom:1px dashed #cbd5e1; margin-bottom:0.85rem;">
+        <div style="padding:1.25rem 1.35rem; font-size:0.82rem; color:#1e293b;">
+            <div style="display:flex; justify-content:space-between; padding-bottom:0.7rem; border-bottom:1px dashed #cbd5e1; margin-bottom:0.8rem;">
                 <div>
-                    <div style="color:#64748b; font-size:0.72rem;">No. Kuitansi / Resi</div>
-                    <div id="kuiNoResi" style="font-weight:800; color:#0f172a; font-size:0.92rem;">#INV-TK-00001</div>
+                    <div style="color:#64748b; font-size:0.7rem;">No. Kuitansi</div>
+                    <div id="kuiNoResi" style="font-weight:800; font-size:0.9rem;">#INV-TK-00001</div>
                 </div>
                 <div style="text-align:right;">
-                    <div style="color:#64748b; font-size:0.72rem;">Tanggal Lunas</div>
-                    <div id="kuiTanggal" style="font-weight:700; color:#334155;">09 Dec 2026</div>
+                    <div style="color:#64748b; font-size:0.7rem;">Tanggal</div>
+                    <div id="kuiTanggal" style="font-weight:700;">{{ date('d M Y, H:i') }}</div>
                 </div>
             </div>
-
-            <div style="display:flex; flex-direction:column; gap:0.55rem; background:#f8fafc; padding:0.9rem; border-radius:0.75rem; border:1px solid #e2e8f0;">
-                <div style="display:flex; justify-content:space-between;">
-                    <span style="color:#64748b;">Nama Pengirim:</span>
-                    <strong style="color:#0f172a;">{{ auth()->user()->name ?? 'Pengirim TitipKirim' }}</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between;">
-                    <span style="color:#64748b;">Nama Barang:</span>
-                    <strong id="kuiBarang" style="color:#0f172a;">-</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between;">
-                    <span style="color:#64748b;">Rute & Berat:</span>
-                    <strong id="kuiRute" style="color:#0f172a;">-</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between;">
-                    <span style="color:#64748b;">Metode Pembayaran:</span>
-                    <strong id="kuiMetode" style="color:#1d4ed8;">DANA</strong>
-                </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem; background:#f8fafc; padding:0.85rem; border-radius:0.75rem; border:1px solid #e2e8f0;">
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Pengirim:</span><strong>{{ auth()->user()->name ?? 'Pengirim' }}</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Barang:</span><strong id="kuiBarang">-</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Rute & Berat:</span><strong id="kuiRute">-</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Metode:</span><strong id="kuiMetode" style="color:#1d4ed8;">DANA</strong></div>
             </div>
-
-            <div style="margin-top:0.9rem; padding:0.85rem 1rem; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:0.75rem; display:flex; justify-content:space-between; align-items:center;">
+            <div style="margin-top:0.85rem; padding:0.8rem 1rem; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:0.75rem; display:flex; justify-content:space-between; align-items:center;">
                 <span style="font-weight:700; color:#065f46;">TOTAL DIBAYAR</span>
-                <span id="kuiTotal" style="font-size:1.25rem; font-weight:900; color:#047857;">Rp 0</span>
+                <span id="kuiTotal" style="font-size:1.2rem; font-weight:900; color:#047857;">Rp 0</span>
             </div>
-
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:1rem; padding-top:0.85rem; border-top:1px dashed #cbd5e1;">
-                <div style="font-size:0.72rem; color:#64748b; max-width:250px;">
-                    Kuitansi ini sah dan diterbitkan otomatis oleh sistem pembayaran <strong>TitipKirim</strong>.
-                </div>
-                <img id="kuiMiniQr" src="" alt="QR Verifikasi" style="width:58px; height:58px; border:1px solid #cbd5e1; border-radius:0.4rem; padding:2px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.9rem; padding-top:0.8rem; border-top:1px dashed #cbd5e1;">
+                <div style="font-size:0.7rem; color:#64748b; max-width:240px;">Bukti pembayaran sah diterbitkan otomatis oleh <strong>TitipKirim</strong>.</div>
+                <img id="kuiMiniQr" src="" alt="QR" style="width:54px; height:54px; border:1px solid #cbd5e1; border-radius:0.4rem; padding:2px;">
             </div>
-
-            <div class="no-print-kuitansi" style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1.15rem;">
-                <button type="button" onclick="closeKuitansiModal()" style="padding:0.55rem 1rem; border-radius:0.6rem; border:1px solid #cbd5e1; background:#fff; color:#475569; font-weight:700; font-size:0.8rem; cursor:pointer;">Tutup</button>
-                <button type="button" onclick="printKuitansi()" style="padding:0.55rem 1.1rem; border-radius:0.6rem; border:none; background:#1d4ed8; color:#fff; font-weight:700; font-size:0.8rem; cursor:pointer;">🖨️ Cetak / Simpan PDF</button>
+            <div class="no-print-kui" style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+                <button type="button" onclick="document.getElementById('modalKuitansiPembayaran').style.display='none'" style="padding:0.5rem 0.95rem; border-radius:0.6rem; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">Tutup</button>
+                <button type="button" id="btnPrintKuitansi" style="padding:0.5rem 1.05rem; border-radius:0.6rem; border:none; background:#1d4ed8; color:#fff; font-weight:700; cursor:pointer;">🖨️ Cetak / PDF</button>
             </div>
         </div>
     </div>
 </div>
 
-<script>
-let pendingBayarForm = null;
-
-document.addEventListener('DOMContentLoaded', function() {
-    // Tangkap semua form tombol "Bayar" di daftar tagihan
-    document.querySelectorAll('form').forEach(form => {
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const selectMetode = form.querySelector('select');
-        if (submitBtn && selectMetode && submitBtn.textContent.trim().toLowerCase() === 'bayar') {
-            form.addEventListener('submit', function(e) {
-                if (form.dataset.confirmedQr === '1') return;
-                const metode = selectMetode.value || 'DANA';
-                // Jika COD, langsung submit tanpa barcode
-                if (metode.toUpperCase().includes('COD')) return;
-
-                e.preventDefault();
-                pendingBayarForm = form;
-
-                const row = form.closest('tr') || form.parentElement.parentElement;
-                const barangText = row ? (row.querySelector('td, div')?.innerText.split('\n')[0] || 'Paket Titipan') : 'Paket Titipan';
-                const nominalMatch = row ? row.innerText.match(/Rp\s*[\d.,]+/) : null;
-                const nominalStr = nominalMatch ? nominalMatch[0] : 'Rp 0';
-
-                openBarcodeModal(metode, barangText, nominalStr);
-            });
-        }
-    });
-
-    document.getElementById('btnConfirmBarcodePay').addEventListener('click', function() {
-        if (pendingBayarForm) {
-            pendingBayarForm.dataset.confirmedQr = '1';
-            pendingBayarForm.submit();
-        }
-    });
-});
-
-function openBarcodeModal(metode, barang, nominal) {
-    const mUpper = metode.toUpperCase();
-    const header = document.getElementById('qrHeaderBg');
-    const badge = document.getElementById('qrMethodBadge');
-    const appName = document.getElementById('qrAppName');
-    const accInfo = document.getElementById('qrAccountInfo');
-
-    if (mUpper.includes('DANA')) {
-        header.style.background = 'linear-gradient(135deg, #118eea, #0066b2)';
-        badge.textContent = 'DANA E-WALLET';
-        appName.textContent = 'DANA';
-        accInfo.innerHTML = 'Buka aplikasi <strong>DANA</strong> → pilih <strong>Pindai / Pay</strong> → arahkan kamera ke barcode di atas (a.n. <strong>TitipKirim Official</strong>).';
-    } else if (mUpper.includes('OVO')) {
-        header.style.background = 'linear-gradient(135deg, #4c3494, #372275)';
-        badge.textContent = 'OVO PAYMENT';
-        appName.textContent = 'OVO';
-        accInfo.innerHTML = 'Buka aplikasi <strong>OVO</strong> → pilih <strong>Scan</strong> → pindai kode barcode di atas.';
-    } else if (mUpper.includes('GOPAY')) {
-        header.style.background = 'linear-gradient(135deg, #00aed6, #00880d)';
-        badge.textContent = 'GOPAY QR';
-        appName.textContent = 'GoPay / Gojek';
-        accInfo.innerHTML = 'Buka aplikasi <strong>Gojek / GoPay</strong> → tekan <strong>Bayar</strong> → pindai QR di atas.';
-    } else if (mUpper.includes('TRANSFER')) {
-        header.style.background = 'linear-gradient(135deg, #1e3a8a, #1d4ed8)';
-        badge.textContent = 'TRANSFER BANK / VA';
-        accInfo.innerHTML = 'Scan QR Mobile Banking atau Transfer ke <strong>BRI 0058-01-009821-53-4</strong> a.n. <strong>PT TitipKirim Logistik</strong>.';
-    } else {
-        header.style.background = 'linear-gradient(135deg, #dc2626, #991b1b)';
-        badge.textContent = 'QRIS NASIONAL';
-        accInfo.innerHTML = 'Mendukung seluruh aplikasi pembayaran <strong>QRIS</strong> (DANA, OVO, GoPay, ShopeePay, M-Banking).';
-    }
-
-    document.getElementById('qrItemTitle').textContent = barang;
-    document.getElementById('qrNominalText').textContent = nominal;
-
-    const qrPayload = encodeURIComponent(`TITIPKIRIM|METODE:${metode}|ITEM:${barang}|NOMINAL:${nominal}|TIME:${Date.now()}`);
-    document.getElementById('qrBarcodeImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${qrPayload}`;
-
-    document.getElementById('modalBarcodePembayaran').style.display = 'flex';
-}
-
-function closeBarcodeModal() {
-    document.getElementById('modalBarcodePembayaran').style.display = 'none';
-}
-
-function openKuitansiModal(id, barang, rute, berat, metode, nominal, tanggal) {
-    const paddedId = String(id).padStart(5, '0');
-    const nominalFormatted = 'Rp ' + Number(nominal || 0).toLocaleString('id-ID');
-
-    document.getElementById('kuiNoResi').textContent = `#INV-TK-${paddedId}`;
-    document.getElementById('kuiTanggal').textContent = tanggal;
-    document.getElementById('kuiBarang').textContent = barang;
-    document.getElementById('kuiRute').textContent = `${rute} (${berat} kg)`;
-    document.getElementById('kuiMetode').textContent = metode;
-    document.getElementById('kuiTotal').textContent = nominalFormatted;
-
-    const verifyData = encodeURIComponent(`KUITANSI-LUNAS|INV-TK-${paddedId}|${barang}|${metode}|${nominalFormatted}`);
-    document.getElementById('kuiMiniQr').src = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${verifyData}`;
-
-    document.getElementById('modalKuitansiPembayaran').style.display = 'flex';
-}
-
-function closeKuitansiModal() {
-    document.getElementById('modalKuitansiPembayaran').style.display = 'none';
-}
-
-function printKuitansi() {
-    const content = document.getElementById('printableKuitansiArea').innerHTML;
-    const win = window.open('', '', 'width=600,height=700');
-    win.document.write(`<html><head><title>Kuitansi Pembayaran TitipKirim</title>
-        <style>
-            body { font-family: Arial, sans-serif; padding: 20px; }
-            .no-print-kuitansi { display: none !important; }
-        </style>
-    </head><body>${content}</body></html>`);
-    win.document.close();
-    win.focus();
-    win.print();
-    win.close();
-}
-</script>
+<script src="/js/titipkirim-pay.js?v=1796797433"></script>
+<!-- TK_DIRECT_PAY_END -->
 @endsection

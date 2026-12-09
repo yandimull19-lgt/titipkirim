@@ -695,5 +695,6 @@ window.updateChannelNotifBadges = function(unreadMap) {
     };
 })();
 </script>
+
 </body>
 </html>
