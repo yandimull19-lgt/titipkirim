@@ -86,6 +86,13 @@
                             <div class="font-extrabold text-slate-800">{{ $beratTampil }} kg</div>
                             @if($biayaTampil > 0)
                                 <div class="text-[11px] font-bold text-emerald-600">Rp {{ number_format($biayaTampil, 0, ',', '.') }}</div>
+{{-- Form Penentuan Kos Jalan oleh Traveler --}}
+<form action="{{ url('/titipan/' . $titipan->id . '/kos-jalan') }}" method="POST" style="margin-top:6px; display:flex; align-items:center; gap:4px; background:#fffbeb; border:1px solid #f59e0b; padding:4px 6px; border-radius:6px; width:fit-content;">
+    @csrf
+    <span style="font-size:0.68rem; font-weight:700; color:#92400e;">+Kos Jalan:</span>
+    <input type="number" name="kos_jalan" value="{{ $titipan->kos_jalan ?? 0 }}" min="0" step="1000" placeholder="Rp" style="width:78px; padding:2px 5px; font-size:0.72rem; border:1px solid #d97706; border-radius:4px; background:#fff; color:#0f172a; font-weight:700;" required>
+    <button type="submit" style="background:#d97706; color:#fff; border:none; padding:3px 7px; border-radius:4px; font-size:0.68rem; font-weight:700; cursor:pointer;">Set</button>
+</form>
                             @endif
                         </td>
                         <td class="py-4 px-4">
