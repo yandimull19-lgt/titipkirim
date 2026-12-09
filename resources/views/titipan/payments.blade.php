@@ -208,7 +208,7 @@
                             @else
                                 <span class="text-[11px] font-bold text-emerald-600">✔ Terkonfirmasi
                                     <button type="button" class="btn-trigger-edit-pay" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-status="{{ $item->status_pembayaran ?? $item->payment_status ?? 'Lunas' }}" style="margin-left:0.45rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#fff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">✏️ Edit</button>
-<button type="button" class="btn-trigger-kuitansi" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-tanggal="{{ optional($item->updated_at)->format('d M Y, H:i') ?? date('d M Y, H:i') }}" style="margin-left:0.35rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">🧾 Kuitansi</button></span>
+<button type="button" data-kosjalan="{{ (int) ($item->kos_jalan ?? 0) }}" class="btn-trigger-kuitansi" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-tanggal="{{ optional($item->updated_at)->format('d M Y, H:i') ?? date('d M Y, H:i') }}" style="margin-left:0.35rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">🧾 Kuitansi</button></span>
                             @endif
                         </td>
                     </tr>
@@ -322,14 +322,13 @@
                 <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Rute Pengiriman:</span><strong id="kuiRute">-</strong></div>
                 <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Berat Paket:</span><strong id="kuiBerat">-</strong></div>
                 <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Metode Bayar:</span><strong id="kuiMetode" style="color:#1d4ed8;">DANA</strong></div>
-                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Status Transaksi:</span><strong style="color:#059669;">Terverifikasi Lunas</strong></div>
             </div>
 
-            {{-- Rincian Biaya --}}
+            {{-- Rincian Biaya Tagihan (Ongkos Dasar + Kos Jalan + Total Pengirim) --}}
             <div style="font-size:0.7rem; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">Rincian Biaya Tagihan</div>
-            <div style="display:flex; flex-direction:column; gap:0.42rem; background:#fffbeb; padding:0.8rem 0.9rem; border-radius:0.75rem; border:1px solid #fde68a;">
+            <div style="display:flex; flex-direction:column; gap:0.45rem; background:#fffbeb; padding:0.85rem 0.95rem; border-radius:0.75rem; border:1px solid #fde68a;">
                 <div style="display:flex; justify-content:space-between;">
-                    <span style="color:#78350f;">Ongkos Pengirim (<span id="kuiRumusBerat">1 kg × Rp 15.000</span>):</span>
+                    <span style="color:#78350f;">Ongkos Dasar (<span id="kuiRumusBerat">1 kg × Rp 15.000</span>):</span>
                     <strong id="kuiOngkosDasar" style="color:#0f172a;">Rp 0</strong>
                 </div>
                 <div style="display:flex; justify-content:space-between;">
@@ -343,12 +342,12 @@
             </div>
 
             <div style="margin-top:0.75rem; padding:0.75rem 0.95rem; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:0.75rem; display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-weight:800; color:#065f46;">TOTAL DIBAYAR</span>
+                <span style="font-weight:800; color:#065f46;">TOTAL DIBAYAR PENGIRIM</span>
                 <span id="kuiTotal" style="font-size:1.2rem; font-weight:900; color:#047857;">Rp 0</span>
             </div>
 
             <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #cbd5e1;">
-                <div style="font-size:0.68rem; color:#64748b; max-width:265px; line-height:1.35;">Bukti pembayaran sah diterbitkan secara elektronik oleh sistem <strong>TitipKirim</strong> tanpa memerlukan tanda tangan basah.</div>
+                <div style="font-size:0.68rem; color:#64748b; max-width:265px; line-height:1.35;">Bukti pembayaran sah diterbitkan secara elektronik oleh sistem <strong>TitipKirim</strong>.</div>
                 <img id="kuiMiniQr" src="" alt="QR" style="width:56px; height:56px; border:1px solid #cbd5e1; border-radius:0.4rem; padding:2px;">
             </div>
             <div class="no-print-kui" style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.95rem;">
@@ -359,6 +358,6 @@
     </div>
 </div>
 
-<script src="/js/titipkirim-pay.js?v=1796833562"></script>
+<script src="/js/titipkirim-pay.js?v=1796833951"></script>
 <!-- TK_DIRECT_PAY_END -->
 @endsection
