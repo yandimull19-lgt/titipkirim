@@ -53,7 +53,34 @@
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Tagihan Belum Lunas</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-amber-600 mt-1">
-                Rp {{ number_format((($item->biaya ?? 0) > 0 ? $item->biaya : (($item->berat ?? 1) * 10000)), 0, ",", ".") }}
+                Rp {{ number_format((($item->biaya ?? 0) > 0 ? $item->biaya : (($item->berat ?? 1) * 10000)), 0, ",", ".", 0, ",", ".", 0, ",", ".") }}
+    @if(($item->kos_jalan ?? 0) > 0)
+        <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
+            (Termasuk Kos Jalan: Rp {{ number_format($item->kos_jalan, 0, ",", ".") }})
+        </div>
+    @else
+        <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">
+            Kos Jalan: Menunggu Traveler
+        </div>
+    @endif
+    @if(($item->kos_jalan ?? 0) > 0)
+        <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
+            (Termasuk Kos Jalan: Rp {{ number_format($item->kos_jalan, 0, ",", ".", 0, ",", ".") }}
+    @if(($item->kos_jalan ?? 0) > 0)
+        <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
+            (Termasuk Kos Jalan: Rp {{ number_format($item->kos_jalan, 0, ",", ".") }})
+        </div>
+    @else
+        <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">
+            Kos Jalan: Menunggu Traveler
+        </div>
+    @endif)
+        </div>
+    @else
+        <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">
+            Kos Jalan: Menunggu Traveler
+        </div>
+    @endif
             </h2>
         </div>
         <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -70,7 +97,16 @@
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Pembayaran Selesai</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-600 mt-1">
-                Rp {{ number_format((($item->biaya ?? 0) > 0 ? $item->biaya : (($item->berat ?? 1) * 10000)), 0, ",", ".") }}
+                Rp {{ number_format((($item->biaya ?? 0) > 0 ? $item->biaya : (($item->berat ?? 1) * 10000)), 0, ",", ".", 0, ",", ".") }}
+    @if(($item->kos_jalan ?? 0) > 0)
+        <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
+            (Termasuk Kos Jalan: Rp {{ number_format($item->kos_jalan, 0, ",", ".") }})
+        </div>
+    @else
+        <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">
+            Kos Jalan: Menunggu Traveler
+        </div>
+    @endif
             </h2>
         </div>
         <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
@@ -124,7 +160,16 @@
                         </td>
 
                         <td class="py-4 px-5 whitespace-nowrap font-extrabold text-blue-700">
-                            Rp {{ number_format((($item->biaya ?? 0) > 0 ? $item->biaya : (($item->berat ?? 1) * 10000)), 0, ",", ".") }}
+                            Rp {{ number_format((($item->biaya ?? 0) > 0 ? $item->biaya : (($item->berat ?? 1) * 10000)), 0, ",", ".", 0, ",", ".") }}
+    @if(($item->kos_jalan ?? 0) > 0)
+        <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
+            (Termasuk Kos Jalan: Rp {{ number_format($item->kos_jalan, 0, ",", ".") }})
+        </div>
+    @else
+        <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">
+            Kos Jalan: Menunggu Traveler
+        </div>
+    @endif
                         </td>
 
                         <td class="py-4 px-5 whitespace-nowrap">

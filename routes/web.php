@@ -107,3 +107,32 @@ Route::post('/pembayaran/{id}/edit-metode', function (\Illuminate\Http\Request $
     \Illuminate\Support\Facades\DB::table('titipans')->where('id', $id)->update($updateData);
     return back()->with('success', 'Data pembayaran berhasil diperbarui!');
 })->name('pembayaran.update.custom');
+
+Route::post('/titipan/{id}/kos-jalan', function (\Illuminate\Http\Request $request, $id) {
+    $request->validate(['kos_jalan' => 'required|numeric|min:0']);
+    $titipan = \Illuminate\Support\Facades\DB::table('titipans')->where('id', $id)->first();
+    if ($titipan) {
+        $kosJalan = (int) $request->kos_jalan;
+        $cols = \Illuminate\Support\Facades\Schema::getColumnListing('titipans');
+        $priceCols = array_values(array_intersect(['total_harga', 'total_ongkos', 'ongkos_titip', 'biaya', 'ongkir', 'harga', 'tarif', 'nominal'], $cols));
+        $dasar = 0;
+        foreach ($priceCols as $c) {
+            $v = floatval($titipan->$c ?? 0);
+            if ($v > $dasar) $dasar = $v;
+        }
+        if ($dasar <= 0) {
+            $dasar = (int) round((floatval($titipan->berat ?? 1) ?: 1) * 15000);
+        }
+        // Kurangi kos_jalan lama jika sebelumnya sudah pernah diisi agar tidak dobel
+        $kosLama = (int) ($titipan->kos_jalan ?? 0);
+        $ongkosMurni = max(0, $dasar - $kosLama);
+        $totalBaru = $ongkosMurni + $kosJalan;
+
+        $upd = ['kos_jalan' => $kosJalan];
+        foreach ($priceCols as $c) {
+            $upd[$c] = $totalBaru;
+        }
+        \Illuminate\Support\Facades\DB::table('titipans')->where('id', $id)->update($upd);
+    }
+    return back()->with('success', 'Kos jalan berhasil ditetapkan oleh Traveler!');
+})->middleware('auth')->name('titipan.kos_jalan');
