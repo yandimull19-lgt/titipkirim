@@ -202,4 +202,85 @@
         </div>
     </form>
 </div>
+<style>
+    /* Rapikan semua input & textarea agar seragam, tinggi pas, dan tidak belang */
+    form[action*="perjalanan"] input[type="text"],
+    form[action*="perjalanan"] input[type="number"],
+    form[action*="perjalanan"] input[type="tel"],
+    form[action*="perjalanan"] select,
+    form[action*="perjalanan"] textarea {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0.72rem 0.95rem !important;
+        border: 1.5px solid #e2e8f0 !important;
+        border-radius: 0.75rem !important;
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+        font-size: 0.88rem !important;
+        transition: all 0.2s ease !important;
+        outline: none !important;
+    }
+
+    form[action*="perjalanan"] input:focus,
+    form[action*="perjalanan"] select:focus,
+    form[action*="perjalanan"] textarea:focus {
+        background-color: #ffffff !important;
+        border-color: #2563eb !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+    }
+
+    form[action*="perjalanan"] label {
+        display: block !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: #1e293b !important;
+        margin-bottom: 0.42rem !important;
+    }
+
+    /* Rapikan grid Detail Barang & Penerima menjadi 2 kolom seimbang agar tidak ada ruang kosong janggal */
+    .detail-barang-grid-clean {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 1rem 1.25rem !important;
+    }
+    .detail-barang-grid-clean .full-span-clean {
+        grid-column: 1 / -1 !important;
+    }
+
+    @media (max-width: 768px) {
+        .detail-barang-grid-clean {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Samakan tampilan input Kota Asal dengan Kota Tujuan (tambahkan ikon pin & jarak rapi)
+    const asalInput = document.querySelector('input[placeholder*="Batusangkar"]');
+    if (asalInput && !asalInput.parentElement.classList.contains('asal-wrapped')) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'asal-wrapped';
+        wrapper.style.cssText = 'position:relative; display:flex; align-items:center;';
+        asalInput.parentNode.insertBefore(wrapper, asalInput);
+        wrapper.appendChild(asalInput);
+
+        const icon = document.createElement('span');
+        icon.innerHTML = '📍';
+        icon.style.cssText = 'position:absolute; left:0.85rem; font-size:0.9rem; pointer-events:none; opacity:0.75;';
+        wrapper.insertBefore(icon, asalInput);
+        asalInput.style.setProperty('padding-left', '2.35rem', 'important');
+    }
+
+    // 2. Ubah grid 3-kolom tidak simetris di kotak kuning "Detail Barang & Penerima" menjadi 2-kolom seimbang
+    const alamatInput = document.querySelector('input[placeholder*="Dago"]');
+    if (alamatInput) {
+        const alamatGroup = alamatInput.closest('div');
+        const gridContainer = alamatGroup ? alamatGroup.parentElement : null;
+        if (gridContainer) {
+            gridContainer.classList.add('detail-barang-grid-clean');
+            if (alamatGroup) alamatGroup.classList.add('full-span-clean');
+        }
+    }
+});
+</script>
 @endsection
