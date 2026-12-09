@@ -332,6 +332,10 @@
                     <strong id="kuiOngkosDasar" style="color:#0f172a;">Rp 0</strong>
                 </div>
                 <div style="display:flex; justify-content:space-between;">
+                    <span style="color:#78350f;">Ongkos Pengirim (Biaya Kirim Paket):</span>
+                    <strong id="kuiOngkosPengirim" style="color:#1d4ed8;">Rp 0</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
                     <span style="color:#78350f;">Kos Jalan (Tambahan Jarak Traveler):</span>
                     <strong id="kuiKosJalan" style="color:#d97706;">Rp 0</strong>
                 </div>
@@ -358,6 +362,6 @@
     </div>
 </div>
 
-<script src="/js/titipkirim-pay.js?v=1796833951"></script>
+<script src="/js/titipkirim-pay.js?v=1796834085"></script>
 <!-- TK_DIRECT_PAY_END -->
 @endsection

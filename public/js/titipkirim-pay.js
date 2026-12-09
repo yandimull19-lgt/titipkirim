@@ -71,9 +71,10 @@
 
             const totalDibayar = ongkosDasar + kosJalan;
             const pid = String(btn.dataset.id || info.id).padStart(5, '0');
-            const ruteClean = (btn.dataset.rute && btn.dataset.rute.trim() !== '→')
+            const ruteMatch = rowText.match(/([^\n•]+→[^\n•]+)/);
+            const ruteClean = (btn.dataset.rute && btn.dataset.rute.trim() !== '→' && !btn.dataset.rute.includes('Rute Pengiriman'))
                 ? btn.dataset.rute
-                : info.ruteLine.replace(/•\s*Berat.*$/i, '').trim();
+                : (ruteMatch ? ruteMatch[1].trim() : info.ruteLine.replace(/•\s*Berat.*$/i, '').trim());
 
             document.getElementById('kuiNoResi').textContent = '#INV-TK-' + pid;
             document.getElementById('kuiTanggal').textContent = info.tanggal;
@@ -86,6 +87,7 @@
 
             if (document.getElementById('kuiRumusBerat')) document.getElementById('kuiRumusBerat').textContent = beratNum + ' kg × Rp 15.000';
             if (document.getElementById('kuiOngkosDasar')) document.getElementById('kuiOngkosDasar').textContent = 'Rp ' + ongkosDasar.toLocaleString('id-ID');
+            if (document.getElementById('kuiOngkosPengirim')) document.getElementById('kuiOngkosPengirim').textContent = 'Rp ' + ongkosDasar.toLocaleString('id-ID');
             if (document.getElementById('kuiKosJalan')) document.getElementById('kuiKosJalan').textContent = 'Rp ' + kosJalan.toLocaleString('id-ID');
             document.getElementById('kuiTotal').textContent = 'Rp ' + totalDibayar.toLocaleString('id-ID');
 
