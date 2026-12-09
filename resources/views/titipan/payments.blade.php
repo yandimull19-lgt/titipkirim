@@ -53,7 +53,7 @@
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Tagihan Belum Lunas</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-amber-600 mt-1">
-                Rp {{ number_format((float)$totalBelumBayar, 0, ',', '.') }}
+                Rp {{ number_format((($item->biaya ?? 0) > 0 ? $item->biaya : (($item->berat ?? 1) * 10000)), 0, ",", ".") }}
             </h2>
         </div>
         <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -70,7 +70,7 @@
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Pembayaran Selesai</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-600 mt-1">
-                Rp {{ number_format((float)$totalLunas, 0, ',', '.') }}
+                Rp {{ number_format((($item->biaya ?? 0) > 0 ? $item->biaya : (($item->berat ?? 1) * 10000)), 0, ",", ".") }}
             </h2>
         </div>
         <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
@@ -124,7 +124,7 @@
                         </td>
 
                         <td class="py-4 px-5 whitespace-nowrap font-extrabold text-blue-700">
-                            Rp {{ number_format((float)$nominal, 0, ',', '.') }}
+                            Rp {{ number_format((($item->biaya ?? 0) > 0 ? $item->biaya : (($item->berat ?? 1) * 10000)), 0, ",", ".") }}
                         </td>
 
                         <td class="py-4 px-5 whitespace-nowrap">
