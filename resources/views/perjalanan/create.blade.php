@@ -252,6 +252,13 @@
             grid-template-columns: 1fr !important;
         }
     }
+    /* Beri jarak kiri ekstra pada input yang memiliki ikon pin di dalamnya agar teks tidak menabrak ikon */
+    form[action*="perjalanan"] .relative input[type="text"],
+    form[action*="perjalanan"] .asal-wrapped input[type="text"],
+    form[action*="perjalanan"] input[name*="tujuan"],
+    form[action*="perjalanan"] input[name*="asal"] {
+        padding-left: 2.55rem !important;
+    }
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
