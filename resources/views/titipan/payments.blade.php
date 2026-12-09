@@ -329,7 +329,7 @@
             <div style="font-size:0.7rem; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">Rincian Biaya Tagihan</div>
             <div style="display:flex; flex-direction:column; gap:0.42rem; background:#fffbeb; padding:0.8rem 0.9rem; border-radius:0.75rem; border:1px solid #fde68a;">
                 <div style="display:flex; justify-content:space-between;">
-                    <span style="color:#78350f;">Ongkos Dasar (<span id="kuiRumusBerat">1 kg × Rp 15.000</span>):</span>
+                    <span style="color:#78350f;">Ongkos Pengirim (<span id="kuiRumusBerat">1 kg × Rp 15.000</span>):</span>
                     <strong id="kuiOngkosDasar" style="color:#0f172a;">Rp 0</strong>
                 </div>
                 <div style="display:flex; justify-content:space-between;">
@@ -359,6 +359,6 @@
     </div>
 </div>
 
-<script src="/js/titipkirim-pay.js?v=1796833128"></script>
+<script src="/js/titipkirim-pay.js?v=1796833562"></script>
 <!-- TK_DIRECT_PAY_END -->
 @endsection

@@ -47,7 +47,7 @@
             return;
         }
 
-                // 2. Tombol Kuitansi (Akurat membaca data-berat & data-kosjalan dari database)
+                        // 2. Tombol Kuitansi (Rincian Pembayaran Pengirim: Ongkos Pengirim + Kos Jalan Traveler)
         if (btn.classList.contains('btn-trigger-kuitansi') || txt.includes('Kuitansi')) {
             e.preventDefault();
             e.stopPropagation();
@@ -57,26 +57,24 @@
             const row = btn.closest('tr') || btn.closest('[class*="border-b"]') || btn.parentElement.parentElement;
             const rowText = row ? row.innerText : '';
 
-            // 1. Berat: prioritaskan data-berat, lalu cari pola "Berat X kg" atau "(X kg)"
+            // Ambil berat akurat
             const beratMatch = rowText.match(/(?:Berat\s*|[\(])([\d.,]+)\s*kg/i);
             const beratNum = parseFloat(btn.dataset.berat || (beratMatch ? beratMatch[1].replace(',', '.') : '1')) || 1;
-            const ongkosDasar = Math.round(beratNum * 15000);
+            const ongkosPengirim = Math.round(beratNum * 15000);
 
-            // 2. Kos Jalan: prioritaskan data-kosjalan, lalu cari "+ Rp X" pada baris Kos Jalan, atau selisih (Total - Ongkos Dasar)
+            // Ambil kos jalan akurat (25.000 untuk kasur tidur, bukan total 115.000)
             let kosJalan = 0;
             if (btn.dataset.kosjalan !== undefined && btn.dataset.kosjalan !== '') {
                 kosJalan = parseInt(btn.dataset.kosjalan, 10) || 0;
             } else {
-                const plusKosMatch = rowText.match(/Kos Jalan[^:]*:\s*\+?\s*Rp\s*([\d.,]+)/i);
-                if (plusKosMatch) {
-                    kosJalan = parseInt(plusKosMatch[1].replace(/[^\d]/g, ''), 10) || 0;
-                } else {
-                    const totalVal = parseInt(String(info.nominalStr || '0').replace(/[^\d]/g, ''), 10) || 0;
-                    kosJalan = Math.max(0, totalVal - ongkosDasar);
-                }
+                const totalVal = parseInt(String(info.nominalStr || '0').replace(/[^\d]/g, ''), 10) || 0;
+                kosJalan = Math.max(0, totalVal - ongkosPengirim);
+            }
+            if (kosJalan >= ongkosPengirim && (kosJalan - ongkosPengirim) > 0 && (kosJalan - ongkosPengirim) < ongkosPengirim) {
+                kosJalan = kosJalan - ongkosPengirim;
             }
 
-            const totalTagihan = ongkosDasar + kosJalan;
+            const totalDibayar = ongkosPengirim + kosJalan;
             const pid = String(btn.dataset.id || info.id).padStart(5, '0');
             const ruteClean = (btn.dataset.rute && btn.dataset.rute.trim() !== '→')
                 ? btn.dataset.rute
@@ -84,19 +82,24 @@
 
             document.getElementById('kuiNoResi').textContent = '#INV-TK-' + pid;
             document.getElementById('kuiTanggal').textContent = info.tanggal;
-            document.getElementById('kuiPenerima').textContent = btn.dataset.penerima || 'Penerima Terdaftar';
-            document.getElementById('kuiTraveler').textContent = btn.dataset.traveler || 'Traveler TitipKirim';
+            if (document.getElementById('kuiPenerima')) document.getElementById('kuiPenerima').textContent = btn.dataset.penerima || 'Penerima Terdaftar';
+            if (document.getElementById('kuiTraveler')) document.getElementById('kuiTraveler').textContent = btn.dataset.traveler || 'Traveler TitipKirim';
             document.getElementById('kuiBarang').textContent = btn.dataset.barang || info.barang;
-            document.getElementById('kuiRute').textContent = ruteClean;
-            document.getElementById('kuiBerat').textContent = beratNum + ' kg';
+            document.getElementById('kuiRute').textContent = ruteClean + ' (' + beratNum + ' kg)';
             document.getElementById('kuiMetode').textContent = info.metode;
 
-            document.getElementById('kuiRumusBerat').textContent = beratNum + ' kg × Rp 15.000';
-            document.getElementById('kuiOngkosDasar').textContent = 'Rp ' + ongkosDasar.toLocaleString('id-ID');
-            document.getElementById('kuiKosJalan').textContent = 'Rp ' + kosJalan.toLocaleString('id-ID');
-            document.getElementById('kuiTotal').textContent = 'Rp ' + totalTagihan.toLocaleString('id-ID');
+            if (document.getElementById('kuiRumusBerat')) {
+                document.getElementById('kuiRumusBerat').textContent = beratNum + ' kg × Rp 15.000';
+            }
+            if (document.getElementById('kuiOngkosDasar')) {
+                document.getElementById('kuiOngkosDasar').textContent = 'Rp ' + ongkosPengirim.toLocaleString('id-ID');
+            }
+            if (document.getElementById('kuiKosJalan')) {
+                document.getElementById('kuiKosJalan').textContent = 'Rp ' + kosJalan.toLocaleString('id-ID');
+            }
+            document.getElementById('kuiTotal').textContent = 'Rp ' + totalDibayar.toLocaleString('id-ID');
 
-            const qrPayload = `LUNAS|INV-TK-${pid}|Dasar:Rp${ongkosDasar}|KosJalan:Rp${kosJalan}|Total:Rp${totalTagihan}`;
+            const qrPayload = `LUNAS|INV-TK-${pid}|OngkosPengirim:Rp${ongkosPengirim}|KosJalan:Rp${kosJalan}|Total:Rp${totalDibayar}`;
             document.getElementById('kuiMiniQr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=' + encodeURIComponent(qrPayload);
             document.getElementById('modalKuitansiPembayaran').style.display = 'flex';
             return;
