@@ -125,7 +125,7 @@ Route::post('/titipan/{id}/kos-jalan', function (\Illuminate\Http\Request $reque
         }
         // Kurangi kos_jalan lama jika sebelumnya sudah pernah diisi agar tidak dobel
         $kosLama = (int) ($titipan->kos_jalan ?? 0);
-        $ongkosMurni = max(0, $dasar - $kosLama);
+        $ongkosMurni = (int) round(((floatval($titipan->berat ?? 1) ?: 1)) * 15000);
         $totalBaru = $ongkosMurni + $kosJalan;
 
         $upd = ['kos_jalan' => $kosJalan];
