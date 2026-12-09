@@ -23,7 +23,17 @@
                         <td>{{ $u->no_hp ?? '-' }}</td>
                         <td>{{ ucfirst($u->role) }}</td>
                     </tr>
-                @endforeach
+                
+{{-- Form Penentuan Kos Jalan oleh Traveler --}}
+<div style="margin-top:8px;">
+    <form action="{{ url('/titipan/' . $u->id . '/kos-jalan') }}" method="POST" style="display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; background:#fffbeb; border:1px solid #f59e0b; padding:6px 10px; border-radius:8px;">
+        @csrf
+        <span style="font-size:0.75rem; font-weight:700; color:#92400e;">🛣️ Kos Jalan (Rp):</span>
+        <input type="number" name="kos_jalan" value="{{ $u->kos_jalan ?? 0 }}" min="0" step="1000" placeholder="Contoh: 15000" style="width:110px; padding:4px 8px; font-size:0.78rem; border:1px solid #d97706; border-radius:6px; background:#fff; color:#0f172a; font-weight:600;" required>
+        <button type="submit" style="background:#d97706; color:#fff; border:none; padding:5px 12px; border-radius:6px; font-size:0.75rem; font-weight:700; cursor:pointer;">Simpan Kos Jalan</button>
+    </form>
+</div>
+@endforeach
             </tbody>
         </table>
         <div style="margin-top: 14px;">{{ $pengguna->links() }}</div>
