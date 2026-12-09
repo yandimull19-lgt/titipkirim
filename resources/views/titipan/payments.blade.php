@@ -291,41 +291,67 @@
     </div>
 </div>
 
-<div id="modalKuitansiPembayaran" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(15,23,42,0.65); align-items:center; justify-content:center; padding:1rem;">
-    <div id="printableKuitansiArea" style="background:#fff; border-radius:1.1rem; width:100%; max-width:450px; overflow:hidden; box-shadow:0 25px 40px rgba(15,23,42,0.35); border:1px solid #e2e8f0;">
-        <div style="background:#0f172a; color:#fff; padding:1.1rem 1.35rem; display:flex; justify-content:space-between; align-items:center;">
+<div id="modalKuitansiPembayaran" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(15,23,42,0.65); align-items:center; justify-content:center; padding:1rem; overflow-y:auto;">
+    <div id="printableKuitansiArea" style="background:#fff; border-radius:1.1rem; width:100%; max-width:480px; overflow:hidden; box-shadow:0 25px 40px rgba(15,23,42,0.35); border:1px solid #e2e8f0; margin:auto;">
+        <div style="background:#0f172a; color:#fff; padding:1.05rem 1.35rem; display:flex; justify-content:space-between; align-items:center;">
             <div>
-                <div style="font-weight:900; font-size:1rem;">TITIPKIRIM LOGISTIK</div>
+                <div style="font-weight:900; font-size:1rem; letter-spacing:0.03em;">TITIPKIRIM LOGISTIK</div>
                 <div style="font-size:0.72rem; color:#94a3b8;">Kuitansi Pembayaran Resmi</div>
             </div>
-            <span style="background:#10b981; color:#fff; font-size:0.7rem; font-weight:800; padding:0.25rem 0.65rem; border-radius:9999px;">✓ LUNAS</span>
+            <span style="background:#10b981; color:#fff; font-size:0.7rem; font-weight:800; padding:0.25rem 0.7rem; border-radius:9999px;">✓ LUNAS</span>
         </div>
-        <div style="padding:1.25rem 1.35rem; font-size:0.82rem; color:#1e293b;">
-            <div style="display:flex; justify-content:space-between; padding-bottom:0.7rem; border-bottom:1px dashed #cbd5e1; margin-bottom:0.8rem;">
+        <div style="padding:1.2rem 1.35rem; font-size:0.8rem; color:#1e293b;">
+            <div style="display:flex; justify-content:space-between; padding-bottom:0.65rem; border-bottom:1px dashed #cbd5e1; margin-bottom:0.75rem;">
                 <div>
-                    <div style="color:#64748b; font-size:0.7rem;">No. Kuitansi</div>
-                    <div id="kuiNoResi" style="font-weight:800; font-size:0.9rem;">#INV-TK-00001</div>
+                    <div style="color:#64748b; font-size:0.68rem;">No. Kuitansi / Resi</div>
+                    <div id="kuiNoResi" style="font-weight:800; font-size:0.9rem; color:#0f172a;">#INV-TK-00001</div>
                 </div>
                 <div style="text-align:right;">
-                    <div style="color:#64748b; font-size:0.7rem;">Tanggal</div>
+                    <div style="color:#64748b; font-size:0.68rem;">Tanggal Pembayaran</div>
                     <div id="kuiTanggal" style="font-weight:700;">{{ date('d M Y, H:i') }}</div>
                 </div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:0.5rem; background:#f8fafc; padding:0.85rem; border-radius:0.75rem; border:1px solid #e2e8f0;">
+
+            {{-- Rincian Pengiriman --}}
+            <div style="font-size:0.7rem; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">Rincian Pengiriman</div>
+            <div style="display:flex; flex-direction:column; gap:0.42rem; background:#f8fafc; padding:0.8rem 0.9rem; border-radius:0.75rem; border:1px solid #e2e8f0; margin-bottom:0.8rem;">
                 <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Pengirim:</span><strong>{{ auth()->user()->name ?? 'Pengirim' }}</strong></div>
-                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Barang:</span><strong id="kuiBarang">-</strong></div>
-                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Rute & Berat:</span><strong id="kuiRute">-</strong></div>
-                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Metode:</span><strong id="kuiMetode" style="color:#1d4ed8;">DANA</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Penerima:</span><strong id="kuiPenerima">-</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Traveler / Kurir:</span><strong id="kuiTraveler">-</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Nama Barang:</span><strong id="kuiBarang">-</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Rute Pengiriman:</span><strong id="kuiRute">-</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Berat Paket:</span><strong id="kuiBerat">-</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Metode Bayar:</span><strong id="kuiMetode" style="color:#1d4ed8;">DANA</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Status Transaksi:</span><strong style="color:#059669;">Terverifikasi Lunas</strong></div>
             </div>
-            <div style="margin-top:0.85rem; padding:0.8rem 1rem; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:0.75rem; display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-weight:700; color:#065f46;">TOTAL DIBAYAR</span>
+
+            {{-- Rincian Biaya --}}
+            <div style="font-size:0.7rem; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">Rincian Biaya Tagihan</div>
+            <div style="display:flex; flex-direction:column; gap:0.42rem; background:#fffbeb; padding:0.8rem 0.9rem; border-radius:0.75rem; border:1px solid #fde68a;">
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:#78350f;">Ongkos Dasar (<span id="kuiRumusBerat">1 kg × Rp 15.000</span>):</span>
+                    <strong id="kuiOngkosDasar" style="color:#0f172a;">Rp 0</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:#78350f;">Kos Jalan (Tambahan Jarak Traveler):</span>
+                    <strong id="kuiKosJalan" style="color:#d97706;">Rp 0</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:#78350f;">Biaya Layanan Aplikasi:</span>
+                    <strong style="color:#059669;">Rp 0 (Gratis)</strong>
+                </div>
+            </div>
+
+            <div style="margin-top:0.75rem; padding:0.75rem 0.95rem; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:0.75rem; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight:800; color:#065f46;">TOTAL DIBAYAR</span>
                 <span id="kuiTotal" style="font-size:1.2rem; font-weight:900; color:#047857;">Rp 0</span>
             </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.9rem; padding-top:0.8rem; border-top:1px dashed #cbd5e1;">
-                <div style="font-size:0.7rem; color:#64748b; max-width:240px;">Bukti pembayaran sah diterbitkan otomatis oleh <strong>TitipKirim</strong>.</div>
-                <img id="kuiMiniQr" src="" alt="QR" style="width:54px; height:54px; border:1px solid #cbd5e1; border-radius:0.4rem; padding:2px;">
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #cbd5e1;">
+                <div style="font-size:0.68rem; color:#64748b; max-width:265px; line-height:1.35;">Bukti pembayaran sah diterbitkan secara elektronik oleh sistem <strong>TitipKirim</strong> tanpa memerlukan tanda tangan basah.</div>
+                <img id="kuiMiniQr" src="" alt="QR" style="width:56px; height:56px; border:1px solid #cbd5e1; border-radius:0.4rem; padding:2px;">
             </div>
-            <div class="no-print-kui" style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+            <div class="no-print-kui" style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.95rem;">
                 <button type="button" onclick="document.getElementById('modalKuitansiPembayaran').style.display='none'" style="padding:0.5rem 0.95rem; border-radius:0.6rem; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">Tutup</button>
                 <button type="button" id="btnPrintKuitansi" style="padding:0.5rem 1.05rem; border-radius:0.6rem; border:none; background:#1d4ed8; color:#fff; font-weight:700; cursor:pointer;">🖨️ Cetak / PDF</button>
             </div>
@@ -333,6 +359,6 @@
     </div>
 </div>
 
-<script src="/js/titipkirim-pay.js?v=1796797433"></script>
+<script src="/js/titipkirim-pay.js?v=1796831169"></script>
 <!-- TK_DIRECT_PAY_END -->
 @endsection
