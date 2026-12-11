@@ -173,8 +173,12 @@ class TitipanController extends Controller
         $user = Auth::user();
 
         $titipans = Titipan::with(['perjalanan', 'pengirim'])
-            ->whereHas('perjalanan', function ($q) use ($user) {
-                $q->where('user_id', $user->id);
+            ->where(function ($query) use ($user) {
+                $query->whereHas('perjalanan', function ($q) use ($user) {
+                    $q->where('user_id', $user->id);
+                })
+                ->orWhereNull('perjalanan_id')
+                ->orWhere('status', 'Menunggu Traveler');
             })
             ->latest()
             ->paginate(10);
@@ -187,8 +191,12 @@ class TitipanController extends Controller
         $user = Auth::user();
 
         $titipans = Titipan::with(['perjalanan', 'pengirim'])
-            ->whereHas('perjalanan', function ($q) use ($user) {
-                $q->where('user_id', $user->id);
+            ->where(function ($query) use ($user) {
+                $query->whereHas('perjalanan', function ($q) use ($user) {
+                    $q->where('user_id', $user->id);
+                })
+                ->orWhereNull('perjalanan_id')
+                ->orWhere('status', 'Menunggu Traveler');
             })
             ->latest()
             ->paginate(10);
