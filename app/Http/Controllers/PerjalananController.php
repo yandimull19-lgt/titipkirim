@@ -56,7 +56,7 @@ class PerjalananController extends Controller
         // langsung simpan sebagai Titipan terbuka (traveler_id = NULL) agar Traveler 1-5 bisa mengambilnya!
         if (auth()->check() && (auth()->user()->role ?? 'pengirim') === 'pengirim') {
             $tData = [
-                'user_id' => auth()->id(),
+                'pengirim_id' => auth()->id(),
                 'traveler_id' => null,
             ];
             $tCols = \Illuminate\Support\Facades\Schema::getColumnListing('titipans');
