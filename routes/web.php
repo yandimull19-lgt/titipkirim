@@ -191,3 +191,45 @@ Route::post('/titipan/{id}/tarif-pengirim', function (\Illuminate\Http\Request $
 
     return back()->with('success', 'Tarif Dasar Pengirim diperbarui menjadi Rp ' . number_format($tarifPengirim, 0, ',', '.'));
 })->middleware('auth')->name('titipan.tarif.pengirim');
+
+
+// Traveler mengambil rute pengiriman terbuka (misal Padang -> Batam)
+Route::post('/titipan/{id}/ambil-rute', function (\Illuminate\Http\Request $request, $id) {
+    $titipan = \App\Models\Titipan::findOrFail($id);
+
+    // Cek apakah sudah lebih dulu diambil Traveler lain
+    if (!empty($titipan->traveler_id) && (int) $titipan->traveler_id !== (int) auth()->id()) {
+        return back()->with('error', 'Maaf, rute pengiriman ini sudah diambil oleh Traveler lain.');
+    }
+
+    $kosJalan = (int) $request->input('kos_jalan', $titipan->kos_jalan ?? 0);
+    $berat = floatval($titipan->berat ?? $titipan->berat_kg ?? 1) ?: 1;
+    $tarifPengirim = (int) ($titipan->tarif_dasar_pengirim ?? 0) ?: (int) round($berat * 15000);
+
+    $titipan->traveler_id = auth()->id();
+    $titipan->kos_jalan = $kosJalan;
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'total_harga')) {
+        $titipan->total_harga = $tarifPengirim + $kosJalan;
+    }
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'biaya')) {
+        $titipan->biaya = $tarifPengirim + $kosJalan;
+    }
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'status')) {
+        $titipan->status = 'Diambil Traveler (' . auth()->user()->name . ')';
+    }
+    $titipan->save();
+
+    return back()->with('success', 'Rute berhasil Anda ambil! Pengirim sekarang dapat berkomunikasi dengan Anda.');
+})->middleware('auth')->name('titipan.ambil.rute');
+
+// Traveler memilih tidak mengambil / melewati rute pengiriman tersebut
+Route::post('/titipan/{id}/lewati-rute', function ($id) {
+    $titipan = \App\Models\Titipan::findOrFail($id);
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'ditolak_oleh')) {
+        $list = array_filter(explode(',', (string) $titipan->ditolak_oleh));
+        $list[] = (string) auth()->id();
+        $titipan->ditolak_oleh = implode(',', array_unique($list));
+        $titipan->save();
+    }
+    return back()->with('info', 'Rute pengiriman dilewati.');
+})->middleware('auth')->name('titipan.lewati.rute');
