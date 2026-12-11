@@ -174,6 +174,7 @@ class PerjalananController extends Controller
             'jenis_transportasi' => 'required|string|max:50',
             'kapasitas_kg' => 'required|numeric|min:0.1',
             'tarif_per_kg' => 'required|numeric|min:0',
+            'biaya_titip' => $request->input('tarif_dasar_pengirim', $request->input('biaya', 0)),
             'status' => 'required|in:tersedia,ditutup',
             'catatan' => 'nullable|string|max:1000',
         ]);
