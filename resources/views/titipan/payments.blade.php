@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Pembayaran Titipan')
 
@@ -16,7 +16,7 @@
     <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold text-blue-100 mb-2">
-                <span>💳</span> Tagihan & Konfirmasi Pembayaran
+                <span>ðŸ’³</span> Tagihan & Konfirmasi Pembayaran
             </span>
             <h1 class="text-2xl font-extrabold tracking-tight">Pembayaran Ongkos Titip</h1>
             <p class="text-xs md:text-sm text-blue-100 mt-1">
@@ -33,7 +33,7 @@
 
 @if(session('success'))
     <div class="mb-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-2">
-        <span>✅</span>
+        <span>âœ…</span>
         <span>{{ session('success') }}</span>
     </div>
 @endif
@@ -49,12 +49,12 @@
     <div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-sm flex items-center justify-between">
         <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-bold mb-2">
-                <span>⏳</span> Perlu Dibayar
+                <span>â³</span> Perlu Dibayar
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Tagihan Belum Lunas</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-amber-600 mt-1">
                 Rp {{ number_format(15000, 0, ",", ".") }}
-    @if((null->kos_jalan ?? 0) > 0)
+    @if(($item->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
             (Termasuk Kos Jalan: Rp {{ number_format(15000, 0, ",", ".") }})
         </div>
@@ -63,10 +63,10 @@
             Kos Jalan: Menunggu Traveler
         </div>
     @endif
-    @if((null->kos_jalan ?? 0) > 0)
+    @if(($item->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
             (Termasuk Kos Jalan: Rp {{ number_format(15000, 0, ",", ".") }}
-    @if((null->kos_jalan ?? 0) > 0)
+    @if(($item->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
             (Termasuk Kos Jalan: Rp {{ number_format(15000, 0, ",", ".") }})
         </div>
@@ -93,12 +93,12 @@
     <div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-sm flex items-center justify-between">
         <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-2">
-                <span>✅</span> Sudah Lunas
+                <span>âœ…</span> Sudah Lunas
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Pembayaran Selesai</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-600 mt-1">
                 Rp {{ number_format(15000, 0, ",", ".") }}
-    @if((null->kos_jalan ?? 0) > 0)
+    @if(($item->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
             (Termasuk Kos Jalan: Rp {{ number_format(15000, 0, ",", ".") }})
         </div>
@@ -138,20 +138,20 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-xs">
-                @forelse($daftarTitipan as null)
+                @forelse($daftarTitipan as $item)
                     @php
-                        $statusBayar = strtolower(null->status_pembayaran ?? 'belum_bayar');
+                        $statusBayar = strtolower($item->status_pembayaran ?? 'belum_bayar');
                         $isLunas = in_array($statusBayar, ['dibayar', 'lunas', 'paid']);
-                        $asal = null->perjalanan->kota_asal ?? '-';
-                        $tujuan = null->perjalanan->kota_tujuan ?? '-';
-                        $travelerName = null->perjalanan->user->name ?? 'Traveler';
-                        $nominal = null->biaya_pengiriman ?? 0;
+                        $asal = $item->perjalanan->kota_asal ?? '-';
+                        $tujuan = $item->perjalanan->kota_tujuan ?? '-';
+                        $travelerName = $item->perjalanan->user->name ?? 'Traveler';
+                        $nominal = $item->biaya_pengiriman ?? 0;
                     @endphp
                     <tr class="hover:bg-blue-50/30 transition">
                         <td class="py-4 px-6">
                             <p class="font-extrabold text-slate-800 capitalize">{{ number_format(15000, 0, ",", ".") }}</p>
                             <p class="text-[11px] text-slate-500 mt-0.5">
-                                {{ number_format(15000, 0, ",", ".") }} → {{ number_format(15000, 0, ",", ".") }} • Berat {{ number_format(15000, 0, ",", ".") }} kg
+                                {{ number_format(15000, 0, ",", ".") }} â†’ {{ number_format(15000, 0, ",", ".") }} â€¢ Berat {{ number_format(15000, 0, ",", ".") }} kg
                             </p>
                         </td>
 
@@ -161,7 +161,7 @@
 
                         <td class="py-4 px-5 whitespace-nowrap font-extrabold text-blue-700">
                             Rp {{ number_format(15000, 0, ",", ".") }}
-    @if((null->kos_jalan ?? 0) > 0)
+    @if(($item->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
             (Termasuk Kos Jalan: Rp {{ number_format(15000, 0, ",", ".") }})
         </div>
@@ -206,9 +206,9 @@
                                     </button>
                                 </form>
                             @else
-                                <span class="text-[11px] font-bold text-emerald-600">✔ Terkonfirmasi
-                                    <button type="button" class="btn-trigger-edit-pay" data-metode="{{ number_format(15000, 0, ",", ".") }}" data-status="{{ number_format(15000, 0, ",", ".") }}" style="margin-left:0.45rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#fff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">✏️ Edit</button>
-<button type="button" data-kosjalan="{{ number_format(15000, 0, ",", ".") }}" class="btn-trigger-kuitansi" data-metode="{{ number_format(15000, 0, ",", ".") }}" data-tanggal="{{ number_format(15000, 0, ",", ".") }}" style="margin-left:0.35rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">🧾 Kuitansi</button></span>
+                                <span class="text-[11px] font-bold text-emerald-600">âœ” Terkonfirmasi
+                                    <button type="button" class="btn-trigger-edit-pay" data-metode="{{ number_format(15000, 0, ",", ".") }}" data-status="{{ number_format(15000, 0, ",", ".") }}" style="margin-left:0.45rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#fff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">âœï¸ Edit</button>
+<button type="button" data-kosjalan="{{ number_format(15000, 0, ",", ".") }}" class="btn-trigger-kuitansi" data-metode="{{ number_format(15000, 0, ",", ".") }}" data-tanggal="{{ number_format(15000, 0, ",", ".") }}" style="margin-left:0.35rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">ðŸ§¾ Kuitansi</button></span>
                             @endif
                         </td>
                     </tr>
@@ -231,10 +231,10 @@
     <div style="background:#fff; border-radius:1rem; width:100%; max-width:430px; overflow:hidden; box-shadow:0 20px 35px rgba(15,23,42,0.35);">
         <div style="background:linear-gradient(135deg,#1d4ed8,#2563eb); color:#fff; padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center;">
             <div>
-                <div style="font-weight:800; font-size:1rem;">✏️ Edit Pembayaran Titipan</div>
+                <div style="font-weight:800; font-size:1rem;">âœï¸ Edit Pembayaran Titipan</div>
                 <div id="editPaySubtitle" style="font-size:0.78rem; color:#dbeafe;">Ubah metode atau nominal</div>
             </div>
-            <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;" data-id="{{ number_format(15000, 0, ",", ".") }}" data-barang="{{ number_format(15000, 0, ",", ".") }}" data-penerima="{{ number_format(15000, 0, ",", ".") }}" data-traveler="{{ number_format(15000, 0, ",", ".") }}" data-rute="{{ number_format(15000, 0, ",", ".") }}" data-berat="{{ number_format(15000, 0, ",", ".") }}" data-kosjalan="{{ number_format(15000, 0, ",", ".") }}">✕</button>
+            <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;" data-id="{{ number_format(15000, 0, ",", ".") }}" data-barang="{{ number_format(15000, 0, ",", ".") }}" data-penerima="{{ number_format(15000, 0, ",", ".") }}" data-traveler="{{ number_format(15000, 0, ",", ".") }}" data-rute="{{ number_format(15000, 0, ",", ".") }}" data-berat="{{ number_format(15000, 0, ",", ".") }}" data-kosjalan="{{ number_format(15000, 0, ",", ".") }}">âœ•</button>
         </div>
         <form id="formEditPembayaran" method="POST" action="" style="padding:1.25rem; display:flex; flex-direction:column; gap:0.85rem;">
             @csrf
@@ -271,7 +271,7 @@
 <div id="modalBarcodePembayaran" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(15,23,42,0.65); align-items:center; justify-content:center; padding:1rem;">
     <div style="background:#fff; border-radius:1.25rem; width:100%; max-width:400px; overflow:hidden; box-shadow:0 25px 40px rgba(15,23,42,0.35); text-align:center;">
         <div id="qrHeaderBg" style="background:linear-gradient(135deg,#118eea,#0066b2); color:#fff; padding:1.1rem; position:relative;">
-            <button type="button" onclick="document.getElementById('modalBarcodePembayaran').style.display='none'" style="position:absolute; right:1rem; top:1rem; background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;">✕</button>
+            <button type="button" onclick="document.getElementById('modalBarcodePembayaran').style.display='none'" style="position:absolute; right:1rem; top:1rem; background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;">âœ•</button>
             <div id="qrMethodBadge" style="display:inline-block; background:rgba(255,255,255,0.2); padding:0.2rem 0.75rem; border-radius:9999px; font-size:0.72rem; font-weight:800; margin-bottom:0.3rem;">DANA E-WALLET</div>
             <div style="font-size:1.05rem; font-weight:800;">Scan Barcode Pembayaran</div>
             <div id="qrItemTitle" style="font-size:0.78rem; opacity:0.9;">Paket Titipan</div>
@@ -285,7 +285,7 @@
             <div id="qrAccountInfo" style="margin-top:0.8rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:0.7rem; padding:0.6rem 0.8rem; font-size:0.78rem; color:#334155;"></div>
             <div style="display:flex; gap:0.6rem; margin-top:1rem;">
                 <button type="button" onclick="document.getElementById('modalBarcodePembayaran').style.display='none'" style="flex:1; padding:0.62rem; border-radius:0.7rem; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">Batal</button>
-                <button type="button" id="btnConfirmBarcodePay" style="flex:1.6; padding:0.62rem; border-radius:0.7rem; border:none; background:#16a34a; color:#fff; font-weight:800; cursor:pointer;">✅ Sudah Bayar</button>
+                <button type="button" id="btnConfirmBarcodePay" style="flex:1.6; padding:0.62rem; border-radius:0.7rem; border:none; background:#16a34a; color:#fff; font-weight:800; cursor:pointer;">âœ… Sudah Bayar</button>
             </div>
         </div>
     </div>
@@ -298,7 +298,7 @@
                 <div style="font-weight:900; font-size:1rem; letter-spacing:0.03em;">TITIPKIRIM LOGISTIK</div>
                 <div style="font-size:0.72rem; color:#94a3b8;">Kuitansi Pembayaran Resmi</div>
             </div>
-            <span style="background:#10b981; color:#fff; font-size:0.7rem; font-weight:800; padding:0.25rem 0.7rem; border-radius:9999px;">✓ LUNAS</span>
+            <span style="background:#10b981; color:#fff; font-size:0.7rem; font-weight:800; padding:0.25rem 0.7rem; border-radius:9999px;">âœ“ LUNAS</span>
         </div>
         <div style="padding:1.2rem 1.35rem; font-size:0.8rem; color:#1e293b;">
             <div style="display:flex; justify-content:space-between; padding-bottom:0.65rem; border-bottom:1px dashed #cbd5e1; margin-bottom:0.75rem;">
@@ -353,7 +353,7 @@
             </div>
             <div class="no-print-kui" style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.95rem;">
                 <button type="button" onclick="document.getElementById('modalKuitansiPembayaran').style.display='none'" style="padding:0.5rem 0.95rem; border-radius:0.6rem; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">Tutup</button>
-                <button type="button" id="btnPrintKuitansi" style="padding:0.5rem 1.05rem; border-radius:0.6rem; border:none; background:#1d4ed8; color:#fff; font-weight:700; cursor:pointer;">🖨️ Cetak / PDF</button>
+                <button type="button" id="btnPrintKuitansi" style="padding:0.5rem 1.05rem; border-radius:0.6rem; border:none; background:#1d4ed8; color:#fff; font-weight:700; cursor:pointer;">ðŸ–¨ï¸ Cetak / PDF</button>
             </div>
         </div>
     </div>
@@ -362,3 +362,4 @@
 <script src="/js/titipkirim-pay.js?v=1796834085"></script>
 <!-- TK_DIRECT_PAY_END -->
 @endsection
+
