@@ -1,15 +1,67 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    // Tangkap semua kemungkinan nama variabel dari Controller, atau ambil langsung milik user (sebagai pengirim maupun traveler)
+    $uid = auth()->id();
+    $daftarTitipan = $titipans ?? $items ?? $payments ?? $transactions ?? $orders ?? $data ?? null;
+    if (!$daftarTitipan || (is_countable($daftarTitipan) && count($daftarTitipan) === 0)) {
+        $q = \App\Models\Titipan::query();
+        $cols = \Illuminate\Support\Facades\Schema::getColumnListing('titipans');
+        $q->where(function ($sub) use ($uid, $cols) {
+            if (in_array('pengirim_id', $cols)) $sub->orWhere('pengirim_id', $uid);
+            if (in_array('user_id', $cols)) $sub->orWhere('user_id', $uid);
+            if (in_array('traveler_id', $cols)) $sub->orWhere('traveler_id', $uid);
+        });
+        $daftarTitipan = $q->orderByDesc('id')->get();
+    }
+    $totalTagihanSemua = 0;
+    $totalLunasSemua = 0;
+    foreach ($daftarTitipan as $tItem) {
+        $b = floatval($tItem->berat ?? $tItem->berat_kg ?? 1) ?: 1;
+        $td = (int) ($tItem->tarif_dasar_pengirim ?? 0) ?: (int) round($b * 15000);
+        $kj = (int) ($tItem->kos_jalan ?? 0);
+        $tot = (int) ($tItem->total_harga ?? $tItem->biaya ?? 0);
+        if ($tot <= 0) $tot = $td + $kj;
+        $st = strtolower((string) ($tItem->status_pembayaran ?? $tItem->payment_status ?? 'belum lunas'));
+        if (in_array($st, ['lunas', 'paid', 'sukses', 'selesai'])) {
+            $totalLunasSemua += $tot;
+        } else {
+            $totalTagihanSemua += $tot;
+        }
+    }
+@endphp
+
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
             <h1 class="text-2xl font-extrabold text-slate-900">💳 Pembayaran & Rincian Biaya Titipan</h1>
             <p class="text-sm text-slate-500 mt-1">Transparansi Tarif Dasar Pengirim dan Kos Jalan Kurir/Traveler.</p>
         </div>
-        <a href="{{ url('/pelacakan-barang') }}" class="inline-flex items-center px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-            ← Kembali ke Pelacakan
-        </a>
+        <div class="flex items-center gap-2">
+            <a href="{{ url('/titipan/create') }}" class="inline-flex items-center px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
+                + Buat Titipan Baru
+            </a>
+            <a href="{{ url('/pelacakan-barang') }}" class="inline-flex items-center px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                ← Kembali ke Pelacakan
+            </a>
+        </div>
+    </div>
+
+    <!-- Ringkasan Kartu Pembayaran -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500">Total Transaksi Titipan</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ count($daftarTitipan) }} Paket</div>
+        </div>
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 shadow-sm">
+            <div class="text-xs font-semibold text-amber-800">Menunggu Pembayaran</div>
+            <div class="text-2xl font-extrabold text-amber-700 mt-1">Rp {{ number_format($totalTagihanSemua, 0, ',', '.') }}</div>
+        </div>
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 shadow-sm">
+            <div class="text-xs font-semibold text-emerald-800">Sudah Dibayar (Lunas)</div>
+            <div class="text-2xl font-extrabold text-emerald-700 mt-1">Rp {{ number_format($totalLunasSemua, 0, ',', '.') }}</div>
+        </div>
     </div>
 
     @if(session('success'))
@@ -24,13 +76,9 @@
         </div>
     @endif
 
-    @php
-        $daftarTitipan = $titipans ?? $items ?? $payments ?? collect();
-    @endphp
-
     @if($daftarTitipan->isEmpty())
         <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-            <p class="text-slate-600 font-semibold">Belum ada transaksi pengiriman yang perlu dibayar.</p>
+            <p class="text-slate-600 font-semibold">Belum ada transaksi pengiriman yang perlu dibayar untuk akun ini.</p>
             <a href="{{ url('/titipan/create') }}" class="mt-4 inline-block rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold px-5 py-2.5">
                 + Buat Titipan Baru
             </a>
@@ -49,22 +97,28 @@
                     $asal = $row->asal ?? $row->kota_asal ?? '-';
                     $tujuan = $row->tujuan ?? $row->kota_tujuan ?? '-';
                     $traveler = !empty($row->traveler_id) ? \App\Models\User::find($row->traveler_id) : null;
+                    $pengirim = \App\Models\User::find($row->pengirim_id ?? $row->user_id ?? 0);
                     $statusBayar = $row->status_pembayaran ?? $row->payment_status ?? 'Belum Lunas';
+                    $isLunas = in_array(strtolower((string) $statusBayar), ['lunas', 'paid', 'sukses', 'selesai']);
                     $kodeResi = $row->kode_resi ?? ('TTK-' . str_pad($row->id, 4, '0', STR_PAD_LEFT));
                     $namaBarang = $row->nama_barang ?? $row->barang ?? 'Barang Titipan';
                     $ruteTeks = $asal . ' -> ' . $tujuan;
-                    $namaTraveler = $traveler ? $traveler->name : 'Belum ditentukan';
+                    $namaTraveler = $traveler ? $traveler->name : 'Menunggu Traveler';
+                    $metodeBayar = $row->metode_pembayaran ?? $row->payment_method ?? 'Transfer Bank / QRIS';
                 @endphp
 
                 <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-200 transition">
                     <div class="flex flex-wrap items-start justify-between gap-4">
                         <div class="space-y-1">
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
                                     #{{ $kodeResi }}
                                 </span>
-                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full {{ strtolower($statusBayar) === 'lunas' || strtolower($statusBayar) === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full {{ $isLunas ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
                                     {{ $statusBayar }}
+                                </span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                                    {{ $row->status ?? 'Diproses' }}
                                 </span>
                             </div>
                             <h3 class="text-base font-extrabold text-slate-900">
@@ -75,16 +129,13 @@
                                 • Penerima: <strong>{{ $row->nama_penerima ?? '-' }}</strong>
                             </p>
                             <p class="text-xs text-slate-500">
-                                Kurir / Traveler:
-                                @if($traveler)
-                                    <strong class="text-slate-800">{{ $traveler->name }}</strong>
-                                @else
-                                    <span class="italic text-amber-600">Menunggu Traveler mengambil rute</span>
-                                @endif
+                                Pengirim: <strong class="text-slate-700">{{ $pengirim->name ?? '-' }}</strong> • 
+                                Traveler: <strong class="text-slate-800">{{ $namaTraveler }}</strong> • 
+                                Metode: <strong class="text-slate-700">{{ $metodeBayar }}</strong>
                             </p>
                         </div>
 
-                        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 min-w-[250px] text-xs space-y-1.5">
+                        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 min-w-[260px] text-xs space-y-1.5">
                             <div class="flex justify-between text-slate-600">
                                 <span>Tarif Dasar Pengirim:</span>
                                 <span class="font-bold text-slate-800">Rp {{ number_format($tarifDasar, 0, ',', '.') }}</span>
@@ -115,11 +166,16 @@
                             🧾 Lihat Rincian Kuitansi
                         </button>
 
-                        @if(strtolower($statusBayar) !== 'lunas' && strtolower($statusBayar) !== 'paid')
-                            <form action="{{ url('/pembayaran/' . $row->id . '/bayar') }}" method="POST" class="inline">
+                        @if(!$isLunas)
+                            <form action="{{ url('/pembayaran/' . $row->id . '/bayar') }}" method="POST" class="inline-flex items-center gap-2">
                                 @csrf
+                                <select name="metode_pembayaran" class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-700">
+                                    <option value="QRIS">QRIS</option>
+                                    <option value="Transfer Bank (BCA/BRI/Mandiri)">Transfer Bank</option>
+                                    <option value="COD / Tunai ke Traveler">Tunai ke Traveler</option>
+                                </select>
                                 <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2 cursor-pointer">
-                                    ✓ Konfirmasi Bayar Sekarang
+                                    ✓ Bayar Sekarang
                                 </button>
                             </form>
                         @endif
