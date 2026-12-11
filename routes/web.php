@@ -136,3 +136,58 @@ Route::post('/titipan/{id}/kos-jalan', function (\Illuminate\Http\Request $reque
     }
     return back()->with('success', 'Kos jalan berhasil ditetapkan oleh Traveler!');
 })->middleware('auth')->name('titipan.kos_jalan');
+
+
+// Kurir memilih jadwal rute aktif & menentukan Estimasi Kos Jalan Kurir
+Route::post('/kurir/jadwal-rute/simpan', function (\Illuminate\Http\Request $request) {
+    $request->validate([
+        'kota_asal' => 'required|string|max:100',
+        'kota_tujuan' => 'required|string|max:100',
+        'tanggal_berangkat' => 'required|date',
+        'kos_jalan' => 'required|numeric|min:0',
+    ]);
+
+    foreach (['perjalanans', 'rutes', 'rute_travelers', 'trips', 'routes'] as $tbl) {
+        if (\Illuminate\Support\Facades\Schema::hasTable($tbl)) {
+            $cols = \Illuminate\Support\Facades\Schema::getColumnListing($tbl);
+            $ownerCol = in_array('traveler_id', $cols) ? 'traveler_id' : (in_array('user_id', $cols) ? 'user_id' : null);
+            $data = [];
+            if ($ownerCol) $data[$ownerCol] = auth()->id();
+            if (in_array('kota_asal', $cols)) $data['kota_asal'] = $request->kota_asal;
+            if (in_array('asal', $cols)) $data['asal'] = $request->kota_asal;
+            if (in_array('kota_tujuan', $cols)) $data['kota_tujuan'] = $request->kota_tujuan;
+            if (in_array('tujuan', $cols)) $data['tujuan'] = $request->kota_tujuan;
+            if (in_array('tanggal_berangkat', $cols)) $data['tanggal_berangkat'] = $request->tanggal_berangkat;
+            if (in_array('tanggal', $cols)) $data['tanggal'] = $request->tanggal_berangkat;
+            if (in_array('kapasitas_kg', $cols)) $data['kapasitas_kg'] = (int) $request->input('kapasitas_kg', 20);
+            if (in_array('kapasitas', $cols)) $data['kapasitas'] = (int) $request->input('kapasitas_kg', 20);
+            if (in_array('kos_jalan', $cols)) $data['kos_jalan'] = (int) $request->kos_jalan;
+            if (in_array('status', $cols)) $data['status'] = 'aktif';
+            if (in_array('created_at', $cols)) $data['created_at'] = now();
+            if (in_array('updated_at', $cols)) $data['updated_at'] = now();
+
+            \Illuminate\Support\Facades\DB::table($tbl)->insert($data);
+            break;
+        }
+    }
+
+    return back()->with('success', 'Jadwal rute aktif kurir & estimasi kos jalan berhasil disimpan.');
+})->middleware('auth')->name('kurir.rute.simpan');
+
+// Pengirim menentukan sendiri Tarif Dasar Pengirim pada titipan
+Route::post('/titipan/{id}/tarif-pengirim', function (\Illuminate\Http\Request $request, $id) {
+    $titipan = \App\Models\Titipan::findOrFail($id);
+    $tarifPengirim = (int) $request->input('tarif_dasar_pengirim', 0);
+    $kosJalan = (int) ($titipan->kos_jalan ?? 0);
+
+    $titipan->tarif_dasar_pengirim = $tarifPengirim;
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'total_harga')) {
+        $titipan->total_harga = $tarifPengirim + $kosJalan;
+    }
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'biaya')) {
+        $titipan->biaya = $tarifPengirim + $kosJalan;
+    }
+    $titipan->save();
+
+    return back()->with('success', 'Tarif Dasar Pengirim diperbarui menjadi Rp ' . number_format($tarifPengirim, 0, ',', '.'));
+})->middleware('auth')->name('titipan.tarif.pengirim');

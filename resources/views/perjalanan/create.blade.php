@@ -169,6 +169,13 @@
             <div>
                 <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Estimasi Berat (Kg) *</label>
                 <input type="number" name="berat_kg" value="2" min="1" required style="width:100%; padding:0.65rem 0.85rem; border-radius:0.75rem; border:1px solid #cbd5e1; background:#fff; font-size:0.875rem;">
+<div class="mt-3">
+    <label class="block text-xs font-bold text-slate-700 mb-1">Tarif Dasar Pengirim (Rp) — <span class="text-blue-600">Tentukan Langsung</span></label>
+    <input type="number" name="tarif_dasar_pengirim" min="5000" step="1000" value="30000" required
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+        placeholder="Contoh: 35000">
+    <p class="text-[11px] text-slate-500 mt-1">Nominal ongkos dasar yang Anda ajukan langsung untuk pengiriman barang ini (di luar Kos Jalan Kurir).</p>
+</div>
             </div>
             <div>
                 <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Nama Penerima di Kota Tujuan *</label>

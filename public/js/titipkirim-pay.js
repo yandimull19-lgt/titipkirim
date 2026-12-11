@@ -59,7 +59,7 @@
 
             const beratMatch = rowText.match(/(?:Berat\s*|[\(])([\d.,]+)\s*kg/i);
             const beratNum = parseFloat(btn.dataset.berat || (beratMatch ? beratMatch[1].replace(',', '.') : '1')) || 1;
-            const ongkosDasar = Math.round(beratNum * 15000);
+            const ongkosDasar = parseInt(btn.dataset.tarifpengirim || "0", 10) || Math.round(beratNum * 15000);
 
             let kosJalan = parseInt(btn.dataset.kosjalan || '0', 10) || 0;
             if (kosJalan === 0) {
@@ -85,7 +85,7 @@
             if (document.getElementById('kuiBerat')) document.getElementById('kuiBerat').textContent = beratNum + ' kg';
             document.getElementById('kuiMetode').textContent = info.metode;
 
-            if (document.getElementById('kuiRumusBerat')) document.getElementById('kuiRumusBerat').textContent = beratNum + ' kg × Rp 15.000';
+            if (document.getElementById('kuiRumusBerat')) document.getElementById('kuiRumusBerat').textContent = 'Ditentukan Pengirim • ' + beratNum + ' kg';
             if (document.getElementById('kuiOngkosDasar')) document.getElementById('kuiOngkosDasar').textContent = 'Rp ' + ongkosDasar.toLocaleString('id-ID');
             if (document.getElementById('kuiOngkosPengirim')) document.getElementById('kuiOngkosPengirim').textContent = 'Rp ' + ongkosDasar.toLocaleString('id-ID');
             if (document.getElementById('kuiKosJalan')) document.getElementById('kuiKosJalan').textContent = 'Rp ' + kosJalan.toLocaleString('id-ID');
