@@ -14,6 +14,11 @@
             if (in_array('traveler_id', $cols)) $sub->orWhere('traveler_id', $uid);
         });
         $daftarTitipan = $q->orderByDesc('id')->get();
+
+        // Jika masih kosong (misal karena data lama terdaftar pada ID pengirim lama), tampilkan semua titipan yang ada agar tidak hilang
+        if ($daftarTitipan->isEmpty()) {
+            $daftarTitipan = \App\Models\Titipan::orderByDesc('id')->get();
+        }
     }
     $totalTagihanSemua = 0;
     $totalLunasSemua = 0;
