@@ -207,9 +207,10 @@ class TitipanController extends Controller
     public function updateStatus(Request $request, Titipan $titipan)
     {
         $user = auth()->user();
-        $pemilikRuteId = $titipan->perjalanan->user_id ?? null;
+        $pemilikRuteId = $titipan->perjalanan->user_id ?? $titipan->traveler_id ?? null;
+        $isOpenOrder = empty($pemilikRuteId) || ($titipan->status === 'Menunggu Traveler');
 
-        if ($user->role !== 'admin' && (int) $pemilikRuteId !== (int) $user->id) {
+        if ($user->role !== 'admin' && !$isOpenOrder && (int) $pemilikRuteId !== (int) $user->id) {
             abort(403, 'Anda tidak berhak mengonfirmasi titipan pada rute traveler lain.');
         }
 
@@ -217,9 +218,32 @@ class TitipanController extends Controller
             'status' => 'required|string|max:50',
         ]);
 
-        $titipan->update([
-            'status' => $request->status,
-        ]);
+        $updateData = ['status' => $request->status];
+
+        if ($isOpenOrder && $user->role === 'traveler') {
+            if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'traveler_id')) {
+                $updateData['traveler_id'] = $user->id;
+            }
+            if (empty($titipan->perjalanan_id)) {
+                $perjalanan = \App\Models\Perjalanan::where('user_id', $user->id)->latest()->first();
+                if (!$perjalanan) {
+                    $perjalanan = \App\Models\Perjalanan::create([
+                        'user_id' => $user->id,
+                        'kota_asal' => $titipan->kota_asal ?? $titipan->asal ?? 'Kota Asal',
+                        'kota_tujuan' => $titipan->kota_tujuan ?? $titipan->tujuan ?? 'Kota Tujuan',
+                        'tanggal_berangkat' => now()->toDateString(),
+                        'jam_berangkat' => '08:00',
+                        'jenis_transportasi' => 'Dikonfirmasi Traveler',
+                        'kapasitas_kg' => max(10, (int) ($titipan->berat ?? $titipan->berat_kg ?? 10)),
+                        'tarif_per_kg' => 15000,
+                        'status' => 'tersedia',
+                    ]);
+                }
+                $updateData['perjalanan_id'] = $perjalanan->id;
+            }
+        }
+
+        $titipan->update($updateData);
 
         $pesan = match($request->status) {
             'diproses', 'diterima' => 'Titipan berhasil diterima! Silakan koordinasi penjemputan melalui Chat TitipKirim.',
