@@ -264,3 +264,19 @@ Route::post('/traveler/ambil-order/{id}', function (\Illuminate\Http\Request $re
 
     return back()->with('success', 'Rute berhasil diambil! Kos Jalan Rp ' . number_format($kosJalan, 0, ',', '.') . ' ditambahkan. Silakan hubungi pengirim lewat Chat.');
 })->middleware('auth')->name('traveler.ambil.order');
+
+
+Route::post('/pembayaran/{id}/bayar', function ($id) {
+    $titipan = \App\Models\Titipan::findOrFail($id);
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'status_pembayaran')) {
+        $titipan->status_pembayaran = 'Lunas';
+    }
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'payment_status')) {
+        $titipan->payment_status = 'Lunas';
+    }
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'status') && in_array($titipan->status, ['Menunggu Pembayaran', 'Diambil Traveler', null, ''])) {
+        $titipan->status = 'Dibayar & Siap Dikirim';
+    }
+    $titipan->save();
+    return back()->with('success', 'Pembayaran berhasil dikonfirmasi lunas!');
+})->middleware('auth');
