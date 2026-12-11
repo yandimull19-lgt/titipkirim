@@ -52,6 +52,42 @@ class PerjalananController extends Controller
 
     public function store(Request $request)
     {
+        // PENGIRIM_OPEN_REQUEST_FIX: Jika Pengirim membuat permintaan rute baru di /perjalanan/buat,
+        // langsung simpan sebagai Titipan terbuka (traveler_id = NULL) agar Traveler 1-5 bisa mengambilnya!
+        if (auth()->check() && (auth()->user()->role ?? 'pengirim') === 'pengirim') {
+            $tData = [
+                'user_id' => auth()->id(),
+                'traveler_id' => null,
+            ];
+            $tCols = \Illuminate\Support\Facades\Schema::getColumnListing('titipans');
+            $asalVal = $request->input('kota_asal') ?? $request->input('asal') ?? '-';
+            $tujuanVal = $request->input('kota_tujuan') ?? $request->input('tujuan') ?? '-';
+            $beratVal = floatval($request->input('berat') ?? $request->input('berat_kg') ?? $request->input('estimasi_berat') ?? 1) ?: 1;
+            $tarifDasar = (int) ($request->input('tarif_dasar_pengirim') ?? 0) ?: (int) round($beratVal * 15000);
+
+            if (in_array('asal', $tCols)) $tData['asal'] = $asalVal;
+            if (in_array('kota_asal', $tCols)) $tData['kota_asal'] = $asalVal;
+            if (in_array('tujuan', $tCols)) $tData['tujuan'] = $tujuanVal;
+            if (in_array('kota_tujuan', $tCols)) $tData['kota_tujuan'] = $tujuanVal;
+            if (in_array('nama_barang', $tCols)) $tData['nama_barang'] = $request->input('nama_barang') ?? $request->input('barang') ?? 'Barang Titipan';
+            if (in_array('barang', $tCols)) $tData['barang'] = $request->input('nama_barang') ?? $request->input('barang') ?? 'Barang Titipan';
+            if (in_array('berat', $tCols)) $tData['berat'] = $beratVal;
+            if (in_array('berat_kg', $tCols)) $tData['berat_kg'] = $beratVal;
+            if (in_array('tarif_dasar_pengirim', $tCols)) $tData['tarif_dasar_pengirim'] = $tarifDasar;
+            if (in_array('kos_jalan', $tCols)) $tData['kos_jalan'] = 0;
+            if (in_array('total_harga', $tCols)) $tData['total_harga'] = $tarifDasar;
+            if (in_array('biaya', $tCols)) $tData['biaya'] = $tarifDasar;
+            if (in_array('nama_penerima', $tCols)) $tData['nama_penerima'] = $request->input('nama_penerima') ?? $request->input('penerima') ?? '-';
+            if (in_array('no_hp_penerima', $tCols)) $tData['no_hp_penerima'] = $request->input('no_hp_penerima') ?? $request->input('telepon_penerima') ?? '-';
+            if (in_array('alamat_penerima', $tCols)) $tData['alamat_penerima'] = $request->input('alamat_penerima') ?? '-';
+            if (in_array('catatan', $tCols)) $tData['catatan'] = $request->input('catatan') ?? '';
+            if (in_array('status', $tCols)) $tData['status'] = 'Menunggu Traveler';
+            if (in_array('created_at', $tCols)) $tData['created_at'] = now();
+            if (in_array('updated_at', $tCols)) $tData['updated_at'] = now();
+
+            \Illuminate\Support\Facades\DB::table('titipans')->insert($tData);
+            return redirect('/riwayat-titipan')->with('success', 'Permintaan pengiriman ' . $asalVal . ' → ' . $tujuanVal . ' berhasil dibuat & menunggu Traveler mengambil rute ini!');
+        }
         $isPengirim = (auth()->user()->role ?? '') === 'pengirim';
         $travelerId = $isPengirim
             ? (\App\Models\User::where('role', 'traveler')->value('id') ?? 3)
