@@ -233,3 +233,34 @@ Route::post('/titipan/{id}/lewati-rute', function ($id) {
     }
     return back()->with('info', 'Rute pengiriman dilewati.');
 })->middleware('auth')->name('titipan.lewati.rute');
+
+
+// Traveler (traveler_1 s.d. traveler_6) mengambil order terbuka dari pengirim & menetapkan Kos Jalan Kurir
+Route::post('/traveler/ambil-order/{id}', function (\Illuminate\Http\Request $request, $id) {
+    $titipan = \App\Models\Titipan::findOrFail($id);
+
+    if (!empty($titipan->traveler_id) && (int) $titipan->traveler_id !== (int) auth()->id()) {
+        return back()->with('error', 'Order ini sudah diambil oleh Traveler lain.');
+    }
+
+    $kosJalan = (int) $request->input('kos_jalan', 0);
+    $berat = floatval($titipan->berat ?? $titipan->berat_kg ?? 1) ?: 1;
+    $tarifPengirim = (int) ($titipan->tarif_dasar_pengirim ?? 0) ?: (int) round($berat * 15000);
+
+    $titipan->traveler_id = auth()->id();
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'kos_jalan')) {
+        $titipan->kos_jalan = $kosJalan;
+    }
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'total_harga')) {
+        $titipan->total_harga = $tarifPengirim + $kosJalan;
+    }
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'biaya')) {
+        $titipan->biaya = $tarifPengirim + $kosJalan;
+    }
+    if (\Illuminate\Support\Facades\Schema::hasColumn('titipans', 'status')) {
+        $titipan->status = 'Diambil Traveler';
+    }
+    $titipan->save();
+
+    return back()->with('success', 'Rute berhasil diambil! Kos Jalan Rp ' . number_format($kosJalan, 0, ',', '.') . ' ditambahkan. Silakan hubungi pengirim lewat Chat.');
+})->middleware('auth')->name('traveler.ambil.order');
