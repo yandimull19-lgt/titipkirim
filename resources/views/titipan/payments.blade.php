@@ -53,22 +53,22 @@
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Tagihan Belum Lunas</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-amber-600 mt-1">
-                Rp {{ number_format(((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)), 0, ",", ".") }}
-    @if(($item->kos_jalan ?? 0) > 0)
+                Rp {{ number_format(((int) round(((floatval($titipan->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($titipan->kos_jalan ?? 0)), 0, ",", ".") }}
+    @if(($titipan->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
-            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)), 0, ",", ".") }})
+            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($titipan->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($titipan->kos_jalan ?? 0)), 0, ",", ".") }})
         </div>
     @else
         <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">
             Kos Jalan: Menunggu Traveler
         </div>
     @endif
-    @if(($item->kos_jalan ?? 0) > 0)
+    @if(($titipan->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
-            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)), 0, ",", ".") }}
-    @if(($item->kos_jalan ?? 0) > 0)
+            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($titipan->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($titipan->kos_jalan ?? 0)), 0, ",", ".") }}
+    @if(($titipan->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
-            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)), 0, ",", ".") }})
+            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($titipan->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($titipan->kos_jalan ?? 0)), 0, ",", ".") }})
         </div>
     @else
         <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">
@@ -97,10 +97,10 @@
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Pembayaran Selesai</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-600 mt-1">
-                Rp {{ number_format(((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)), 0, ",", ".") }}
-    @if(($item->kos_jalan ?? 0) > 0)
+                Rp {{ number_format(((int) round(((floatval($titipan->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($titipan->kos_jalan ?? 0)), 0, ",", ".") }}
+    @if(($titipan->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
-            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)), 0, ",", ".") }})
+            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($titipan->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($titipan->kos_jalan ?? 0)), 0, ",", ".") }})
         </div>
     @else
         <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">
@@ -140,18 +140,18 @@
             <tbody class="divide-y divide-slate-100 text-xs">
                 @forelse($daftarTitipan as $item)
                     @php
-                        $statusBayar = strtolower($item->status_pembayaran ?? 'belum_bayar');
+                        $statusBayar = strtolower($titipan->status_pembayaran ?? 'belum_bayar');
                         $isLunas = in_array($statusBayar, ['dibayar', 'lunas', 'paid']);
-                        $asal = $item->perjalanan->kota_asal ?? '-';
-                        $tujuan = $item->perjalanan->kota_tujuan ?? '-';
-                        $travelerName = $item->perjalanan->user->name ?? 'Traveler';
-                        $nominal = $item->biaya_pengiriman ?? 0;
+                        $asal = $titipan->perjalanan->kota_asal ?? '-';
+                        $tujuan = $titipan->perjalanan->kota_tujuan ?? '-';
+                        $travelerName = $titipan->perjalanan->user->name ?? 'Traveler';
+                        $nominal = $titipan->biaya_pengiriman ?? 0;
                     @endphp
                     <tr class="hover:bg-blue-50/30 transition">
                         <td class="py-4 px-6">
-                            <p class="font-extrabold text-slate-800 capitalize">{{ $item->nama_barang }}</p>
+                            <p class="font-extrabold text-slate-800 capitalize">{{ $titipan->nama_barang }}</p>
                             <p class="text-[11px] text-slate-500 mt-0.5">
-                                {{ $asal }} → {{ $tujuan }} • Berat {{ $item->berat_kg }} kg
+                                {{ $asal }} → {{ $tujuan }} • Berat {{ $titipan->berat_kg }} kg
                             </p>
                         </td>
 
@@ -160,10 +160,10 @@
                         </td>
 
                         <td class="py-4 px-5 whitespace-nowrap font-extrabold text-blue-700">
-                            Rp {{ number_format(((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)), 0, ",", ".") }}
-    @if(($item->kos_jalan ?? 0) > 0)
+                            Rp {{ number_format(((int) round(((floatval($titipan->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($titipan->kos_jalan ?? 0)), 0, ",", ".") }}
+    @if(($titipan->kos_jalan ?? 0) > 0)
         <div style="font-size:0.7rem; font-weight:600; color:#d97706; margin-top:2px;">
-            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($item->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($item->kos_jalan ?? 0)), 0, ",", ".") }})
+            (Termasuk Kos Jalan: Rp {{ number_format(((int) round(((floatval($titipan->berat_kg ?? 1) ?: 1)) * 15000) + (int) ($titipan->kos_jalan ?? 0)), 0, ",", ".") }})
         </div>
     @else
         <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">
@@ -176,7 +176,7 @@
                             @if($isLunas)
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">
                                     <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                                    Lunas ({{ strtoupper($item->metode_pembayaran ?? 'DANA') }})
+                                    Lunas ({{ strtoupper($titipan->metode_pembayaran ?? 'DANA') }})
                                 </span>
                             @else
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700 border border-amber-200">
@@ -188,7 +188,7 @@
 
                         <td class="py-4 px-6 whitespace-nowrap text-right">
                             @if(!$isLunas)
-                                <form action="{{ route('titipan.pay', $item->id) }}" method="POST" class="inline-flex items-center justify-end gap-2">
+                                <form action="{{ route('titipan.pay', $titipan->id) }}" method="POST" class="inline-flex items-center justify-end gap-2">
                                     @csrf
                                     @method('PATCH')
                                     <select name="metode_pembayaran"
@@ -201,14 +201,14 @@
                                         <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
                                     </select>
                                     <button type="submit"
-                                            class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer" data-id="{{ $item->id }}" data-barang="{{ $item->nama_barang ?? $item->barang ?? "Paket Titipan" }}" data-penerima="{{ $item->nama_penerima ?? $item->penerima ?? "Penerima Paket" }}" data-traveler="{{ $item->perjalanan->traveler->name ?? $item->traveler->name ?? "Traveler TitipKirim" }}" data-rute="{{ ($item->perjalanan->kota_asal ?? $item->asal ?? "") . " → " . ($item->perjalanan->kota_tujuan ?? $item->tujuan ?? "") }}" data-berat="{{ floatval($item->berat ?? $item->berat_kg ?? 1) ?: 1 }}" data-kosjalan="{{ (int) ($item->kos_jalan ?? 0) }}">
+                                            class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer" data-id="{{ $titipan->id }}" data-barang="{{ $titipan->nama_barang ?? $titipan->barang ?? "Paket Titipan" }}" data-penerima="{{ $titipan->nama_penerima ?? $titipan->penerima ?? "Penerima Paket" }}" data-traveler="{{ $titipan->perjalanan->traveler->name ?? $titipan->traveler->name ?? "Traveler TitipKirim" }}" data-rute="{{ ($titipan->perjalanan->kota_asal ?? $titipan->asal ?? "") . " → " . ($titipan->perjalanan->kota_tujuan ?? $titipan->tujuan ?? "") }}" data-berat="{{ floatval($titipan->berat ?? $titipan->berat_kg ?? 1) ?: 1 }}" data-kosjalan="{{ (int) ($titipan->kos_jalan ?? 0) }}">
                                         Bayar
                                     </button>
                                 </form>
                             @else
                                 <span class="text-[11px] font-bold text-emerald-600">✔ Terkonfirmasi
-                                    <button type="button" class="btn-trigger-edit-pay" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-status="{{ $item->status_pembayaran ?? $item->payment_status ?? 'Lunas' }}" style="margin-left:0.45rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#fff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">✏️ Edit</button>
-<button type="button" data-kosjalan="{{ (int) ($item->kos_jalan ?? 0) }}" class="btn-trigger-kuitansi" data-metode="{{ $item->metode_pembayaran ?? $item->payment_method ?? 'DANA' }}" data-tanggal="{{ optional($item->updated_at)->format('d M Y, H:i') ?? date('d M Y, H:i') }}" style="margin-left:0.35rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">🧾 Kuitansi</button></span>
+                                    <button type="button" class="btn-trigger-edit-pay" data-metode="{{ $titipan->metode_pembayaran ?? $titipan->payment_method ?? 'DANA' }}" data-status="{{ $titipan->status_pembayaran ?? $titipan->payment_status ?? 'Lunas' }}" style="margin-left:0.45rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #cbd5e1; background:#fff; color:#1d4ed8; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">✏️ Edit</button>
+<button type="button" data-kosjalan="{{ (int) ($titipan->kos_jalan ?? 0) }}" class="btn-trigger-kuitansi" data-metode="{{ $titipan->metode_pembayaran ?? $titipan->payment_method ?? 'DANA' }}" data-tanggal="{{ optional($titipan->updated_at)->format('d M Y, H:i') ?? date('d M Y, H:i') }}" style="margin-left:0.35rem; padding:0.32rem 0.68rem; border-radius:0.5rem; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; position:relative; z-index:30;">🧾 Kuitansi</button></span>
                             @endif
                         </td>
                     </tr>
@@ -234,7 +234,7 @@
                 <div style="font-weight:800; font-size:1rem;">✏️ Edit Pembayaran Titipan</div>
                 <div id="editPaySubtitle" style="font-size:0.78rem; color:#dbeafe;">Ubah metode atau nominal</div>
             </div>
-            <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;" data-id="{{ $item->id }}" data-barang="{{ $item->nama_barang ?? $item->barang ?? "Paket Titipan" }}" data-penerima="{{ $item->nama_penerima ?? $item->penerima ?? "Penerima Paket" }}" data-traveler="{{ $item->perjalanan->traveler->name ?? $item->traveler->name ?? "Traveler TitipKirim" }}" data-rute="{{ ($item->perjalanan->kota_asal ?? $item->asal ?? "") . " → " . ($item->perjalanan->kota_tujuan ?? $item->tujuan ?? "") }}" data-berat="{{ floatval($item->berat ?? $item->berat_kg ?? 1) ?: 1 }}" data-kosjalan="{{ (int) ($item->kos_jalan ?? 0) }}">✕</button>
+            <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;" data-id="{{ $titipan->id }}" data-barang="{{ $titipan->nama_barang ?? $titipan->barang ?? "Paket Titipan" }}" data-penerima="{{ $titipan->nama_penerima ?? $titipan->penerima ?? "Penerima Paket" }}" data-traveler="{{ $titipan->perjalanan->traveler->name ?? $titipan->traveler->name ?? "Traveler TitipKirim" }}" data-rute="{{ ($titipan->perjalanan->kota_asal ?? $titipan->asal ?? "") . " → " . ($titipan->perjalanan->kota_tujuan ?? $titipan->tujuan ?? "") }}" data-berat="{{ floatval($titipan->berat ?? $titipan->berat_kg ?? 1) ?: 1 }}" data-kosjalan="{{ (int) ($titipan->kos_jalan ?? 0) }}">✕</button>
         </div>
         <form id="formEditPembayaran" method="POST" action="" style="padding:1.25rem; display:flex; flex-direction:column; gap:0.85rem;">
             @csrf
