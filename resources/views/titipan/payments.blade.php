@@ -86,6 +86,6 @@
             @endforelse
         </tbody>
     </table>
-    <div style="margin-top: 14px;">{{ $titipans->links() }}</div>
+    <div style="margin-top: 14px;">{{ method_exists($titipans, 'links') ? $titipans->links() : '' }}</div>
 </div>
 @endsection
