@@ -53,7 +53,7 @@
             $isLunas = in_array(strtolower($item->status_pembayaran ?? ''), ['dibayar', 'lunas', 'paid']);
             $asal = $item->perjalanan->kota_asal ?? '-';
             $tujuan = $item->perjalanan->kota_tujuan ?? '-';
-            $travelerName = $item->perjalanan->traveler->name ?? $item->perjalanan->user->name ?? 'Traveler';
+            $travelerName = $item->perjalanan->traveler->name ?? $item->traveler->name ?? $item->perjalanan->traveler->name ?? $item->perjalanan->user->name ?? 'Menunggu Traveler';
             $nominal = $item->biaya_titip ?? $item->biaya_pengiriman ?? 0;
         @endphp
 

@@ -144,7 +144,7 @@
                         $isLunas = in_array($statusBayar, ['dibayar', 'lunas', 'paid']);
                         $asal = $item->perjalanan->kota_asal ?? '-';
                         $tujuan = $item->perjalanan->kota_tujuan ?? '-';
-                        $travelerName = $item->perjalanan->user->name ?? 'Traveler';
+                        $travelerName = $item->traveler->name ?? $item->perjalanan->traveler->name ?? $item->perjalanan->user->name ?? 'Menunggu Traveler';
                         $nominal = $item->biaya_pengiriman ?? 0;
                     @endphp
                     <tr class="hover:bg-blue-50/30 transition">
