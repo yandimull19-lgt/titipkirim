@@ -57,7 +57,6 @@ class PerjalananController extends Controller
         if (auth()->check() && (auth()->user()->role ?? 'pengirim') === 'pengirim') {
             $tData = [
                 'pengirim_id' => auth()->id(),
-                'traveler_id' => null,
             ];
             $tCols = \Illuminate\Support\Facades\Schema::getColumnListing('titipans');
             $asalVal = $request->input('kota_asal') ?? $request->input('asal') ?? '-';
