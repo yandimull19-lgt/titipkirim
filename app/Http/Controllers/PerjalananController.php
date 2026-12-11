@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 namespace App\Http\Controllers;
 
@@ -76,6 +76,7 @@ class PerjalananController extends Controller
             if (in_array('kos_jalan', $tCols)) $tData['kos_jalan'] = 0;
             if (in_array('total_harga', $tCols)) $tData['total_harga'] = $tarifDasar;
             if (in_array('biaya', $tCols)) $tData['biaya'] = $tarifDasar;
+            if (in_array('biaya_titip', $tCols)) $tData['biaya_titip'] = $tarifDasar;
             if (in_array('nama_penerima', $tCols)) $tData['nama_penerima'] = $request->input('nama_penerima') ?? $request->input('penerima') ?? '-';
             if (in_array('no_hp_penerima', $tCols)) $tData['no_hp_penerima'] = $request->input('no_hp_penerima') ?? $request->input('telepon_penerima') ?? '-';
             if (in_array('alamat_penerima', $tCols)) $tData['alamat_penerima'] = $request->input('alamat_penerima') ?? '-';
