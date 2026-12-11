@@ -3,6 +3,28 @@
 @section('heading', 'Pembayaran Titipan')
 
 @section('content')
+@php
+    $listPay = $titipans ?? $items ?? $payments ?? collect();
+    $totalBelumBayar = $totalBelumBayar ?? $listPay->filter(function ($x) {
+        $st = strtolower((string) ($x->status_pembayaran ?? $x->payment_status ?? $x->status ?? ''));
+        return !in_array($st, ['lunas', 'paid', 'dibayar', 'selesai', 'sukses']);
+    })->sum(function ($x) {
+        $b = floatval($x->berat ?? $x->berat_kg ?? 1) ?: 1;
+        $td = (int) ($x->tarif_dasar_pengirim ?? 0) ?: (int) round($b * 15000);
+        $kj = (int) ($x->kos_jalan ?? 0);
+        return (int) ($x->total_harga ?? $x->biaya ?? 0) ?: ($td + $kj);
+    });
+    $totalSudahBayar = $totalSudahBayar ?? $totalLunas ?? $listPay->filter(function ($x) {
+        $st = strtolower((string) ($x->status_pembayaran ?? $x->payment_status ?? $x->status ?? ''));
+        return in_array($st, ['lunas', 'paid', 'dibayar', 'selesai', 'sukses']);
+    })->sum(function ($x) {
+        $b = floatval($x->berat ?? $x->berat_kg ?? 1) ?: 1;
+        $td = (int) ($x->tarif_dasar_pengirim ?? 0) ?: (int) round($b * 15000);
+        $kj = (int) ($x->kos_jalan ?? 0);
+        return (int) ($x->total_harga ?? $x->biaya ?? 0) ?: ($td + $kj);
+    });
+    $totalLunas = $totalLunas ?? $totalSudahBayar;
+@endphp
 <div class="stats">
     <div class="card stat">
         <small>Tagihan Menunggu Pembayaran</small>
