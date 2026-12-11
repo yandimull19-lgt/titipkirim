@@ -112,6 +112,19 @@
                         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                         <span>Update Pengiriman</span>
                     </a>
+                    <div class="my-3 border-t border-white/10"></div>
+                    <p class="px-4 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-300/60">Akun Traveler (1–6)</p>
+                    <div class="space-y-1 px-1">
+                        @foreach(\App\Models\User::where('role', 'traveler')->orderBy('id')->get() as $tv)
+                            <a href="{{ route('traveler.switch', $tv->id) }}"
+                               class="flex items-center justify-between px-3 py-2 rounded-xl text-xs transition {{ auth()->id() === $tv->id ? 'bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                                <span class="truncate">{{ $loop->iteration }}. {{ $tv->name }}</span>
+                                @if(auth()->id() === $tv->id)
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400 text-slate-900 font-bold">Aktif</span>
+                                @endif
+                            </a>
+                        @endforeach
+                    </div>
 
                 @else
                     <p class="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-blue-300/60">Menu Pengirim</p>

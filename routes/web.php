@@ -280,3 +280,9 @@ Route::post('/pembayaran/{id}/bayar', function ($id) {
     $titipan->save();
     return back()->with('success', 'Pembayaran berhasil dikonfirmasi lunas!');
 })->middleware('auth');
+
+Route::middleware('auth')->get('/switch-traveler/{user}', function (\App\Models\User $user) {
+    abort_unless($user->role === 'traveler', 403);
+    \Illuminate\Support\Facades\Auth::login($user);
+    return back()->with('success', 'Berhasil pindah ke akun: ' . $user->name);
+})->name('traveler.switch');
