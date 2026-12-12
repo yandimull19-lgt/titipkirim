@@ -3,118 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TitipKirim - Kirim Barang Lebih Cepat Lewat Perjalanan Traveler Terpercaya</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>TitipKirim - Titip Barang Lewat Perjalanan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        *{box-sizing:border-box;margin:0;padding:0}
-        body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(180deg,#eff6ff 0%,#dbeafe 45%,#f8fafc 100%);color:#0f172a;min-height:100vh;overflow-x:hidden;position:relative}
-        .bg-wave{position:absolute;top:0;right:0;width:65%;height:620px;background:radial-gradient(circle at 75% 35%,rgba(59,130,246,.22) 0%,rgba(147,197,253,.12) 50%,transparent 75%);z-index:0;pointer-events:none}
-        .container{max-width:1220px;margin:0 auto;padding:0 1.5rem;position:relative;z-index:2}
-        .navbar{display:flex;align-items:center;justify-content:space-between;padding:1.35rem 0;gap:1rem}
-        .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
-        .brand-logo{width:44px;height:44px;background:linear-gradient(135deg,#facc15 0%,#f59e0b 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(245,158,11,.28);color:#1e293b}
-        .brand-text h1{font-size:1.25rem;font-weight:800;color:#0f172a;letter-spacing:-.02em;line-height:1.1}
-        .brand-text p{font-size:.72rem;color:#64748b;font-weight:500}
-        .nav-actions{display:flex;align-items:center;gap:.75rem}
-        .btn-outline-nav{padding:.6rem 1.25rem;background:#fff;color:#1e293b;border:1px solid #e2e8f0;border-radius:9999px;font-size:.85rem;font-weight:700;text-decoration:none;box-shadow:0 2px 6px rgba(15,23,42,.04);transition:.2s}
-        .btn-outline-nav:hover{background:#f8fafc;transform:translateY(-1px)}
-        .btn-primary-nav{padding:.6rem 1.35rem;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#fff;border-radius:9999px;font-size:.85rem;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(37,99,235,.28);transition:.2s}
-        .btn-primary-nav:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,99,235,.35)}
-        .hero-section{display:grid;grid-template-columns:1.15fr .85fr;gap:2.25rem;align-items:center;padding:1.5rem 0 2.5rem}
-        .badge-pill{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem 1rem;background:#dbeafe;color:#1d4ed8;border-radius:9999px;font-size:.8rem;font-weight:700;margin-bottom:1.25rem;border:1px solid #bfdbfe}
-        .hero-title{font-size:3.1rem;font-weight:800;line-height:1.13;color:#0f172a;letter-spacing:-.03em;margin-bottom:1.15rem}
-        .hero-title .highlight{color:#1d4ed8;position:relative;display:inline-block}
-        .hero-title .highlight::after{content:'';position:absolute;left:0;bottom:-4px;width:100%;height:6px;background:linear-gradient(90deg,#facc15 0%,#f59e0b 100%);border-radius:9999px}
-        .hero-desc{font-size:1rem;line-height:1.65;color:#475569;max-width:520px;margin-bottom:1.85rem}
-        .hero-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;margin-bottom:2rem}
-        .btn-cta-main{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.65rem;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#fff;border-radius:9999px;font-size:.92rem;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(37,99,235,.3);transition:.2s}
-        .btn-cta-main:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(37,99,235,.38)}
-        .btn-cta-secondary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;background:#fff;color:#1e293b;border:1px solid #e2e8f0;border-radius:9999px;font-size:.92rem;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,.05);transition:.2s}
-        .btn-cta-secondary:hover{background:#f8fafc;transform:translateY(-2px)}
-        .hero-illustration{background:linear-gradient(135deg,rgba(255,255,255,.8) 0%,rgba(219,234,254,.9) 100%);border:1px solid #fff;border-radius:1.25rem;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:540px;box-shadow:0 8px 24px rgba(37,99,235,.08)}
-        .why-card{background:rgba(255,255,255,.95);border:1px solid #fff;border-radius:1.5rem;padding:1.75rem;box-shadow:0 20px 45px rgba(15,23,42,.08)}
-        .why-header{display:flex;align-items:center;gap:.9rem;margin-bottom:1.35rem}
-        .why-icon-main{width:46px;height:46px;border-radius:9999px;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 14px rgba(37,99,235,.28)}
-        .why-header h3{font-size:1.05rem;font-weight:800;color:#0f172a}
-        .why-header p{font-size:.78rem;color:#64748b}
-        .why-list{display:flex;flex-direction:column;gap:.85rem}
-        .why-item{display:flex;align-items:center;gap:.9rem;padding:.95rem 1.1rem;background:#f8fafc;border:1px solid #f1f5f9;border-radius:1rem;transition:.2s}
-        .why-item:hover{transform:translateX(4px);background:#fff;box-shadow:0 4px 12px rgba(15,23,42,.04)}
-        .why-item-icon{width:42px;height:42px;border-radius:9999px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-        .why-item h4{font-size:.9rem;font-weight:800;color:#0f172a;margin-bottom:.15rem}
-        .why-item p{font-size:.78rem;color:#64748b;line-height:1.4}
-        .features-wrapper{padding:1.25rem 0 3.5rem}
-        .section-divider{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.5rem}
-        .section-divider span.line{height:2px;width:60px;background:#93c5fd;border-radius:9999px}
-        .section-divider h2{font-size:1.15rem;font-weight:800;color:#0f172a}
-        .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-        .feature-card{background:rgba(255,255,255,.94);border:1px solid #fff;border-radius:1.25rem;padding:1.35rem 1.5rem;display:flex;align-items:center;gap:1.1rem;box-shadow:0 10px 25px rgba(15,23,42,.05);transition:.2s}
-        .feature-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(37,99,235,.1)}
-        .feature-icon{width:54px;height:54px;border-radius:9999px;background:#dbeafe;color:#1d4ed8;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-        .feature-card h3{font-size:1rem;font-weight:800;color:#0f172a;margin-bottom:.2rem}
-        .feature-card p{font-size:.8rem;color:#64748b;line-height:1.45}
-        @media(max-width:960px){.hero-section{grid-template-columns:1fr}.hero-title{font-size:2.35rem}.features-grid{grid-template-columns:1fr}}
+        *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+        body{font-family:'Plus Jakarta Sans',sans-serif;background:#e8f1fc;color:#0f172a;overflow-x:hidden}
+
+        .topbar{background:#ffffff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:50}
+        .topbar-inner{max-width:1380px;margin:0 auto;padding:.55rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+        .brand-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1d63ed 0%,#1e40af 100%);display:flex;align-items:center;justify-content:center;color:#facc15}
+        .brand-name{font-size:1.25rem;font-weight:900;color:#0b1e46;line-height:1.05;letter-spacing:-.02em}
+        .brand-sub{font-size:.66rem;color:#475569;font-weight:500}
+
+        .nav-menu{display:flex;align-items:center;gap:.25rem}
+        .nav-link{display:inline-flex;align-items:center;gap:.38rem;padding:.42rem .85rem;border-radius:9999px;font-size:.8rem;font-weight:700;color:#1e293b;text-decoration:none;transition:.2s}
+        .nav-link:hover{background:#f1f5f9;color:#1d63ed}
+        .nav-link.active{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#ffffff;box-shadow:0 5px 12px rgba(37,99,235,.25)}
+
+        .auth-group{display:flex;align-items:center;gap:.5rem}
+        .btn-masuk{display:inline-flex;align-items:center;gap:.38rem;padding:.44rem .95rem;border-radius:9999px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;font-size:.8rem;font-weight:700;text-decoration:none}
+        .btn-daftar{display:inline-flex;align-items:center;gap:.38rem;padding:.46rem 1.1rem;border-radius:9999px;background:linear-gradient(135deg,#1e40af 0%,#0f172a 100%);color:#ffffff;font-size:.8rem;font-weight:700;text-decoration:none}
+
+        .hero-wrap{position:relative;background:url('{{ asset("images/hero-traveler.jpg") }}') center center / cover no-repeat;padding:1.4rem 1.75rem 1.65rem;min-height:420px;display:flex;align-items:center;overflow:hidden}
+        .hero-wave-left{position:absolute;bottom:0;left:0;width:290px;height:78px;background:linear-gradient(90deg,#1d63ed 0%,#3b82f6 100%);clip-path:ellipse(75% 85% at 20% 100%);opacity:.92;pointer-events:none;z-index:1}
+        .hero-wave-right{position:absolute;bottom:0;right:0;width:360px;height:88px;background:linear-gradient(90deg,#f59e0b 0%,#facc15 100%);clip-path:ellipse(78% 85% at 85% 100%);opacity:.95;pointer-events:none;z-index:1}
+        .dots-grid{position:absolute;top:18px;right:20px;display:grid;grid-template-columns:repeat(3,6px);gap:6px;opacity:.75;pointer-events:none;z-index:2}
+        .dots-grid span{width:6px;height:6px;border-radius:50%;background:#ffffff}
+
+        .hero-inner{max-width:1380px;width:100%;margin:0 auto;display:grid;grid-template-columns:430px 1fr 310px;align-items:center;gap:1rem;position:relative;z-index:3}
+        .hero-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.36rem .9rem;background:#dbeafe;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:9999px;font-size:.75rem;font-weight:700;margin-bottom:.68rem}
+        .hero-h1{font-size:2.55rem;font-weight:900;line-height:1.05;color:#0b1936;letter-spacing:-.03em;margin-bottom:.75rem;text-shadow:0 2px 12px rgba(255,255,255,.85)}
+        .hero-h1 .line-blue{color:#1d63ed;position:relative;display:inline-block}
+        .hero-h1 .line-blue::after{content:'';position:absolute;left:-3px;bottom:-5px;width:106%;height:6px;background:linear-gradient(90deg,#f59e0b 0%,#facc15 100%);border-radius:9999px;transform:rotate(-1.8deg)}
+        .hero-desc{font-size:.85rem;line-height:1.5;color:#0f172a;font-weight:600;margin-bottom:1.1rem;max-width:410px;text-shadow:0 1px 8px rgba(255,255,255,.9)}
+        .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+        .cta-primary{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.25rem;border-radius:9999px;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#ffffff;font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 8px 18px rgba(29,78,216,.32)}
+        .cta-secondary{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.1rem;border-radius:9999px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 5px 12px rgba(15,23,42,.08)}
+
+        .center-clear{min-height:330px}
+
+        .side-card{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border:1px solid #ffffff;border-radius:1.15rem;overflow:hidden;box-shadow:0 16px 32px rgba(15,23,42,.16);width:100%}
+        .side-card-head{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#ffffff;padding:.72rem 1rem;display:flex;align-items:center;gap:.6rem}
+        .side-card-head-ico{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .side-card-head h2{font-size:.86rem;font-weight:800;line-height:1.15}
+        .side-card-head p{font-size:.63rem;opacity:.92}
+        .side-card-body{padding:.68rem .85rem;display:flex;flex-direction:column;gap:.48rem}
+        .benefit-row{display:flex;align-items:center;gap:.62rem;padding:.48rem .64rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:.75rem;box-shadow:0 2px 6px rgba(15,23,42,.03)}
+        .benefit-badge{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .benefit-row h3{font-size:.78rem;font-weight:800;color:#0f172a;line-height:1.15}
+        .benefit-row p{font-size:.65rem;color:#475569;line-height:1.25}
+
+        .bottom-strip{background:linear-gradient(180deg,#f8fbff 0%,#e2eeff 100%);border-top:1px solid #ffffff;padding:.72rem 1.75rem}
+        .bottom-inner{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+        .strip-item{display:flex;align-items:center;justify-content:center;gap:.65rem;padding:.2rem .65rem;border-right:1px solid #cbd5e1}
+        .strip-item:last-child{border-right:none}
+        .strip-ico{width:34px;height:34px;border-radius:9px;background:#dbeafe;color:#1d63ed;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .strip-item h4{font-size:.8rem;font-weight:800;color:#0f172a}
+        .strip-item p{font-size:.67rem;color:#475569}
+
+        .info-band{max-width:1380px;margin:1.5rem auto 2rem;padding:0 1.75rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+        .info-box{background:#ffffff;border:1px solid #dbeafe;border-radius:1rem;padding:1.1rem}
+        .info-box h3{font-size:.92rem;font-weight:800;color:#0b1936;margin-bottom:.35rem}
+        .info-box p{font-size:.8rem;color:#475569;line-height:1.5}
+
+        @media(max-width:1120px){
+            .hero-inner{grid-template-columns:1fr}
+            .center-clear{min-height:210px}
+            .bottom-inner{grid-template-columns:repeat(2,1fr)}
+            .strip-item{border-right:none;justify-content:flex-start}
+            .info-band{grid-template-columns:1fr}
+        }
+        @media(max-width:768px){
+            .nav-menu{display:none}
+            .hero-h1{font-size:2rem}
+            .bottom-inner{grid-template-columns:1fr}
+        }
     </style>
 </head>
-<body>
-<div class="bg-wave"></div>
-<div class="container">
-    <header class="navbar">
+<body id="beranda">
+<header class="topbar">
+    <div class="topbar-inner">
         <a href="{{ url('/') }}" class="brand">
-            <div class="brand-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-            <div class="brand-text"><h1>TITIPKIRIM</h1><p>Sistem Informasi Penitipan &amp; Logistik Perjalanan</p></div>
+            <div class="brand-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <div>
+                <div class="brand-name">TitipKirim</div>
+                <div class="brand-sub">Titip Barang Lewat Perjalanan</div>
+            </div>
         </a>
-        <div class="nav-actions">
+        <nav class="nav-menu">
+            <a href="#beranda" class="nav-link active">Beranda</a>
+            <a href="#tentang" class="nav-link">Tentang</a>
+            <a href="#fitur" class="nav-link">Fitur</a>
+            <a href="#panduan" class="nav-link">Panduan</a>
+            <a href="#kontak" class="nav-link">Kontak</a>
+        </nav>
+        <div class="auth-group">
             @auth
-                <a href="{{ url('/dashboard') }}" class="btn-primary-nav">Buka Dashboard &rarr;</a>
+                <a href="{{ url('/dashboard') }}" class="btn-daftar">Dashboard &rarr;</a>
             @else
-                <a href="{{ route('login') }}" class="btn-outline-nav">Masuk</a>
-                @if (Route::has('register'))<a href="{{ route('register') }}" class="btn-primary-nav">Daftar Sekarang</a>@endif
+                <a href="{{ route('login') }}" class="btn-masuk">Masuk</a>
+                @if (Route::has('register'))
+                    <a href="{{ route('register') }}" class="btn-daftar">Daftar Sekarang</a>
+                @endif
             @endauth
         </div>
-    </header>
-    <section class="hero-section">
+    </div>
+</header>
+<section class="hero-wrap">
+    <div class="hero-wave-left"></div>
+    <div class="hero-wave-right"></div>
+    <div class="dots-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="hero-inner">
         <div>
-            <div class="badge-pill">&#9992; Solusi Kirim Paket Antar Kota</div>
-            <h2 class="hero-title">Kirim Barang Lebih Cepat Lewat Perjalanan Traveler <span class="highlight">Terpercaya</span></h2>
-            <p class="hero-desc">TitipKirim menghubungkan pengirim barang antar kota dengan traveler yang memiliki rute perjalanan searah. Hemat biaya, aman, dan sampai tujuan dengan lebih mudah.</p>
-            <div class="hero-buttons">
-                @auth
-                    <a href="{{ url('/perjalanan') }}" class="btn-cta-main">&#128269; Cari Rute Traveler &rarr;</a>
-                    <a href="{{ url('/dashboard') }}" class="btn-cta-secondary">Ke Dashboard Saya</a>
-                @else
-                    <a href="{{ route('register') }}" class="btn-cta-main">&#128269; Mulai Kirim / Jadi Traveler &rarr;</a>
-                    <a href="{{ route('login') }}" class="btn-cta-secondary">&#128101; Sudah Punya Akun</a>
-                @endauth
+            <div class="hero-badge">Solusi Praktis Kirim Barang</div>
+            <h1 class="hero-h1">TitipKirim<br>Titip Barang Lewat<br><span class="line-blue">Perjalanan</span></h1>
+            <p class="hero-desc">TitipKirim menghubungkan pengirim barang dengan traveler yang memiliki rute perjalanan searah. Hemat biaya, aman, dan sampai tujuan dengan lebih mudah.</p>
+            <div class="hero-cta">
+                <a href="{{ Auth::check() ? url('/perjalanan') : route('register') }}" class="cta-primary">Mulai Kirim Sekarang &rarr;</a>
+                <a href="#panduan" class="cta-secondary">Lihat Cara Kerja</a>
             </div>
-            <div class="hero-illustration">
+        </div>
+        <div class="center-clear"></div>
+        <aside class="side-card">
+            <div class="side-card-head">
+                <div class="side-card-head-ico">&#10148;</div>
                 <div>
-                    <div style="font-size:.82rem;font-weight:800;color:#0f172a;">Rute Aktif Sumatera Barat &amp; Nasional</div>
-                    <div style="font-size:.74rem;color:#475569;">Batusangkar &bull; Padang &bull; Bukittinggi &bull; Payakumbuh &bull; Jakarta</div>
+                    <h2>Kenapa Memilih TitipKirim?</h2>
+                    <p>Keuntungan untuk pengirim maupun traveler</p>
                 </div>
-                <span style="padding:.3rem .75rem;background:#dcfce7;color:#15803d;border-radius:9999px;font-size:.72rem;font-weight:800;white-space:nowrap;">&bull; Live Tracking</span>
             </div>
-        </div>
-        <div class="why-card">
-            <div class="why-header">
-                <div class="why-icon-main">&#10148;</div>
-                <div><h3>Kenapa Memilih TitipKirim?</h3><p>Keuntungan untuk pengirim maupun traveler</p></div>
+            <div class="side-card-body">
+                <div class="benefit-row"><div class="benefit-badge" style="background:#fef3c7;color:#f59e0b;">&#9889;</div><div><h3>Rute Fleksibel</h3><p>Jadwal keberangkatan setiap hari.</p></div></div>
+                <div class="benefit-row"><div class="benefit-badge" style="background:#dcfce7;color:#16a34a;">&#10004;</div><div><h3>Tarif Terjangkau</h3><p>Biaya dihitung jelas per kilogram.</p></div></div>
+                <div class="benefit-row"><div class="benefit-badge" style="background:#ffedd5;color:#ea580c;">&#129309;</div><div><h3>Aman &amp; Terpercaya</h3><p>Barang lebih aman sampai tujuan.</p></div></div>
+                <div class="benefit-row"><div class="benefit-badge" style="background:#dbeafe;color:#2563eb;">&#9200;</div><div><h3>Proses Cepat</h3><p>Pengiriman lebih mudah dan efisien.</p></div></div>
             </div>
-            <div class="why-list">
-                <div class="why-item"><div class="why-item-icon" style="background:#fef3c7;color:#d97706;">&#9889;</div><div><h4>Rute Fleksibel</h4><p>Jadwal keberangkatan setiap hari antar kota.</p></div></div>
-                <div class="why-item"><div class="why-item-icon" style="background:#dcfce7;color:#16a34a;">&#128737;</div><div><h4>Tarif Transparan</h4><p>Biaya dihitung jelas per kilogram barang.</p></div></div>
-                <div class="why-item"><div class="why-item-icon" style="background:#dbeafe;color:#2563eb;">&#128274;</div><div><h4>Aman &amp; Terpercaya</h4><p>Barang lebih aman sampai tujuan dengan bukti serah terima.</p></div></div>
-            </div>
-        </div>
-    </section>
-    <section class="features-wrapper">
-        <div class="section-divider"><span class="line"></span><h2>Fitur Unggulan TitipKirim</h2><span class="line"></span></div>
-        <div class="features-grid">
-            <div class="feature-card"><div class="feature-icon">&#128205;</div><div><h3>Antar Kota</h3><p>Layanan pengiriman antar kota dengan mudah dan cepat.</p></div></div>
-            <div class="feature-card"><div class="feature-icon">&#128176;</div><div><h3>Transparan</h3><p>Tarif jelas per kg tanpa biaya tersembunyi.</p></div></div>
-            <div class="feature-card"><div class="feature-icon">&#9201;</div><div><h3>5 Tahap</h3><p>Pelacakan real-time hingga barang sampai ke penerima.</p></div></div>
-        </div>
-    </section>
-</div>
+        </aside>
+    </div>
+</section>
+<section id="fitur" class="bottom-strip">
+    <div class="bottom-inner">
+        <div class="strip-item"><div class="strip-ico">&#128666;</div><div><h4>Hemat Biaya</h4><p>Lebih terjangkau</p></div></div>
+        <div class="strip-item"><div class="strip-ico" style="background:#dcfce7;color:#16a34a;">&#128737;</div><div><h4>Aman &amp; Terpercaya</h4><p>Barang sampai aman</p></div></div>
+        <div class="strip-item"><div class="strip-ico">&#127911;</div><div><h4>Layanan Support</h4><p>Siap membantu Anda</p></div></div>
+        <div class="strip-item"><div class="strip-ico" style="background:#fef3c7;color:#d97706;">&#127873;</div><div><h4>Harga Bersahabat</h4><p>Untuk semua kalangan</p></div></div>
+    </div>
+</section>
+<section id="tentang" class="info-band">
+    <div class="info-box"><h3>Tentang TitipKirim</h3><p>Platform penghubung antara pengirim paket dan traveler antar kota agar ruang bagasi perjalanan dimanfaatkan secara aman, cepat, dan ekonomis.</p></div>
+    <div id="panduan" class="info-box"><h3>Panduan Pengiriman</h3><p>Pilih rute perjalanan yang sesuai, sepakati berat dan tarif transparan, serahkan barang kepada traveler, lalu pantau status hingga tiba di tujuan.</p></div>
+    <div id="kontak" class="info-box"><h3>Kontak &amp; Bantuan</h3><p>Butuh bantuan terkait rute atau pengiriman barang? Masuk ke akun Anda atau hubungi tim dukungan TitipKirim.</p></div>
+</section>
 </body>
 </html>
