@@ -6,11 +6,11 @@
     <title>TitipKirim - Titip Barang Lewat Perjalanan</title>
     <style>
         *{box-sizing:border-box;margin:0;padding:0}
-        html,body{width:100%;height:100vh;overflow:hidden;background:#e5f1ff;display:flex;align-items:center;justify-content:center}
+        html,body{width:100%;height:100vh;overflow:hidden;background:#e5f1ff}
         .canvas-stage{
             position:relative;
-            width:min(100vw, calc(100vh * 16 / 9));
-            height:min(100vh, calc(100vw * 9 / 16));
+            width:100vw;
+            height:100vh;
             background:url("{{ asset('images/hero-referensi.png') }}") center / 100% 100% no-repeat;
         }
         .hotspot{position:absolute;display:block;border-radius:9999px;cursor:pointer;transition:background .15s}
