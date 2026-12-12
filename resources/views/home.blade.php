@@ -12,7 +12,7 @@
             position:relative;
             width:100vw;
             height:100vh;
-            background:url("{{ file_exists(public_path('images/hero-final.jpg')) ? asset('images/hero-final.jpg') : asset('images/hero-referensi.png') }}") center / 100% 100% no-repeat;
+            background:url("{{ asset('images/hero-final.jpg') . '?v=' . time() }}") center / 100% 100% no-repeat;
         }
         .hotspot{position:absolute;display:block;border-radius:9999px;cursor:pointer;transition:background .15s;z-index:10}
         .hotspot:hover{background:rgba(255,255,255,.18)}
@@ -100,3 +100,4 @@
     </div>
 </body>
 </html>
+
