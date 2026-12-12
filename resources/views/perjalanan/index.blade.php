@@ -186,13 +186,12 @@
 @if(auth()->check())
 @php
     $myTitipans = \Illuminate\Support\Facades\DB::table('titipans')
-        ->leftJoin('users as tv', 'titipans.traveler_id', '=', 'tv.id')
         ->leftJoin('perjalanans as pj', 'titipans.perjalanan_id', '=', 'pj.id')
         ->leftJoin('users as pj_tv', 'pj.user_id', '=', 'pj_tv.id')
         ->where('titipans.pengirim_id', auth()->id())
         ->select(
             'titipans.*',
-            \Illuminate\Support\Facades\DB::raw('COALESCE(tv.name, pj_tv.name, "Menunggu Traveler") as nama_traveler'),
+            \Illuminate\Support\Facades\DB::raw('COALESCE(pj_tv.name, "Menunggu Traveler") as nama_traveler'),
             \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_asal, "-") as rute_asal'),
             \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_tujuan, "-") as rute_tujuan')
         )
