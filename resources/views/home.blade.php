@@ -35,11 +35,11 @@
             background-image:
                 linear-gradient(90deg, rgba(239,246,255,0.97) 0%, rgba(232,243,255,0.88) 33%, rgba(219,234,254,0.12) 55%, rgba(29,99,237,0.18) 100%),
                 url('{{ asset("images/hero-traveler.jpg") }}');
-            background-size:cover;
-            background-position:62% center;
+            background-size:auto 100%;
+            background-position:53% center;
             background-repeat:no-repeat;
             padding:1.35rem 1.75rem 1.65rem;
-            min-height:405px;
+            min-height:430px;
             display:flex;
             align-items:center;
             overflow:hidden;
@@ -54,7 +54,7 @@
             width:100%;
             margin:0 auto;
             display:grid;
-            grid-template-columns:420px 1fr 315px;
+            grid-template-columns:370px 1fr 278px;
             align-items:center;
             gap:1rem;
             position:relative;
@@ -63,7 +63,7 @@
 
         /* Kolom Kiri */
         .hero-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .88rem;background:#dbeafe;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:9999px;font-size:.74rem;font-weight:700;margin-bottom:.7rem}
-        .hero-h1{font-size:2.55rem;font-weight:900;line-height:1.06;color:#0b1936;letter-spacing:-.03em;margin-bottom:.75rem;text-shadow:0 2px 10px rgba(255,255,255,.8)}
+        .hero-h1{font-size:2.35rem;font-weight:900;line-height:1.06;color:#0b1936;letter-spacing:-.03em;margin-bottom:.75rem;text-shadow:0 2px 10px rgba(255,255,255,.8)}
         .hero-h1 .line-blue{color:#1d63ed;position:relative;display:inline-block}
         .hero-h1 .line-blue::after{content:'';position:absolute;left:-2px;bottom:-4px;width:104%;height:5px;background:linear-gradient(90deg,#f59e0b 0%,#facc15 100%);border-radius:9999px;transform:rotate(-1.2deg)}
         .hero-desc{font-size:.84rem;line-height:1.52;color:#1e293b;font-weight:500;margin-bottom:1.15rem;max-width:395px;text-shadow:0 1px 6px rgba(255,255,255,.85)}
