@@ -13,11 +13,10 @@
             max-width:1920px;
             aspect-ratio:16 / 9;
             margin:0 auto;
-            background:url("{{ asset('images/hero-referensi.png') }}") center top / 100% 100% no-repeat;
+            background:#dbeafe url("{{ asset('images/hero-referensi.png') }}?v={{ time() }}") center top / 100% 100% no-repeat;
         }
-        /* Hotspot interaktif transparan tepat di atas tombol pada desain */
         .hotspot{position:absolute;display:block;border-radius:9999px;cursor:pointer;transition:background .15s}
-        .hotspot:hover{background:rgba(255,255,255,.14)}
+        .hotspot:hover{background:rgba(255,255,255,.16)}
         .hs-brand{top:1.8%;left:4.5%;width:17.5%;height:7%;border-radius:12px}
         .hs-beranda{top:2.3%;left:29.3%;width:8.2%;height:5.2%}
         .hs-tentang{top:2.3%;left:38.2%;width:6.8%;height:5.2%}
