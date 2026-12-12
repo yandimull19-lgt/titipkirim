@@ -158,6 +158,11 @@
                                     <span>Titip Barang</span>
                                     <span>→</span>
                                 </a>
+                                    <form action="{{ route('perjalanan.destroy.custom', $perjalanan->id) }}" method="POST" style="display: inline-block; margin-left: 0.35rem;" onsubmit="return confirm('Yakin ingin menghapus data rute perjalanan ini?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" style="display: inline-flex; align-items: center; padding: 0.45rem 0.7rem; background: #dc2626; color: #ffffff; border: none; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; cursor: pointer;">&#128465; Hapus</button>
+                                    </form>
                             @else
                                 <span class="text-slate-400">-</span>
                             @endif
@@ -250,11 +255,11 @@
                     </td>
                     <td style="padding: 0.9rem 1rem;">
                         @if($bisaEditHapus)
-                            <span style="padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #fef3c7; color: #b45309;">&bull; {{ $tItem->status ?: 'Menunggu' }}</span>
+                            <span style="padding: 0.25rem 0.65rem; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #fef3c7; color: #b45309;">&bull; {{ $tItem->status ?: 'Menunggu' }}</span>
                         @elseif($isSelesai)
-                            <span style="padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #dcfce7; color: #15803d;">&bull; Selesai</span>
+                            <span style="padding: 0.25rem 0.65rem; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #dcfce7; color: #15803d;">&bull; Selesai</span>
                         @else
-                            <span style="padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1d4ed8;">&bull; {{ $tItem->status }}</span>
+                            <span style="padding: 0.25rem 0.65rem; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1d4ed8;">&bull; {{ $tItem->status }}</span>
                         @endif
                     </td>
                     <td style="padding: 0.9rem 1.25rem;">
