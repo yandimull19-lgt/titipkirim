@@ -287,3 +287,10 @@ Route::middleware('auth')->get('/switch-traveler/{user}', function (\App\Models\
     return back()->with('success', 'Berhasil pindah ke akun: ' . $user->name);
 })->name('traveler.switch');
 Route::get('/lacak-barang', [\App\Http\Controllers\TitipanController::class, 'tracking'])->middleware('auth');
+
+
+Route::delete('/perjalanan/{id}/hapus-cepat', function ($id) {
+    \Illuminate\Support\Facades\DB::table('titipans')->where('perjalanan_id', $id)->delete();
+    \Illuminate\Support\Facades\DB::table('perjalanans')->where('id', $id)->delete();
+    return back()->with('success', 'Data rute perjalanan berhasil dihapus.');
+})->middleware('auth')->name('perjalanan.destroy.custom');
