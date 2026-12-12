@@ -253,4 +253,130 @@
 </div>
 @endif
 @endif
+
+@if(auth()->check())
+@php
+    $myTitipans = \Illuminate\Support\Facades\DB::table('titipans')
+        ->leftJoin('perjalanans as pj', 'titipans.perjalanan_id', '=', 'pj.id')
+        ->leftJoin('users as pj_tv', 'pj.user_id', '=', 'pj_tv.id')
+        ->where('titipans.pengirim_id', auth()->id())
+        ->select(
+            'titipans.*',
+            \Illuminate\Support\Facades\DB::raw('COALESCE(pj_tv.name, "Menunggu Traveler") as nama_traveler'),
+            \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_asal, "-") as rute_asal'),
+            \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_tujuan, "-") as rute_tujuan')
+        )
+        ->orderByDesc('titipans.id')
+        ->get();
+@endphp
+
+@if($myTitipans->count() > 0)
+<div style="margin-top: 2rem; background: #ffffff; border-radius: 1rem; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden;">
+    <div style="padding: 1rem 1.5rem; border-bottom: 1px solid #f1f5f9;">
+        <div style="font-weight: 800; font-size: 0.95rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem;">
+            <span>?? Barang Titipan Saya di Rute Perjalanan ({{ $myTitipans->count() }} Paket)</span>
+        </div>
+        <p style="font-size: 0.75rem; color: #64748b; margin: 0.2rem 0 0 0;">
+            Kelola, edit, batalkan, atau lacak status barang titipan Anda langsung dari rute
+        </p>
+    </div>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; min-width: 800px;">
+            <thead style="background: #f8fafc; color: #64748b; font-size: 0.72rem; text-transform: uppercase;">
+                <tr>
+                    <th style="padding: 0.85rem 1.25rem;">Resi & Barang</th>
+                    <th style="padding: 0.85rem 1rem;">Rute & Traveler</th>
+                    <th style="padding: 0.85rem 1rem;">Penerima & Berat</th>
+                    <th style="padding: 0.85rem 1rem;">Status</th>
+                    <th style="padding: 0.85rem 1.25rem;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($myTitipans as $item)
+                @php
+                    $statusText = trim($item->status ?? 'Menunggu');
+                    $isMenunggu = in_array(strtolower($statusText), ['menunggu', 'pending', 'menunggu konfirmasi', '']);
+                    $isSelesai = in_array(strtolower($statusText), ['selesai', 'diterima penerima', 'sampai']);
+                @endphp
+                <tr style="border-top: 1px solid #f1f5f9;">
+                    <td style="padding: 0.9rem 1.25rem;">
+                        <span style="font-size: 0.72rem; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 0.15rem 0.4rem; border-radius: 0.25rem; display: inline-block; margin-bottom: 0.25rem;">
+                            #{{ $item->kode_resi ?? 'TK-' . str_pad($item->id, 5, '0', STR_PAD_LEFT) }}
+                        </span>
+                        <div style="font-weight: 700; color: #0f172a;">{{ $item->nama_barang ?? $item->barang ?? 'Paket' }}</div>
+                        <div style="font-size: 0.72rem; color: #64748b;">{{ $item->deskripsi ?? 'Paket barang' }}</div>
+                    </td>
+                    <td style="padding: 0.9rem 1rem;">
+                        <div style="font-weight: 600; color: #1e293b;">{{ $item->rute_asal }} ? {{ $item->rute_tujuan }}</div>
+                        <div style="font-size: 0.75rem; color: #64748b;">Traveler: <span style="font-weight: 600; color: #334155;">{{ $item->nama_traveler }}</span></div>
+                    </td>
+                    <td style="padding: 0.9rem 1rem;">
+                        <div style="font-weight: 600; color: #334155;">Penerima: {{ $item->nama_penerima ?? 'Budi' }}</div>
+                        <div style="font-size: 0.75rem; color: #64748b;">{{ $item->berat ?? $item->berat_kg ?? 1 }} kg • <span style="font-weight: 600; color: #15803d;">Rp {{ number_format($item->biaya ?? $item->total_harga ?? 15000, 0, ',', '.') }}</span></div>
+                    </td>
+                    <td style="padding: 0.9rem 1rem;">
+                        @if($isMenunggu)
+                            <span style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #fef3c7; color: #b45309;">
+                                <span style="width: 6px; height: 6px; background: #d97706; border-radius: 50%;"></span> Menunggu
+                            </span>
+                        @elseif($isSelesai)
+                            <span style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #dcfce7; color: #15803d;">
+                                <span style="width: 6px; height: 6px; background: #16a34a; border-radius: 50%;"></span> Selesai
+                            </span>
+                        @else
+                            <span style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1d4ed8;">
+                                <span style="width: 6px; height: 6px; background: #2563eb; border-radius: 50%;"></span> {{ $statusText }}
+                            </span>
+                        @endif
+                    </td>
+                    <td style="padding: 0.9rem 1.25rem;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;">
+                            @if($isMenunggu)
+                                <!-- Tombol Lacak -->
+                                <a href="{{ url('/pelacakan-barang?id=' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #2563eb; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
+                                    ?? Lacak
+                                </a>
+                                <!-- Tombol Edit -->
+                                <a href="{{ url('/perjalanan/' . ($item->perjalanan_id ?? 1) . '/titip?edit=' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #f59e0b; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
+                                    ?? Edit
+                                </a>
+                                <!-- Tombol Hapus -->
+                                <form action="{{ route('titipan.destroy', $item->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan & menghapus titipan ini?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #dc2626; color: #ffffff; border: none; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
+                                        ??? Hapus
+                                    </button>
+                                </form>
+                            @elseif($isSelesai)
+                                <a href="{{ url('/pelacakan-barang?id=' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #2563eb; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
+                                    ?? Detail
+                                </a>
+                                @if(Route::has('titipan.rate'))
+                                <button onclick="alert('Berikan nilai rating untuk kurir Anda')" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #16a34a; color: #ffffff; border: none; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
+                                    ? Beri Nilai
+                                </button>
+                                @endif
+                            @else
+                                <!-- Status Diterima / Dalam Perjalanan -->
+                                <a href="{{ url('/pelacakan-barang?id=' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #2563eb; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
+                                    ?? Lacak Sampai Tujuan
+                                </a>
+                                <a href="{{ url('/chat/' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #1e3a8a; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
+                                    ?? Chat
+                                </a>
+                                <span style="display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.68rem; color: #64748b; font-style: italic; background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 0.25rem;">
+                                    ?? Terkunci (Sedang Diantar)
+                                </span>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+</div>
+@endif
+@endif
 @endsection
