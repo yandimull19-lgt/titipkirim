@@ -9,101 +9,173 @@
         *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
         body{font-family:'Plus Jakarta Sans',sans-serif;background:#ffffff;color:#0f172a;overflow-x:hidden}
 
-        /* NAVBAR ATAS */
-        .topbar{background:#ffffff;border-bottom:1px solid #e5eefb;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.04)}
-        .topbar-inner{max-width:1440px;margin:0 auto;padding:.52rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-        .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-        .brand-box{width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,#2563eb 0%,#1e40af 100%);display:flex;align-items:center;justify-content:center;color:#facc15;box-shadow:0 6px 14px rgba(37,99,235,.22)}
-        .brand-name{font-size:1.42rem;font-weight:900;color:#091736;line-height:1.05;letter-spacing:-.03em}
-        .brand-sub{font-size:.68rem;color:#475569;font-weight:600;margin-top:1px}
-
-        .nav-menu{display:flex;align-items:center;gap:.4rem}
-        .nav-link{display:inline-flex;align-items:center;gap:.42rem;padding:.46rem 1rem;border-radius:9999px;font-size:.83rem;font-weight:700;color:#1e293b;text-decoration:none;transition:.2s}
-        .nav-link:hover{background:#eff6ff;color:#1d4ed8}
-        .nav-link.active{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#ffffff;box-shadow:0 5px 14px rgba(37,99,235,.3)}
-
-        .auth-group{display:flex;align-items:center;gap:.65rem}
-        .btn-masuk{display:inline-flex;align-items:center;gap:.42rem;padding:.46rem 1.15rem;border-radius:9999px;background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;font-size:.83rem;font-weight:700;text-decoration:none}
-        .btn-daftar{display:inline-flex;align-items:center;gap:.42rem;padding:.48rem 1.25rem;border-radius:9999px;background:linear-gradient(135deg,#1e40af 0%,#091736 100%);color:#ffffff;font-size:.83rem;font-weight:700;text-decoration:none;box-shadow:0 5px 14px rgba(9,23,54,.2)}
-
-        /* BAGIAN 1: HERO TERANG */
-        .hero-light{
+        /* ================= BAGIAN 1: HERO ATAS FULL-BLEED (NAVBAR MENYATU) ================= */
+        .hero-top-wrapper{
             position:relative;
-            background:linear-gradient(180deg,#5ba4f5 0%,#9ecbf9 35%,#d8ebff 72%,#eef6ff 100%);
-            padding:2.35rem 1.75rem 3.4rem;
+            width:100%;
+            min-height:610px;
+            background:linear-gradient(135deg,#f8fbff 0%,#dcecff 38%,#6bb1f8 72%,#3b82f6 100%);
             overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
         }
-        .hero-light-bg{
+        .hero-top-bg{
             position:absolute;
-            top:12px;
-            bottom:0;
-            left:16%;
-            width:66%;
-            height:calc(100% - 12px);
-            object-fit:contain;
-            object-position:center bottom;
+            inset:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            object-position:center top;
             pointer-events:none;
             z-index:1;
         }
-        .hero-light-fade{
+        /* Gradasi lembut di sisi kiri & atas agar teks & navbar terbaca jelas tanpa memotong gambar */
+        .hero-top-overlay{
             position:absolute;
             inset:0;
-            background:linear-gradient(90deg,rgba(241,247,255,.98) 0%,rgba(241,247,255,.92) 27%,rgba(241,247,255,.12) 42%,rgba(241,247,255,0) 58%);
+            background:
+                linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.15) 18%,rgba(255,255,255,0) 35%),
+                linear-gradient(90deg,rgba(245,249,255,.97) 0%,rgba(245,249,255,.92) 28%,rgba(245,249,255,.22) 45%,rgba(245,249,255,0) 62%);
             pointer-events:none;
             z-index:2;
         }
+
+        /* Titik-titik dekorasi putih kanan atas */
         .dots-tr{
             position:absolute;
-            top:20px;
+            top:86px;
             right:22px;
             display:grid;
-            grid-template-columns:repeat(3,6px);
+            grid-template-columns:repeat(3,5px);
             gap:6px;
             z-index:4;
             pointer-events:none;
         }
-        .dots-tr span{width:6px;height:6px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.15)}
+        .dots-tr span{width:5px;height:5px;border-radius:50%;background:#ffffff;opacity:.9}
 
+        /* Ombak bawah bagian 1 */
         .waves-bottom{
             position:absolute;
             left:0;
             right:0;
             bottom:0;
             width:100%;
-            height:110px;
+            height:115px;
             pointer-events:none;
             z-index:4;
         }
 
-        .hero-light-inner{
+        /* NAVBAR MENYATU DI ATAS HERO */
+        .topbar{
+            position:relative;
+            z-index:20;
+            width:100%;
+            padding:.85rem 2rem;
+        }
+        .topbar-inner{
+            max-width:1440px;
+            margin:0 auto;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:1rem;
+        }
+        .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+        .brand-box{
+            width:40px;
+            height:40px;
+            border-radius:11px;
+            background:linear-gradient(145deg,#2563eb 0%,#1e40af 100%);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#facc15;
+            box-shadow:0 6px 14px rgba(37,99,235,.25);
+        }
+        .brand-name{font-size:1.42rem;font-weight:900;color:#091736;line-height:1.02;letter-spacing:-.03em}
+        .brand-sub{font-size:.66rem;color:#334155;font-weight:700;margin-top:2px}
+
+        .nav-menu{display:flex;align-items:center;gap:.45rem}
+        .nav-link{
+            display:inline-flex;
+            align-items:center;
+            gap:.4rem;
+            padding:.46rem 1.05rem;
+            border-radius:9999px;
+            font-size:.82rem;
+            font-weight:700;
+            color:#0f172a;
+            text-decoration:none;
+            transition:.2s;
+        }
+        .nav-link:hover{background:rgba(255,255,255,.7);color:#1d4ed8}
+        .nav-link.active{
+            background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
+            color:#ffffff;
+            box-shadow:0 5px 14px rgba(37,99,235,.32);
+        }
+
+        .auth-group{display:flex;align-items:center;gap:.65rem}
+        .btn-masuk{
+            display:inline-flex;
+            align-items:center;
+            gap:.42rem;
+            padding:.46rem 1.15rem;
+            border-radius:9999px;
+            background:#ffffff;
+            color:#0f172a;
+            border:1.5px solid #cbd5e1;
+            font-size:.82rem;
+            font-weight:700;
+            text-decoration:none;
+            box-shadow:0 3px 10px rgba(15,23,42,.06);
+        }
+        .btn-daftar{
+            display:inline-flex;
+            align-items:center;
+            gap:.42rem;
+            padding:.48rem 1.25rem;
+            border-radius:9999px;
+            background:linear-gradient(135deg,#1e3a8a 0%,#091736 100%);
+            color:#ffffff;
+            font-size:.82rem;
+            font-weight:700;
+            text-decoration:none;
+            box-shadow:0 5px 14px rgba(9,23,54,.22);
+        }
+
+        /* KONTEN HERO ATAS */
+        .hero-top-content{
+            position:relative;
+            z-index:10;
             max-width:1440px;
             width:100%;
             margin:0 auto;
+            padding:.5rem 2rem 3.4rem;
             display:grid;
-            grid-template-columns:395px 1fr 278px;
+            grid-template-columns:410px 1fr 295px;
             align-items:center;
             gap:1rem;
-            position:relative;
-            z-index:5;
         }
         .badge-pill{
             display:inline-flex;
             align-items:center;
             gap:.45rem;
             padding:.38rem .95rem;
-            background:#e2efff;
+            background:#e0edff;
             color:#1e3a8a;
-            border:1px solid #bfd7fe;
+            border:1px solid #bfdbfe;
             border-radius:9999px;
-            font-size:.75rem;
+            font-size:.74rem;
             font-weight:700;
             margin-bottom:.75rem;
             box-shadow:0 2px 8px rgba(37,99,235,.08);
         }
         .hero-title{
-            font-size:2.85rem;
+            font-size:3.1rem;
             font-weight:900;
-            line-height:1.03;
+            line-height:1.01;
             color:#081636;
             letter-spacing:-.04em;
             margin-bottom:.95rem;
@@ -118,7 +190,7 @@
             content:'';
             position:absolute;
             left:-4px;
-            bottom:-9px;
+            bottom:-10px;
             width:106%;
             height:10px;
             border-bottom:4.5px solid #f59e0b;
@@ -126,23 +198,23 @@
             transform:rotate(-2deg);
         }
         .hero-text{
-            font-size:.83rem;
+            font-size:.84rem;
             line-height:1.52;
             color:#1e293b;
             font-weight:500;
             margin-bottom:1.25rem;
-            max-width:380px;
+            max-width:385px;
         }
         .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
         .btn-blue{
             display:inline-flex;
             align-items:center;
             gap:.48rem;
-            padding:.72rem 1.28rem;
+            padding:.75rem 1.35rem;
             border-radius:9999px;
             background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
             color:#ffffff;
-            font-size:.82rem;
+            font-size:.83rem;
             font-weight:700;
             text-decoration:none;
             box-shadow:0 10px 20px rgba(29,78,216,.32);
@@ -151,41 +223,40 @@
             display:inline-flex;
             align-items:center;
             gap:.48rem;
-            padding:.72rem 1.15rem;
+            padding:.75rem 1.2rem;
             border-radius:9999px;
             background:#ffffff;
             color:#0f172a;
             border:1.5px solid #cbd5e1;
-            font-size:.82rem;
+            font-size:.83rem;
             font-weight:700;
             text-decoration:none;
             box-shadow:0 5px 14px rgba(15,23,42,.08);
         }
+        .center-spacer{min-height:430px}
 
-        .center-gap{min-height:430px}
-
-        /* CARD KANAN ATAS */
+        /* KARTU KANAN ATAS: KENAPA MEMILIH TITIPKIRIM? */
         .why-card{
-            background:rgba(255,255,255,.95);
+            background:rgba(255,255,255,.94);
             backdrop-filter:blur(12px);
             border:1.5px solid #ffffff;
-            border-radius:1.2rem;
+            border-radius:1.3rem;
             overflow:hidden;
-            box-shadow:0 18px 38px rgba(15,23,42,.2);
+            box-shadow:0 18px 38px rgba(15,23,42,.18);
         }
         .why-head{
             background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
             color:#ffffff;
-            padding:.78rem .95rem;
+            padding:.82rem 1rem;
             display:flex;
             align-items:center;
-            gap:.6rem;
-            border-bottom-left-radius:1.1rem;
-            border-bottom-right-radius:1.1rem;
+            gap:.65rem;
+            border-bottom-left-radius:1.15rem;
+            border-bottom-right-radius:1.15rem;
         }
         .why-head-ico{
-            width:28px;
-            height:28px;
+            width:30px;
+            height:30px;
             border-radius:50%;
             background:rgba(255,255,255,.22);
             display:flex;
@@ -193,38 +264,38 @@
             justify-content:center;
             flex-shrink:0;
         }
-        .why-head h2{font-size:.85rem;font-weight:800;line-height:1.15}
-        .why-head p{font-size:.61rem;opacity:.92;margin-top:.06rem}
-        .why-body{padding:.64rem .72rem;display:flex;flex-direction:column;gap:.44rem}
+        .why-head h2{font-size:.88rem;font-weight:800;line-height:1.15}
+        .why-head p{font-size:.62rem;opacity:.92;margin-top:.06rem}
+        .why-body{padding:.7rem .8rem;display:flex;flex-direction:column;gap:.46rem}
         .why-item{
             display:flex;
             align-items:center;
-            gap:.58rem;
-            padding:.44rem .58rem;
+            gap:.62rem;
+            padding:.48rem .64rem;
             background:#ffffff;
             border:1px solid #e2e8f0;
-            border-radius:.78rem;
+            border-radius:.82rem;
             box-shadow:0 2px 7px rgba(15,23,42,.04);
         }
         .why-ico{
-            width:29px;
-            height:29px;
+            width:31px;
+            height:31px;
             border-radius:50%;
             display:flex;
             align-items:center;
             justify-content:center;
             flex-shrink:0;
         }
-        .why-item h3{font-size:.76rem;font-weight:800;color:#0f172a;line-height:1.15}
-        .why-item p{font-size:.61rem;color:#475569;line-height:1.2;margin-top:.05rem}
+        .why-item h3{font-size:.78rem;font-weight:800;color:#0f172a;line-height:1.15}
+        .why-item p{font-size:.63rem;color:#475569;line-height:1.2;margin-top:.05rem}
 
-        /* STRIP FITUR TENGAH */
+        /* ================= STRIP 4 FITUR TENGAH ================= */
         .strip-bar{
             background:linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%);
-            padding:.85rem 1.75rem;
+            padding:.88rem 2rem;
             position:relative;
-            z-index:6;
-            border-bottom:4px solid #ffffff;
+            z-index:12;
+            border-bottom:5px solid #ffffff;
         }
         .strip-inner{
             max-width:1440px;
@@ -256,13 +327,23 @@
         .strip-col h4{font-size:.82rem;font-weight:800;color:#0f172a}
         .strip-col p{font-size:.68rem;color:#475569;margin-top:1px}
 
-        /* BAGIAN 2: HERO GELAP BAWAH */
+        /* ================= BAGIAN 2: HERO BAWAH BIRU GELAP ================= */
         .hero-dark{
             position:relative;
             background:linear-gradient(105deg,#061333 0%,#0b2154 26%,#164499 54%,#5198e6 80%,#9ac6f5 100%);
             color:#ffffff;
-            padding:1.6rem 1.75rem 2.5rem;
+            padding:1.6rem 2rem 2.6rem;
             overflow:hidden;
+        }
+        .hero-dark-bg{
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            object-position:center bottom;
+            pointer-events:none;
+            z-index:1;
         }
         .dark-skyline{
             position:absolute;
@@ -415,16 +496,16 @@
             text-decoration:none;
         }
 
-        /* PANGGUNG TENGAH BAWAH */
+        /* PANGGUNG TENGAH BAWAH: KOPER, KARDUS TITIPKIRIM & HP */
         .stage-center{
             position:relative;
-            min-height:320px;
+            min-height:330px;
             display:flex;
             align-items:flex-end;
             justify-content:center;
         }
         .stage-podium{
-            width:410px;
+            width:420px;
             max-width:100%;
             height:46px;
             border-radius:999px;
@@ -443,8 +524,8 @@
             z-index:2;
         }
         .prop-suitcase{
-            width:102px;
-            height:185px;
+            width:104px;
+            height:190px;
             border-radius:18px 18px 10px 10px;
             background:linear-gradient(135deg,#475569 0%,#1e293b 60%,#0f172a 100%);
             border:2px solid #94a3b8;
@@ -471,8 +552,8 @@
             border-right:2px solid rgba(255,255,255,.15);
         }
         .prop-box{
-            width:162px;
-            height:138px;
+            width:166px;
+            height:142px;
             border-radius:10px;
             background:linear-gradient(180deg,#eab308 0%,#ca8a04 100%);
             color:#091736;
@@ -482,7 +563,7 @@
             justify-content:center;
             gap:.3rem;
             font-weight:900;
-            font-size:1.18rem;
+            font-size:1.2rem;
             box-shadow:0 16px 30px rgba(2,6,23,.55);
             border:1.5px solid #fef08a;
             margin-left:-16px;
@@ -502,8 +583,8 @@
             box-shadow:0 4px 10px rgba(0,0,0,.3);
         }
         .prop-phone{
-            width:82px;
-            height:158px;
+            width:84px;
+            height:162px;
             border-radius:16px;
             background:#091736;
             border:3px solid #e2e8f0;
@@ -578,8 +659,8 @@
         }
 
         @media(max-width:1120px){
-            .hero-light-inner,.dark-grid{grid-template-columns:1fr}
-            .center-gap{min-height:220px}
+            .hero-top-content,.dark-grid{grid-template-columns:1fr}
+            .center-spacer{min-height:240px}
             .strip-inner{grid-template-columns:repeat(2,1fr)}
             .strip-col{border-right:none;justify-content:flex-start}
         }
@@ -592,61 +673,10 @@
 </head>
 <body id="beranda">
 
-<header class="topbar">
-    <div class="topbar-inner">
-        <a href="{{ url('/') }}" class="brand">
-            <div class="brand-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            </div>
-            <div>
-                <div class="brand-name">TitipKirim</div>
-                <div class="brand-sub">Titip Barang Lewat Perjalanan</div>
-            </div>
-        </a>
-        <nav class="nav-menu">
-            <a href="#beranda" class="nav-link active">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                Beranda
-            </a>
-            <a href="#tentang" class="nav-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                Tentang
-            </a>
-            <a href="#fitur" class="nav-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                Fitur
-            </a>
-            <a href="#panduan" class="nav-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                Panduan
-            </a>
-            <a href="#kontak" class="nav-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                Kontak
-            </a>
-        </nav>
-        <div class="auth-group">
-            @auth
-                <a href="{{ url('/dashboard') }}" class="btn-daftar">Dashboard &rarr;</a>
-            @else
-                <a href="{{ route('login') }}" class="btn-masuk">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    Masuk
-                </a>
-                @if (Route::has('register'))
-                    <a href="{{ route('register') }}" class="btn-daftar">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                        Daftar Sekarang
-                    </a>
-                @endif
-            @endauth
-        </div>
-    </div>
-</header>
-
-<section class="hero-light">
-    <img src="{{ asset('images/hero-traveler.jpg') }}" alt="Traveler TitipKirim" class="hero-light-bg">
-    <div class="hero-light-fade"></div>
+<!-- BAGIAN 1: HERO ATAS FULL-BLEED DENGAN NAVBAR MENYATU -->
+<section class="hero-top-wrapper">
+    <img src="{{ asset('images/hero-traveler.jpg') }}" alt="Traveler TitipKirim" class="hero-top-bg">
+    <div class="hero-top-overlay"></div>
     <div class="dots-tr"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
     <svg class="waves-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none">
@@ -656,7 +686,59 @@
         <path d="M1080,120 C1220,96 1340,86 1440,82 L1440,120 Z" fill="#1e40af"/>
     </svg>
 
-    <div class="hero-light-inner">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="{{ url('/') }}" class="brand">
+                <div class="brand-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <div>
+                    <div class="brand-name">TitipKirim</div>
+                    <div class="brand-sub">Titip Barang Lewat Perjalanan</div>
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="#beranda" class="nav-link active">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Beranda
+                </a>
+                <a href="#tentang" class="nav-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    Tentang
+                </a>
+                <a href="#fitur" class="nav-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Fitur
+                </a>
+                <a href="#panduan" class="nav-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    Panduan
+                </a>
+                <a href="#kontak" class="nav-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Kontak
+                </a>
+            </nav>
+            <div class="auth-group">
+                @auth
+                    <a href="{{ url('/dashboard') }}" class="btn-daftar">Dashboard &rarr;</a>
+                @else
+                    <a href="{{ route('login') }}" class="btn-masuk">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Masuk
+                    </a>
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="btn-daftar">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            Daftar Sekarang
+                        </a>
+                    @endif
+                @endauth
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-top-content">
         <div>
             <div class="badge-pill">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -676,7 +758,7 @@
             </div>
         </div>
 
-        <div class="center-gap"></div>
+        <div class="center-spacer"></div>
 
         <aside class="why-card">
             <div class="why-head">
@@ -718,6 +800,7 @@
     </div>
 </section>
 
+<!-- STRIP 4 FITUR TENGAH -->
 <section id="fitur" class="strip-bar">
     <div class="strip-inner">
         <div class="strip-col">
@@ -747,6 +830,7 @@
     </div>
 </section>
 
+<!-- BAGIAN 2: HERO BAWAH BIRU GELAP -->
 <section id="tentang" class="hero-dark">
     <svg class="dark-skyline" viewBox="0 0 1440 460" preserveAspectRatio="none">
         <g fill="#ffffff" fill-opacity="0.06">
