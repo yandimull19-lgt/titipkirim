@@ -30,32 +30,34 @@
         .hero-light{
             position:relative;
             background:linear-gradient(180deg,#5ba4f5 0%,#9ecbf9 35%,#d8ebff 72%,#eef6ff 100%);
-            min-height:485px;
+            min-height:545px;
             display:flex;
             align-items:center;
-            padding:1.25rem 1.75rem 2.6rem;
+            padding:2rem 1.75rem 3rem;
             overflow:hidden;
         }
         .hero-light-bg{
             position:absolute;
-            inset:0;
-            width:100%;
+            top:0;
+            bottom:0;
+            left:14%;
+            width:72%;
             height:100%;
-            object-fit:cover;
-            object-position:43% 45%;
+            object-fit:contain;
+            object-position:center bottom;
             pointer-events:none;
             z-index:1;
         }
         .hero-light-fade{
             position:absolute;
             inset:0;
-            background:linear-gradient(90deg,rgba(241,247,255,.98) 0%,rgba(241,247,255,.88) 28%,rgba(241,247,255,.15) 45%,rgba(241,247,255,0) 60%);
+            background:linear-gradient(90deg,rgba(241,247,255,.98) 0%,rgba(241,247,255,.92) 27%,rgba(241,247,255,.15) 42%,rgba(241,247,255,0) 58%);
             pointer-events:none;
             z-index:2;
         }
         .dots-tr{
             position:absolute;
-            top:18px;
+            top:20px;
             right:22px;
             display:grid;
             grid-template-columns:repeat(3,6px);
@@ -71,7 +73,7 @@
             right:0;
             bottom:0;
             width:100%;
-            height:115px;
+            height:110px;
             pointer-events:none;
             z-index:4;
         }
@@ -81,7 +83,7 @@
             width:100%;
             margin:0 auto;
             display:grid;
-            grid-template-columns:400px 1fr 292px;
+            grid-template-columns:395px 1fr 278px;
             align-items:center;
             gap:1rem;
             position:relative;
@@ -98,16 +100,16 @@
             border-radius:9999px;
             font-size:.75rem;
             font-weight:700;
-            margin-bottom:.65rem;
+            margin-bottom:.7rem;
             box-shadow:0 2px 8px rgba(37,99,235,.08);
         }
         .hero-title{
-            font-size:3rem;
+            font-size:2.85rem;
             font-weight:900;
-            line-height:.98;
+            line-height:1.02;
             color:#081636;
             letter-spacing:-.04em;
-            margin-bottom:.85rem;
+            margin-bottom:.9rem;
         }
         .hero-title .accent{
             color:#1d63ed;
@@ -119,7 +121,7 @@
             content:'';
             position:absolute;
             left:-4px;
-            bottom:-10px;
+            bottom:-9px;
             width:106%;
             height:10px;
             border-bottom:4.5px solid #f59e0b;
@@ -127,23 +129,23 @@
             transform:rotate(-2deg);
         }
         .hero-text{
-            font-size:.84rem;
-            line-height:1.5;
+            font-size:.83rem;
+            line-height:1.52;
             color:#1e293b;
             font-weight:500;
-            margin-bottom:1.15rem;
-            max-width:390px;
+            margin-bottom:1.2rem;
+            max-width:380px;
         }
         .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
         .btn-blue{
             display:inline-flex;
             align-items:center;
             gap:.48rem;
-            padding:.74rem 1.32rem;
+            padding:.72rem 1.28rem;
             border-radius:9999px;
             background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
             color:#ffffff;
-            font-size:.83rem;
+            font-size:.82rem;
             font-weight:700;
             text-decoration:none;
             box-shadow:0 10px 20px rgba(29,78,216,.32);
@@ -152,41 +154,41 @@
             display:inline-flex;
             align-items:center;
             gap:.48rem;
-            padding:.74rem 1.18rem;
+            padding:.72rem 1.15rem;
             border-radius:9999px;
             background:#ffffff;
             color:#0f172a;
             border:1.5px solid #cbd5e1;
-            font-size:.83rem;
+            font-size:.82rem;
             font-weight:700;
             text-decoration:none;
             box-shadow:0 5px 14px rgba(15,23,42,.08);
         }
 
-        .center-gap{min-height:360px}
+        .center-gap{min-height:410px}
 
         /* Card Kanan Atas */
         .why-card{
             background:rgba(255,255,255,.95);
             backdrop-filter:blur(12px);
             border:1.5px solid #ffffff;
-            border-radius:1.25rem;
+            border-radius:1.2rem;
             overflow:hidden;
             box-shadow:0 18px 38px rgba(15,23,42,.2);
         }
         .why-head{
             background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
             color:#ffffff;
-            padding:.8rem 1rem;
+            padding:.75rem .95rem;
             display:flex;
             align-items:center;
-            gap:.65rem;
-            border-bottom-left-radius:1.15rem;
-            border-bottom-right-radius:1.15rem;
+            gap:.6rem;
+            border-bottom-left-radius:1.1rem;
+            border-bottom-right-radius:1.1rem;
         }
         .why-head-ico{
-            width:30px;
-            height:30px;
+            width:28px;
+            height:28px;
             border-radius:50%;
             background:rgba(255,255,255,.22);
             display:flex;
@@ -194,30 +196,30 @@
             justify-content:center;
             flex-shrink:0;
         }
-        .why-head h2{font-size:.88rem;font-weight:800;line-height:1.15}
-        .why-head p{font-size:.63rem;opacity:.92;margin-top:.08rem}
-        .why-body{padding:.68rem .78rem;display:flex;flex-direction:column;gap:.45rem}
+        .why-head h2{font-size:.85rem;font-weight:800;line-height:1.15}
+        .why-head p{font-size:.61rem;opacity:.92;margin-top:.06rem}
+        .why-body{padding:.62rem .72rem;display:flex;flex-direction:column;gap:.42rem}
         .why-item{
             display:flex;
             align-items:center;
-            gap:.62rem;
-            padding:.46rem .62rem;
+            gap:.58rem;
+            padding:.42rem .58rem;
             background:#ffffff;
             border:1px solid #e2e8f0;
-            border-radius:.8rem;
+            border-radius:.78rem;
             box-shadow:0 2px 7px rgba(15,23,42,.04);
         }
         .why-ico{
-            width:31px;
-            height:31px;
+            width:29px;
+            height:29px;
             border-radius:50%;
             display:flex;
             align-items:center;
             justify-content:center;
             flex-shrink:0;
         }
-        .why-item h3{font-size:.78rem;font-weight:800;color:#0f172a;line-height:1.15}
-        .why-item p{font-size:.63rem;color:#475569;line-height:1.2;margin-top:.06rem}
+        .why-item h3{font-size:.76rem;font-weight:800;color:#0f172a;line-height:1.15}
+        .why-item p{font-size:.61rem;color:#475569;line-height:1.2;margin-top:.05rem}
 
         /* ================= STRIP FITUR TENGAH ================= */
         .strip-bar{
