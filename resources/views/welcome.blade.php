@@ -9,7 +9,6 @@
         *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
         body{font-family:'Plus Jakarta Sans',sans-serif;background:#f4f9ff;color:#0f172a;overflow-x:hidden}
 
-        /* HERO WRAPPER */
         .hero-wrapper{
             position:relative;
             width:100%;
@@ -26,7 +25,7 @@
             width:100%;
             height:100%;
             object-fit:cover;
-            object-position:62% 20%;
+            object-position:center center;
             pointer-events:none;
             z-index:1;
         }
@@ -34,8 +33,8 @@
             position:absolute;
             inset:0;
             background:
-                linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.35) 14%,rgba(255,255,255,0) 28%),
-                linear-gradient(90deg,rgba(244,249,255,.97) 0%,rgba(244,249,255,.92) 32%,rgba(244,249,255,.25) 48%,rgba(244,249,255,0) 64%);
+                linear-gradient(180deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.25) 15%,rgba(255,255,255,0) 30%),
+                linear-gradient(90deg,rgba(244,249,255,.95) 0%,rgba(244,249,255,.85) 33%,rgba(244,249,255,.15) 50%,rgba(244,249,255,0) 68%);
             pointer-events:none;
             z-index:2;
         }
@@ -44,7 +43,6 @@
             left:0;right:0;bottom:0;width:100%;height:85px;pointer-events:none;z-index:4;
         }
 
-        /* NAVBAR */
         .topbar{position:relative;z-index:20;width:100%;padding:.75rem 2rem}
         .topbar-inner{max-width:1380px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
         .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
@@ -76,7 +74,6 @@
             color:#ffffff;font-size:.8rem;font-weight:700;text-decoration:none;box-shadow:0 5px 14px rgba(15,41,110,.25);
         }
 
-        /* HERO CONTENT */
         .hero-body{
             position:relative;z-index:10;max-width:1380px;width:100%;margin:0 auto;
             padding:.4rem 2rem 3.5rem;display:grid;grid-template-columns:460px 1fr;align-items:center;gap:1.5rem;
@@ -109,13 +106,12 @@
             font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,.08);
         }
 
-        /* KARTU BARU: MULL YANDI */
         .card-traveler-mull{
-            display:flex;align-items:center;gap:.75rem;background:rgba(255,255,255,.94);
+            display:flex;align-items:center;gap:.75rem;background:rgba(255,255,255,.96);
             border:1.5px solid #ffffff;border-radius:1rem;padding:.55rem .75rem;
-            box-shadow:0 8px 20px rgba(15,23,42,.08);max-width:320px;margin-top:.3rem;
+            box-shadow:0 8px 20px rgba(15,23,42,.1);max-width:320px;margin-top:.3rem;
         }
-        .mull-img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #2563eb}
+        .mull-img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #2563eb;flex-shrink:0}
         .mull-info h4{font-size:.84rem;font-weight:800;color:#091736;line-height:1.2}
         .mull-badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.66rem;font-weight:800;color:#16a34a;margin-top:1px}
         .mull-meta{font-size:.64rem;color:#475569;margin-top:1px;font-weight:600}
@@ -124,13 +120,12 @@
             background:#dbeafe;padding:2px 7px;border-radius:9999px;margin-top:3px;
         }
 
-        /* HERO RIGHT AREA */
         .hero-right-area{
             position:relative;min-height:360px;display:flex;justify-content:flex-end;align-items:flex-start;padding-top:.5rem;
         }
         .tagline-float{
             text-align:center;color:#ffffff;font-weight:900;font-style:italic;font-size:1.25rem;line-height:1.15;
-            transform:rotate(-7deg);text-shadow:0 3px 12px rgba(15,23,42,.35);position:relative;padding-bottom:.5rem;margin-right:.5rem;
+            transform:rotate(-7deg);text-shadow:0 3px 12px rgba(15,23,42,.45);position:relative;padding-bottom:.5rem;margin-right:.5rem;
         }
         .tagline-float span{color:#facc15}
         .tagline-float::after{
@@ -138,7 +133,6 @@
             border-bottom:3.5px solid #f59e0b;border-radius:0 0 60% 40%;
         }
 
-        /* 4 KEUNGGULAN */
         .floating-features-wrap{max-width:1300px;margin:-2rem auto 0;padding:0 2rem;position:relative;z-index:25}
         .floating-features{
             background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border:1.5px solid #ffffff;
@@ -151,7 +145,6 @@
         .feat-item h3{font-size:.84rem;font-weight:800;color:#0f172a;line-height:1.15}
         .feat-item p{font-size:.7rem;color:#475569;margin-top:2px}
 
-        /* CARA KERJA */
         .how-section{position:relative;padding:2.2rem 2rem 3rem;background:linear-gradient(180deg,#f4f9ff 0%,#e6f1ff 100%);overflow:hidden}
         .how-wave-bottom{position:absolute;left:0;right:0;bottom:0;width:100%;height:50px;pointer-events:none;z-index:1}
         .dots-left,.dots-right{position:absolute;bottom:55px;display:grid;grid-template-columns:repeat(6,5px);gap:5px;opacity:.4}
@@ -196,7 +189,7 @@
 <body id="beranda">
 
 <section class="hero-wrapper">
-    <img src="{{ asset('images/hero-traveler.jpg') }}" alt="Traveler TitipKirim" class="hero-bg-img">
+    <img src="{{ asset('images/hero-referensi.png') }}" alt="Traveler TitipKirim" class="hero-bg-img">
     <div class="hero-overlay"></div>
 
     <svg class="hero-waves" viewBox="0 0 1440 85" preserveAspectRatio="none">
@@ -247,9 +240,8 @@
                 <a href="#panduan" class="btn-secondary">Lihat Cara Kerja</a>
             </div>
 
-            <!-- KARTU MULL YANDI -->
             <div class="card-traveler-mull">
-                <img src="{{ asset('images/titipkirim-showcase.png') }}" alt="Mull Yandi" class="mull-img">
+                <img src="{{ file_exists(public_path('images/mull-yandi.jpg')) ? asset('images/mull-yandi.jpg') : asset('images/titipkirim-showcase.png') }}" alt="Mull Yandi" class="mull-img">
                 <div class="mull-info">
                     <h4>Mull Yandi</h4>
                     <div class="mull-badge">
