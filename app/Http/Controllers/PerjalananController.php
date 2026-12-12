@@ -86,27 +86,29 @@ class PerjalananController extends Controller
             if (in_array('updated_at', $tCols)) $tData['updated_at'] = now();
 
             $selectedTravelerId = (int) $request->input('traveler_id');
-            if ($selectedTravelerId > 0) {
-                if (in_array('traveler_id', $tCols)) {
-                    $tData['traveler_id'] = $selectedTravelerId;
-                }
-                if (in_array('perjalanan_id', $tCols)) {
-                    $perjalanan = \App\Models\Perjalanan::where('user_id', $selectedTravelerId)->latest()->first();
-                    if (!$perjalanan) {
-                        $perjalanan = \App\Models\Perjalanan::create([
-                            'user_id' => $selectedTravelerId,
-                            'kota_asal' => $asalVal,
-                            'kota_tujuan' => $tujuanVal,
-                            'tanggal_berangkat' => now()->toDateString(),
-                            'jam_berangkat' => '08:00',
-                            'jenis_transportasi' => 'Ditunjuk Pengirim',
-                            'kapasitas_kg' => max(10, (int) $beratVal),
-                            'tarif_per_kg' => 15000,
-                            'status' => 'tersedia',
-                        ]);
-                    }
-                    $tData['perjalanan_id'] = $perjalanan->id;
-                }
+            $assignedTravelerId = $selectedTravelerId > 0
+                ? $selectedTravelerId
+                : (\App\Models\User::where('role', 'traveler')->value('id') ?? 3);
+
+            // Buat entri baru di tabel perjalanans agar muncul di Daftar Rute Perjalanan Tersedia (/perjalanan)
+            $perjalananBaru = \App\Models\Perjalanan::create([
+                'user_id' => $assignedTravelerId,
+                'kota_asal' => $asalVal,
+                'kota_tujuan' => $tujuanVal,
+                'tanggal_berangkat' => $request->input('tanggal_berangkat') ?? now()->toDateString(),
+                'jam_berangkat' => $request->input('jam_berangkat') ?? '08:00',
+                'jenis_transportasi' => $selectedTravelerId > 0 ? 'Rute Titipan Pengirim' : 'Menunggu Konfirmasi Traveler',
+                'kapasitas_kg' => max(10, (int) $beratVal),
+                'tarif_per_kg' => 15000,
+                'status' => 'tersedia',
+                'catatan' => $request->input('nama_barang') ?? '',
+            ]);
+
+            if ($selectedTravelerId > 0 && in_array('traveler_id', $tCols)) {
+                $tData['traveler_id'] = $selectedTravelerId;
+            }
+            if (in_array('perjalanan_id', $tCols)) {
+                $tData['perjalanan_id'] = $perjalananBaru->id;
             }
 
             \Illuminate\Support\Facades\DB::table('titipans')->insert($tData);
