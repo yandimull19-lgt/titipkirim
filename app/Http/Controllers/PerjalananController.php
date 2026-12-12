@@ -25,7 +25,7 @@ class PerjalananController extends Controller
             $query->whereDate('tanggal_berangkat', $request->tanggal_berangkat);
         }
 
-        $perjalanans = $query->orderBy('tanggal_berangkat')->paginate(10)->withQueryString();
+        $perjalanans = $query->latest('id')->paginate(10)->withQueryString();
 
         return view('perjalanan.index', compact('perjalanans'));
     }
