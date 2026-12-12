@@ -286,3 +286,4 @@ Route::middleware('auth')->get('/switch-traveler/{user}', function (\App\Models\
     \Illuminate\Support\Facades\Auth::login($user);
     return back()->with('success', 'Berhasil pindah ke akun: ' . $user->name);
 })->name('traveler.switch');
+Route::get('/lacak-barang', [\App\Http\Controllers\TitipanController::class, 'tracking'])->middleware('auth');

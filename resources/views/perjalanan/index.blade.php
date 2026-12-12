@@ -241,7 +241,7 @@
                         </span>
                     </td>
                     <td style="padding: 0.85rem 1.25rem; text-align: right;">
-                        <a href="{{ url('/lacak-barang?id=' . $item->id) }}" style="display: inline-block; padding: 0.4rem 0.85rem; background: #2563eb; color: #fff; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; text-decoration: none;">
+                        <a href="{{ url('/pelacakan-barang?id=' . $item->id) }}" style="display: inline-block; padding: 0.4rem 0.85rem; background: #2563eb; color: #fff; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; text-decoration: none;">
                             Lacak Sampai Tujuan
                         </a>
                     </td>
