@@ -180,6 +180,18 @@
             <div>
                 <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Nama Penerima di Kota Tujuan *</label>
                 <input type="text" name="nama_penerima" required placeholder="Contoh: Rina Marlina" style="width:100%; padding:0.65rem 0.85rem; border-radius:0.75rem; border:1px solid #cbd5e1; background:#fff; font-size:0.875rem;">
+            @if((auth()->user()->role ?? 'pengirim') === 'pengirim')
+            <div style="margin-top:0.85rem; margin-bottom:0.85rem;">
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Pilih Traveler / Kurir Pengantar</label>
+                <select name="traveler_id" style="width:100%; padding:0.65rem 0.85rem; border-radius:0.75rem; border:1px solid #cbd5e1; background:#fff; font-size:0.875rem;">
+                    <option value="">-- Biarkan Terbuka (Semua Traveler Bisa Mengambil) --</option>
+                    @foreach(\App\Models\User::where('role', 'traveler')->orderBy('id')->get() as $tv)
+                        <option value="{{ $tv->id }}">{{ $loop->iteration }}. {{ $tv->name }}</option>
+                    @endforeach
+                </select>
+                <small style="display:block; margin-top:0.25rem; font-size:0.72rem; color:#64748b;">Pilih langsung Traveler tertentu atau biarkan terbuka agar dapat diambil oleh Traveler mana saja.</small>
+            </div>
+            @endif
             </div>
             <div>
                 <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">No. HP / WhatsApp Penerima *</label>

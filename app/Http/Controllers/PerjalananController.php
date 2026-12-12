@@ -85,8 +85,35 @@ class PerjalananController extends Controller
             if (in_array('created_at', $tCols)) $tData['created_at'] = now();
             if (in_array('updated_at', $tCols)) $tData['updated_at'] = now();
 
+            $selectedTravelerId = (int) $request->input('traveler_id');
+            if ($selectedTravelerId > 0) {
+                if (in_array('traveler_id', $tCols)) {
+                    $tData['traveler_id'] = $selectedTravelerId;
+                }
+                if (in_array('perjalanan_id', $tCols)) {
+                    $perjalanan = \App\Models\Perjalanan::where('user_id', $selectedTravelerId)->latest()->first();
+                    if (!$perjalanan) {
+                        $perjalanan = \App\Models\Perjalanan::create([
+                            'user_id' => $selectedTravelerId,
+                            'kota_asal' => $asalVal,
+                            'kota_tujuan' => $tujuanVal,
+                            'tanggal_berangkat' => now()->toDateString(),
+                            'jam_berangkat' => '08:00',
+                            'jenis_transportasi' => 'Ditunjuk Pengirim',
+                            'kapasitas_kg' => max(10, (int) $beratVal),
+                            'tarif_per_kg' => 15000,
+                            'status' => 'tersedia',
+                        ]);
+                    }
+                    $tData['perjalanan_id'] = $perjalanan->id;
+                }
+            }
+
             \Illuminate\Support\Facades\DB::table('titipans')->insert($tData);
-            return redirect('/riwayat-titipan')->with('success', 'Permintaan pengiriman ' . $asalVal . ' → ' . $tujuanVal . ' berhasil dibuat & menunggu Traveler mengambil rute ini!');
+            $travelerLabel = $selectedTravelerId > 0
+                ? (\App\Models\User::find($selectedTravelerId)->name ?? 'Traveler terpilih')
+                : 'Traveler';
+            return redirect('/riwayat-titipan')->with('success', 'Permintaan pengiriman ' . $asalVal . ' ? ' . $tujuanVal . ' berhasil dibuat untuk ' . $travelerLabel . '!');
         }
         $isPengirim = (auth()->user()->role ?? '') === 'pengirim';
         $travelerId = $isPengirim
