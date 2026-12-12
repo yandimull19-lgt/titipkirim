@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-        body{font-family:'Plus Jakarta Sans',sans-serif;background:#dbeafe;color:#0f172a;overflow-x:hidden}
+        body{font-family:'Plus Jakarta Sans',sans-serif;background:#e6f0fc;color:#0f172a;overflow-x:hidden}
 
         /* Navbar */
         .topbar{background:#ffffff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(15,23,42,.04)}
