@@ -9,7 +9,7 @@
         *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
         body{font-family:'Plus Jakarta Sans',sans-serif;background:#ffffff;color:#0f172a;overflow-x:hidden}
 
-        /* ================= NAVBAR ATAS ================= */
+        /* NAVBAR ATAS */
         .topbar{background:#ffffff;border-bottom:1px solid #e5eefb;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.04)}
         .topbar-inner{max-width:1440px;margin:0 auto;padding:.52rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
         .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
@@ -26,23 +26,20 @@
         .btn-masuk{display:inline-flex;align-items:center;gap:.42rem;padding:.46rem 1.15rem;border-radius:9999px;background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;font-size:.83rem;font-weight:700;text-decoration:none}
         .btn-daftar{display:inline-flex;align-items:center;gap:.42rem;padding:.48rem 1.25rem;border-radius:9999px;background:linear-gradient(135deg,#1e40af 0%,#091736 100%);color:#ffffff;font-size:.83rem;font-weight:700;text-decoration:none;box-shadow:0 5px 14px rgba(9,23,54,.2)}
 
-        /* ================= BAGIAN 1: HERO TERANG ================= */
+        /* BAGIAN 1: HERO TERANG */
         .hero-light{
             position:relative;
             background:linear-gradient(180deg,#5ba4f5 0%,#9ecbf9 35%,#d8ebff 72%,#eef6ff 100%);
-            min-height:545px;
-            display:flex;
-            align-items:center;
-            padding:2rem 1.75rem 3rem;
+            padding:2.35rem 1.75rem 3.4rem;
             overflow:hidden;
         }
         .hero-light-bg{
             position:absolute;
-            top:0;
+            top:12px;
             bottom:0;
-            left:14%;
-            width:72%;
-            height:100%;
+            left:16%;
+            width:66%;
+            height:calc(100% - 12px);
             object-fit:contain;
             object-position:center bottom;
             pointer-events:none;
@@ -51,7 +48,7 @@
         .hero-light-fade{
             position:absolute;
             inset:0;
-            background:linear-gradient(90deg,rgba(241,247,255,.98) 0%,rgba(241,247,255,.92) 27%,rgba(241,247,255,.15) 42%,rgba(241,247,255,0) 58%);
+            background:linear-gradient(90deg,rgba(241,247,255,.98) 0%,rgba(241,247,255,.92) 27%,rgba(241,247,255,.12) 42%,rgba(241,247,255,0) 58%);
             pointer-events:none;
             z-index:2;
         }
@@ -100,16 +97,16 @@
             border-radius:9999px;
             font-size:.75rem;
             font-weight:700;
-            margin-bottom:.7rem;
+            margin-bottom:.75rem;
             box-shadow:0 2px 8px rgba(37,99,235,.08);
         }
         .hero-title{
             font-size:2.85rem;
             font-weight:900;
-            line-height:1.02;
+            line-height:1.03;
             color:#081636;
             letter-spacing:-.04em;
-            margin-bottom:.9rem;
+            margin-bottom:.95rem;
         }
         .hero-title .accent{
             color:#1d63ed;
@@ -133,7 +130,7 @@
             line-height:1.52;
             color:#1e293b;
             font-weight:500;
-            margin-bottom:1.2rem;
+            margin-bottom:1.25rem;
             max-width:380px;
         }
         .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
@@ -165,9 +162,9 @@
             box-shadow:0 5px 14px rgba(15,23,42,.08);
         }
 
-        .center-gap{min-height:410px}
+        .center-gap{min-height:430px}
 
-        /* Card Kanan Atas */
+        /* CARD KANAN ATAS */
         .why-card{
             background:rgba(255,255,255,.95);
             backdrop-filter:blur(12px);
@@ -179,7 +176,7 @@
         .why-head{
             background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
             color:#ffffff;
-            padding:.75rem .95rem;
+            padding:.78rem .95rem;
             display:flex;
             align-items:center;
             gap:.6rem;
@@ -198,12 +195,12 @@
         }
         .why-head h2{font-size:.85rem;font-weight:800;line-height:1.15}
         .why-head p{font-size:.61rem;opacity:.92;margin-top:.06rem}
-        .why-body{padding:.62rem .72rem;display:flex;flex-direction:column;gap:.42rem}
+        .why-body{padding:.64rem .72rem;display:flex;flex-direction:column;gap:.44rem}
         .why-item{
             display:flex;
             align-items:center;
             gap:.58rem;
-            padding:.42rem .58rem;
+            padding:.44rem .58rem;
             background:#ffffff;
             border:1px solid #e2e8f0;
             border-radius:.78rem;
@@ -221,10 +218,10 @@
         .why-item h3{font-size:.76rem;font-weight:800;color:#0f172a;line-height:1.15}
         .why-item p{font-size:.61rem;color:#475569;line-height:1.2;margin-top:.05rem}
 
-        /* ================= STRIP FITUR TENGAH ================= */
+        /* STRIP FITUR TENGAH */
         .strip-bar{
             background:linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%);
-            padding:.82rem 1.75rem;
+            padding:.85rem 1.75rem;
             position:relative;
             z-index:6;
             border-bottom:4px solid #ffffff;
@@ -259,15 +256,14 @@
         .strip-col h4{font-size:.82rem;font-weight:800;color:#0f172a}
         .strip-col p{font-size:.68rem;color:#475569;margin-top:1px}
 
-        /* ================= BAGIAN 2: HERO GELAP BAWAH ================= */
+        /* BAGIAN 2: HERO GELAP BAWAH */
         .hero-dark{
             position:relative;
             background:linear-gradient(105deg,#061333 0%,#0b2154 26%,#164499 54%,#5198e6 80%,#9ac6f5 100%);
             color:#ffffff;
-            padding:1.4rem 1.75rem 2.4rem;
+            padding:1.6rem 1.75rem 2.5rem;
             overflow:hidden;
         }
-        /* Siluet skyline & monumen latar belakang */
         .dark-skyline{
             position:absolute;
             inset:0;
@@ -419,7 +415,7 @@
             text-decoration:none;
         }
 
-        /* Panggung Tengah: Koper + Kardus TitipKirim + HP */
+        /* PANGGUNG TENGAH BAWAH */
         .stage-center{
             position:relative;
             min-height:320px;
@@ -532,7 +528,7 @@
             font-weight:900;
         }
 
-        /* Kartu Keunggulan Kami (Kanan Bawah) */
+        /* KARTU KEUNGGULAN KAMI */
         .keunggulan-card{
             background:rgba(255,255,255,.95);
             color:#0f172a;
@@ -596,7 +592,6 @@
 </head>
 <body id="beranda">
 
-<!-- NAVBAR UTAMA -->
 <header class="topbar">
     <div class="topbar-inner">
         <a href="{{ url('/') }}" class="brand">
@@ -649,7 +644,6 @@
     </div>
 </header>
 
-<!-- BAGIAN ATAS: HERO TERANG + KARAKTER TRAVELER -->
 <section class="hero-light">
     <img src="{{ asset('images/hero-traveler.jpg') }}" alt="Traveler TitipKirim" class="hero-light-bg">
     <div class="hero-light-fade"></div>
@@ -724,7 +718,6 @@
     </div>
 </section>
 
-<!-- STRIP 4 FITUR UTAMA -->
 <section id="fitur" class="strip-bar">
     <div class="strip-inner">
         <div class="strip-col">
@@ -754,22 +747,18 @@
     </div>
 </section>
 
-<!-- BAGIAN BAWAH: HERO GELAP + KOPER, KARDUS, HP & KEUNGGULAN KAMI -->
 <section id="tentang" class="hero-dark">
     <svg class="dark-skyline" viewBox="0 0 1440 460" preserveAspectRatio="none">
-        <!-- Latar kota & monumen halus -->
         <g fill="#ffffff" fill-opacity="0.06">
             <rect x="440" y="170" width="38" height="230"/>
             <rect x="490" y="130" width="46" height="270"/>
             <rect x="550" y="190" width="34" height="210"/>
             <rect x="920" y="160" width="42" height="240"/>
             <rect x="975" y="135" width="36" height="265"/>
-            <!-- Siluet Tugu/Monumen -->
             <rect x="1055" y="155" width="14" height="225"/>
             <polygon points="1048,155 1076,155 1062,125"/>
             <rect x="1038" y="365" width="48" height="35"/>
         </g>
-        <!-- Garis rute pesawat putus-putus -->
         <path d="M770,225 Q865,195 945,145" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.75"/>
     </svg>
 
