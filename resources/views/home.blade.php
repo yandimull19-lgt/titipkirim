@@ -7,30 +7,29 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-        body{font-family:'Plus Jakarta Sans',sans-serif;background:#e6f0fc;color:#0f172a;overflow-x:hidden}
+        body{font-family:'Plus Jakarta Sans',sans-serif;background:#eef5ff;color:#0f172a;overflow-x:hidden}
 
         /* Navbar */
-        .topbar{background:#ffffff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(15,23,42,.04)}
-        .topbar-inner{max-width:1440px;margin:0 auto;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .topbar{background:#ffffff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:50}
+        .topbar-inner{max-width:1440px;margin:0 auto;padding:.48rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
         .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
-        .brand-box{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);display:flex;align-items:center;justify-content:center;color:#facc15;box-shadow:0 4px 10px rgba(29,78,216,.25)}
-        .brand-name{font-size:1.35rem;font-weight:900;color:#091736;line-height:1.05;letter-spacing:-.025em}
+        .brand-box{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);display:flex;align-items:center;justify-content:center;color:#facc15}
+        .brand-name{font-size:1.35rem;font-weight:900;color:#081636;line-height:1.05;letter-spacing:-.025em}
         .brand-sub{font-size:.66rem;color:#475569;font-weight:600}
 
-        .nav-menu{display:flex;align-items:center;gap:.35rem}
-        .nav-link{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .95rem;border-radius:9999px;font-size:.82rem;font-weight:700;color:#1e293b;text-decoration:none;transition:.2s}
-        .nav-link:hover{background:#eff6ff;color:#1d63ed}
-        .nav-link.active{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#ffffff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
+        .nav-menu{display:flex;align-items:center;gap:.3rem}
+        .nav-link{display:inline-flex;align-items:center;gap:.38rem;padding:.42rem .92rem;border-radius:9999px;font-size:.82rem;font-weight:700;color:#1e293b;text-decoration:none}
+        .nav-link.active{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#ffffff;box-shadow:0 4px 10px rgba(37,99,235,.25)}
 
-        .auth-group{display:flex;align-items:center;gap:.6rem}
-        .btn-masuk{display:inline-flex;align-items:center;gap:.4rem;padding:.46rem 1.05rem;border-radius:9999px;background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;font-size:.82rem;font-weight:700;text-decoration:none}
-        .btn-daftar{display:inline-flex;align-items:center;gap:.4rem;padding:.48rem 1.2rem;border-radius:9999px;background:linear-gradient(135deg,#1d4ed8 0%,#0f172a 100%);color:#ffffff;font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,.18)}
+        .auth-group{display:flex;align-items:center;gap:.55rem}
+        .btn-masuk{display:inline-flex;align-items:center;gap:.38rem;padding:.44rem 1.05rem;border-radius:9999px;background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;font-size:.82rem;font-weight:700;text-decoration:none}
+        .btn-daftar{display:inline-flex;align-items:center;gap:.38rem;padding:.46rem 1.2rem;border-radius:9999px;background:linear-gradient(135deg,#1d4ed8 0%,#091736 100%);color:#ffffff;font-size:.82rem;font-weight:700;text-decoration:none}
 
-        /* Hero Section */
+        /* Hero Full-Bleed */
         .hero-wrap{
             position:relative;
-            background:linear-gradient(180deg,#5ba4f5 0%,#9ecbf9 34%,#d8ebff 72%,#eef6ff 100%);
-            padding:1.15rem 1.5rem 1.3rem;
+            background:linear-gradient(180deg,#5ba4f5 0%,#9ecbf9 35%,#d7eaff 74%,#eef6ff 100%);
+            padding:1.1rem 1.5rem 1.25rem;
             min-height:445px;
             display:flex;
             align-items:center;
@@ -38,30 +37,26 @@
         }
         .hero-char-img{
             position:absolute;
-            left:51%;
+            left:52%;
             bottom:0;
             transform:translateX(-50%);
-            height:97%;
+            height:100%;
             width:auto;
             max-width:none;
             object-fit:contain;
             pointer-events:none;
             z-index:2;
-            filter:drop-shadow(0 10px 24px rgba(15,23,42,.14));
-        }
-        .hero-sky-fade{
-            position:absolute;
-            inset:0;
-            background:linear-gradient(90deg,rgba(232,243,255,.94) 0%,rgba(232,243,255,.68) 34%,rgba(232,243,255,0) 58%,rgba(120,180,245,.18) 100%);
-            pointer-events:none;
-            z-index:1;
+            -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,#000 88%,transparent 100%);
+            -webkit-mask-composite:source-in;
+            mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,#000 88%,transparent 100%);
+            mask-composite:intersect;
         }
         .hero-wave-left{
             position:absolute;
-            bottom:-14px;
-            left:-20px;
-            width:320px;
-            height:74px;
+            bottom:-16px;
+            left:-25px;
+            width:360px;
+            height:78px;
             background:linear-gradient(90deg,#1d4ed8 0%,#3b82f6 100%);
             border-top-right-radius:100%;
             pointer-events:none;
@@ -69,10 +64,10 @@
         }
         .hero-wave-right{
             position:absolute;
-            bottom:-16px;
-            right:-24px;
-            width:390px;
-            height:82px;
+            bottom:-18px;
+            right:-30px;
+            width:450px;
+            height:88px;
             background:linear-gradient(90deg,#f59e0b 0%,#facc15 100%);
             border-top-left-radius:100%;
             pointer-events:none;
@@ -103,7 +98,7 @@
             z-index:5;
         }
 
-        .hero-badge{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .92rem;background:#e0ecff;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:9999px;font-size:.75rem;font-weight:700;margin-bottom:.55rem}
+        .hero-badge{display:inline-flex;align-items:center;gap:.45rem;padding:.34rem .9rem;background:rgba(224,236,255,.92);color:#1e3a8a;border:1px solid #bfdbfe;border-radius:9999px;font-size:.74rem;font-weight:700;margin-bottom:.55rem}
         .hero-h1{font-size:2.9rem;font-weight:900;line-height:1.01;color:#081636;letter-spacing:-.04em;margin-bottom:.7rem}
         .hero-h1 .line-blue{color:#1d63ed;position:relative;display:inline-block}
         .hero-h1 .line-blue::after{
@@ -124,7 +119,6 @@
 
         .center-spacer{min-height:350px}
 
-        /* Right Card */
         .side-card{
             background:rgba(255,255,255,.95);
             backdrop-filter:blur(10px);
@@ -153,7 +147,6 @@
         .benefit-row h3{font-size:.79rem;font-weight:800;color:#0f172a;line-height:1.15}
         .benefit-row p{font-size:.65rem;color:#475569;line-height:1.22;margin-top:.06rem}
 
-        /* Bottom Strip */
         .bottom-strip{background:linear-gradient(180deg,#f8fbff 0%,#e2eeff 100%);border-top:1px solid #ffffff;padding:.72rem 1.5rem;position:relative;z-index:6}
         .bottom-inner{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
         .strip-item{display:flex;align-items:center;justify-content:center;gap:.65rem;padding:.15rem .65rem;border-right:1px solid #cbd5e1}
@@ -208,7 +201,6 @@
     </div>
 </header>
 <section class="hero-wrap">
-    <div class="hero-sky-fade"></div>
     <img src="{{ asset('images/hero-traveler.jpg') }}" alt="Ilustrasi Traveler TitipKirim" class="hero-char-img">
     <div class="hero-wave-left"></div>
     <div class="hero-wave-right"></div>
