@@ -203,7 +203,7 @@
 <div style="margin-top: 2rem; background: #ffffff; border-radius: 1rem; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden;">
     <div style="padding: 1rem 1.5rem; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
         <div style="font-weight: 800; font-size: 0.95rem; color: #0f172a;">
-            ?? Barang Titipan Saya di Rute Perjalanan ({{ $myTitipans->count() }} Paket)
+            &#128230; Barang Titipan Saya di Rute Perjalanan ({{ $myTitipans->count() }} Paket)
         </div>
         <a href="{{ url('/riwayat-titipan') }}" style="font-size: 0.78rem; font-weight: 700; color: #2563eb; text-decoration: none;">Lihat Semua Riwayat ?</a>
     </div>
@@ -227,7 +227,7 @@
                         <div style="font-size: 0.75rem; color: #64748b;">Berat: {{ $item->berat ?? $item->berat_kg ?? 1 }} kg</div>
                     </td>
                     <td style="padding: 0.85rem 1rem; font-weight: 600; color: #334155;">
-                        {{ $item->rute_asal }} ? {{ $item->rute_tujuan }}
+                        {{ $item->rute_asal }} &rarr; {{ $item->rute_tujuan }}
                     </td>
                     <td style="padding: 0.85rem 1rem; color: #1e293b; font-weight: 600;">
                         {{ $item->nama_traveler }}
@@ -274,7 +274,7 @@
 <div style="margin-top: 2rem; background: #ffffff; border-radius: 1rem; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden;">
     <div style="padding: 1rem 1.5rem; border-bottom: 1px solid #f1f5f9;">
         <div style="font-weight: 800; font-size: 0.95rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem;">
-            <span>?? Barang Titipan Saya di Rute Perjalanan ({{ $myTitipans->count() }} Paket)</span>
+            <span>&#128230; Barang Titipan Saya di Rute Perjalanan ({{ $myTitipans->count() }} Paket)</span>
         </div>
         <p style="font-size: 0.75rem; color: #64748b; margin: 0.2rem 0 0 0;">
             Kelola, edit, batalkan, atau lacak status barang titipan Anda langsung dari rute
@@ -295,7 +295,7 @@
                 @foreach($myTitipans as $item)
                 @php
                     $statusText = trim($item->status ?? 'Menunggu');
-                    $isMenunggu = in_array(strtolower($statusText), ['menunggu', 'pending', 'menunggu konfirmasi', '']);
+                    $isMenunggu = in_array(strtolower($statusText), ['menunggu', 'pending', 'menunggu konfirmasi', 'dijemput', '']);
                     $isSelesai = in_array(strtolower($statusText), ['selesai', 'diterima penerima', 'sampai']);
                 @endphp
                 <tr style="border-top: 1px solid #f1f5f9;">
@@ -307,7 +307,7 @@
                         <div style="font-size: 0.72rem; color: #64748b;">{{ $item->deskripsi ?? 'Paket barang' }}</div>
                     </td>
                     <td style="padding: 0.9rem 1rem;">
-                        <div style="font-weight: 600; color: #1e293b;">{{ $item->rute_asal }} ? {{ $item->rute_tujuan }}</div>
+                        <div style="font-weight: 600; color: #1e293b;">{{ $item->rute_asal }} &rarr; {{ $item->rute_tujuan }}</div>
                         <div style="font-size: 0.75rem; color: #64748b;">Traveler: <span style="font-weight: 600; color: #334155;">{{ $item->nama_traveler }}</span></div>
                     </td>
                     <td style="padding: 0.9rem 1rem;">
@@ -334,39 +334,39 @@
                             @if($isMenunggu)
                                 <!-- Tombol Lacak -->
                                 <a href="{{ url('/pelacakan-barang?id=' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #2563eb; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
-                                    ?? Lacak
+                                    &#128269; Lacak
                                 </a>
                                 <!-- Tombol Edit -->
                                 <a href="{{ url('/perjalanan/' . ($item->perjalanan_id ?? 1) . '/titip?edit=' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #f59e0b; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
-                                    ?? Edit
+                                    &#9999;&#65039; Edit
                                 </a>
                                 <!-- Tombol Hapus -->
                                 <form action="{{ route('titipan.destroy', $item->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan & menghapus titipan ini?');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #dc2626; color: #ffffff; border: none; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
-                                        ??? Hapus
+                                        ?&#128465;&#65039; Hapus
                                     </button>
                                 </form>
                             @elseif($isSelesai)
                                 <a href="{{ url('/pelacakan-barang?id=' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #2563eb; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
-                                    ?? Detail
+                                    &#128269; Detail
                                 </a>
                                 @if(Route::has('titipan.rate'))
                                 <button onclick="alert('Berikan nilai rating untuk kurir Anda')" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #16a34a; color: #ffffff; border: none; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
-                                    ? Beri Nilai
+                                    &rarr; Beri Nilai
                                 </button>
                                 @endif
                             @else
                                 <!-- Status Diterima / Dalam Perjalanan -->
                                 <a href="{{ url('/pelacakan-barang?id=' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #2563eb; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
-                                    ?? Lacak Sampai Tujuan
+                                    &#128269; Lacak Sampai Tujuan
                                 </a>
-                                <a href="{{ url('/chat/' . $item->id) }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #1e3a8a; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
-                                    ?? Chat
+                                <a href="{{ url('/pelacakan-barang?id=' . $item->id . '#chat') }}" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #1e3a8a; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
+                                    &#128172; Chat
                                 </a>
                                 <span style="display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.68rem; color: #64748b; font-style: italic; background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 0.25rem;">
-                                    ?? Terkunci (Sedang Diantar)
+                                    &#128274; Terkunci (Sedang Diantar)
                                 </span>
                             @endif
                         </div>
