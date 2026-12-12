@@ -11,29 +11,29 @@
 
         /* Navbar */
         .topbar{background:#ffffff;border-bottom:1px solid #e5eefb;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.04)}
-        .topbar-inner{max-width:1440px;margin:0 auto;padding:.52rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .topbar-inner{max-width:1440px;margin:0 auto;padding:.5rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
         .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
         .brand-box{width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,#2563eb 0%,#1e40af 100%);display:flex;align-items:center;justify-content:center;color:#facc15;box-shadow:0 6px 14px rgba(37,99,235,.22)}
         .brand-name{font-size:1.42rem;font-weight:900;color:#091736;line-height:1.05;letter-spacing:-.03em}
         .brand-sub{font-size:.68rem;color:#475569;font-weight:600;margin-top:1px}
 
         .nav-menu{display:flex;align-items:center;gap:.4rem}
-        .nav-link{display:inline-flex;align-items:center;gap:.42rem;padding:.48rem 1rem;border-radius:9999px;font-size:.83rem;font-weight:700;color:#1e293b;text-decoration:none;transition:.2s}
+        .nav-link{display:inline-flex;align-items:center;gap:.42rem;padding:.46rem 1rem;border-radius:9999px;font-size:.83rem;font-weight:700;color:#1e293b;text-decoration:none;transition:.2s}
         .nav-link:hover{background:#eff6ff;color:#1d4ed8}
         .nav-link.active{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#ffffff;box-shadow:0 5px 14px rgba(37,99,235,.3)}
 
         .auth-group{display:flex;align-items:center;gap:.65rem}
-        .btn-masuk{display:inline-flex;align-items:center;gap:.42rem;padding:.48rem 1.15rem;border-radius:9999px;background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;font-size:.83rem;font-weight:700;text-decoration:none}
-        .btn-daftar{display:inline-flex;align-items:center;gap:.42rem;padding:.5rem 1.25rem;border-radius:9999px;background:linear-gradient(135deg,#1e40af 0%,#091736 100%);color:#ffffff;font-size:.83rem;font-weight:700;text-decoration:none;box-shadow:0 5px 14px rgba(9,23,54,.2)}
+        .btn-masuk{display:inline-flex;align-items:center;gap:.42rem;padding:.46rem 1.15rem;border-radius:9999px;background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;font-size:.83rem;font-weight:700;text-decoration:none}
+        .btn-daftar{display:inline-flex;align-items:center;gap:.42rem;padding:.48rem 1.25rem;border-radius:9999px;background:linear-gradient(135deg,#1e40af 0%,#091736 100%);color:#ffffff;font-size:.83rem;font-weight:700;text-decoration:none;box-shadow:0 5px 14px rgba(9,23,54,.2)}
 
         /* Hero Section */
         .hero-wrap{
             position:relative;
             background:linear-gradient(180deg,#5ba4f5 0%,#9ecbf9 35%,#d8ebff 72%,#eef6ff 100%);
-            min-height:470px;
+            min-height:465px;
             display:flex;
             align-items:center;
-            padding:1.3rem 1.75rem 2.3rem;
+            padding:1.15rem 1.75rem 2.1rem;
             overflow:hidden;
         }
         .hero-bg-img{
@@ -42,20 +42,20 @@
             width:100%;
             height:100%;
             object-fit:cover;
-            object-position:62% center;
+            object-position:50% 42%;
             pointer-events:none;
             z-index:1;
         }
         .hero-left-fade{
             position:absolute;
             inset:0;
-            background:linear-gradient(90deg,rgba(241,247,255,.97) 0%,rgba(241,247,255,.88) 31%,rgba(241,247,255,.32) 50%,rgba(241,247,255,0) 68%);
+            background:linear-gradient(90deg,rgba(241,247,255,.97) 0%,rgba(241,247,255,.86) 30%,rgba(241,247,255,.22) 48%,rgba(241,247,255,0) 65%);
             pointer-events:none;
             z-index:2;
         }
         .dots-grid{
             position:absolute;
-            top:18px;
+            top:16px;
             right:20px;
             display:grid;
             grid-template-columns:repeat(3,6px);
@@ -64,7 +64,7 @@
             pointer-events:none;
             z-index:4;
         }
-        .dots-grid span{width:6px;height:6px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+        .dots-grid span{width:6px;height:6px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.15)}
 
         .hero-waves-svg{
             position:absolute;
@@ -72,7 +72,7 @@
             right:0;
             bottom:0;
             width:100%;
-            height:96px;
+            height:104px;
             pointer-events:none;
             z-index:4;
         }
@@ -82,7 +82,7 @@
             width:100%;
             margin:0 auto;
             display:grid;
-            grid-template-columns:450px 1fr 312px;
+            grid-template-columns:420px 1fr 296px;
             align-items:center;
             gap:1rem;
             position:relative;
@@ -93,23 +93,23 @@
             display:inline-flex;
             align-items:center;
             gap:.45rem;
-            padding:.38rem .95rem;
+            padding:.36rem .92rem;
             background:#e2efff;
             color:#1e3a8a;
             border:1px solid #bfd7fe;
             border-radius:9999px;
-            font-size:.76rem;
+            font-size:.75rem;
             font-weight:700;
-            margin-bottom:.65rem;
+            margin-bottom:.6rem;
             box-shadow:0 2px 8px rgba(37,99,235,.08);
         }
         .hero-h1{
-            font-size:3.15rem;
+            font-size:3rem;
             font-weight:900;
             line-height:.98;
             color:#081636;
             letter-spacing:-.04em;
-            margin-bottom:.78rem;
+            margin-bottom:.75rem;
         }
         .hero-h1 .line-blue{
             color:#1d63ed;
@@ -129,23 +129,23 @@
             transform:rotate(-2deg);
         }
         .hero-desc{
-            font-size:.86rem;
-            line-height:1.5;
+            font-size:.84rem;
+            line-height:1.48;
             color:#1e293b;
             font-weight:500;
-            margin-bottom:1.15rem;
-            max-width:415px;
+            margin-bottom:1.1rem;
+            max-width:400px;
         }
-        .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+        .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
         .cta-primary{
             display:inline-flex;
             align-items:center;
             gap:.48rem;
-            padding:.74rem 1.35rem;
+            padding:.72rem 1.3rem;
             border-radius:9999px;
             background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
             color:#ffffff;
-            font-size:.84rem;
+            font-size:.83rem;
             font-weight:700;
             text-decoration:none;
             box-shadow:0 10px 20px rgba(29,78,216,.32);
@@ -154,25 +154,25 @@
             display:inline-flex;
             align-items:center;
             gap:.48rem;
-            padding:.74rem 1.2rem;
+            padding:.72rem 1.15rem;
             border-radius:9999px;
             background:#ffffff;
             color:#0f172a;
             border:1.5px solid #cbd5e1;
-            font-size:.84rem;
+            font-size:.83rem;
             font-weight:700;
             text-decoration:none;
             box-shadow:0 5px 14px rgba(15,23,42,.08);
         }
 
-        .center-spacer{min-height:360px}
+        .center-spacer{min-height:350px}
 
         /* Right Feature Card */
         .side-card{
             background:rgba(255,255,255,.94);
             backdrop-filter:blur(12px);
             border:1.5px solid rgba(255,255,255,.95);
-            border-radius:1.3rem;
+            border-radius:1.25rem;
             overflow:hidden;
             box-shadow:0 18px 38px rgba(15,23,42,.2);
             width:100%;
@@ -180,16 +180,16 @@
         .side-card-head{
             background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
             color:#ffffff;
-            padding:.85rem 1.05rem;
+            padding:.8rem 1rem;
             display:flex;
             align-items:center;
-            gap:.7rem;
-            border-bottom-left-radius:1.2rem;
-            border-bottom-right-radius:1.2rem;
+            gap:.65rem;
+            border-bottom-left-radius:1.15rem;
+            border-bottom-right-radius:1.15rem;
         }
         .side-card-head-ico{
-            width:32px;
-            height:32px;
+            width:30px;
+            height:30px;
             border-radius:50%;
             background:rgba(255,255,255,.22);
             display:flex;
@@ -197,35 +197,35 @@
             justify-content:center;
             flex-shrink:0;
         }
-        .side-card-head h2{font-size:.92rem;font-weight:800;line-height:1.15}
-        .side-card-head p{font-size:.65rem;opacity:.92;margin-top:.1rem}
-        .side-card-body{padding:.72rem .85rem;display:flex;flex-direction:column;gap:.5rem}
+        .side-card-head h2{font-size:.9rem;font-weight:800;line-height:1.15}
+        .side-card-head p{font-size:.64rem;opacity:.92;margin-top:.08rem}
+        .side-card-body{padding:.68rem .8rem;display:flex;flex-direction:column;gap:.46rem}
         .benefit-row{
             display:flex;
             align-items:center;
-            gap:.68rem;
-            padding:.5rem .7rem;
+            gap:.65rem;
+            padding:.46rem .65rem;
             background:#ffffff;
             border:1px solid #e2e8f0;
-            border-radius:.85rem;
+            border-radius:.8rem;
             box-shadow:0 2px 7px rgba(15,23,42,.04);
         }
         .benefit-badge{
-            width:34px;
-            height:34px;
+            width:32px;
+            height:32px;
             border-radius:50%;
             display:flex;
             align-items:center;
             justify-content:center;
             flex-shrink:0;
         }
-        .benefit-row h3{font-size:.81rem;font-weight:800;color:#0f172a;line-height:1.15}
-        .benefit-row p{font-size:.66rem;color:#475569;line-height:1.22;margin-top:.08rem}
+        .benefit-row h3{font-size:.79rem;font-weight:800;color:#0f172a;line-height:1.15}
+        .benefit-row p{font-size:.64rem;color:#475569;line-height:1.2;margin-top:.06rem}
 
         /* Bottom Feature Strip */
         .bottom-strip{
             background:linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%);
-            padding:.82rem 1.75rem;
+            padding:.78rem 1.75rem;
             position:relative;
             z-index:6;
         }
@@ -240,14 +240,14 @@
             display:flex;
             align-items:center;
             justify-content:center;
-            gap:.7rem;
-            padding:.15rem .75rem;
+            gap:.68rem;
+            padding:.15rem .7rem;
             border-right:1px solid #dbe4f0;
         }
         .strip-item:last-child{border-right:none}
         .strip-ico{
-            width:38px;
-            height:38px;
+            width:36px;
+            height:36px;
             border-radius:10px;
             background:#eff6ff;
             color:#1d63ed;
@@ -256,8 +256,8 @@
             justify-content:center;
             flex-shrink:0;
         }
-        .strip-item h4{font-size:.84rem;font-weight:800;color:#0f172a}
-        .strip-item p{font-size:.7rem;color:#475569;margin-top:1px}
+        .strip-item h4{font-size:.82rem;font-weight:800;color:#0f172a}
+        .strip-item p{font-size:.68rem;color:#475569;margin-top:1px}
 
         @media(max-width:1120px){
             .hero-inner{grid-template-columns:1fr}
@@ -331,10 +331,10 @@
     <div class="dots-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
     <svg class="hero-waves-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path d="M0,74 C210,118 420,108 690,82 C960,56 1210,72 1440,56 L1440,120 L0,120 Z" fill="#ffffff" fill-opacity="0.96"/>
-        <path d="M0,82 C190,120 380,104 560,84 L560,120 L0,120 Z" fill="#2563eb"/>
-        <path d="M980,120 C1160,90 1310,76 1440,68 L1440,120 Z" fill="#f59e0b"/>
-        <path d="M1130,120 C1255,102 1360,94 1440,90 L1440,120 Z" fill="#1e40af"/>
+        <path d="M0,76 C220,120 430,108 710,84 C980,60 1220,76 1440,60 L1440,120 L0,120 Z" fill="#ffffff" fill-opacity="0.96"/>
+        <path d="M0,84 C200,120 390,104 580,86 L580,120 L0,120 Z" fill="#2563eb"/>
+        <path d="M960,120 C1140,86 1300,72 1440,64 L1440,120 Z" fill="#f59e0b"/>
+        <path d="M1110,120 C1240,100 1350,92 1440,88 L1440,120 Z" fill="#1e40af"/>
     </svg>
 
     <div class="hero-inner">
