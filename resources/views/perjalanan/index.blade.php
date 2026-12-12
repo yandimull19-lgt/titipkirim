@@ -17,7 +17,8 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
-            <a href="{{ url('/perjalanan-saya') }}"
+            <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.4rem; white-space: nowrap;">
+        <a href="{{ url('/perjalanan-saya') }}"
                class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs backdrop-blur-sm transition inline-flex items-center gap-2">
                 <span>📋</span>
                 <span>Perjalanan Saya</span>
@@ -158,11 +159,15 @@
                                     <span>Titip Barang</span>
                                     <span>→</span>
                                 </a>
-                                    <form action="{{ route('perjalanan.destroy.custom', $perjalanan->id) }}" method="POST" style="display: inline-block; margin-left: 0.35rem;" onsubmit="return confirm('Yakin ingin menghapus data rute perjalanan ini?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" style="display: inline-flex; align-items: center; padding: 0.45rem 0.7rem; background: #dc2626; color: #ffffff; border: none; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; cursor: pointer;">&#128465; Hapus</button>
-                                    </form>
+        <form action="{{ route('perjalanan.destroy.custom', $perjalanan->id) }}" method="POST" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus data rute perjalanan ini?');">
+            @csrf
+            @method('DELETE')
+            <button type="submit" title="Hapus Rute" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.52rem 0.75rem; background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.15s;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                <span>Hapus</span>
+            </button>
+        </form>
+    </div>
                             @else
                                 <span class="text-slate-400">-</span>
                             @endif
@@ -255,28 +260,31 @@
                     </td>
                     <td style="padding: 0.9rem 1rem;">
                         @if($bisaEditHapus)
-                            <span style="padding: 0.25rem 0.65rem; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #fef3c7; color: #b45309;">&bull; {{ $tItem->status ?: 'Menunggu' }}</span>
+                            <span style="padding: 0.25rem 0.65rem; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #fef3c7; color: #b45309;">&bull; {{ ucwords(str_replace('_', ' ', $tItem->status ?: 'Menunggu')) }}</span>
                         @elseif($isSelesai)
                             <span style="padding: 0.25rem 0.65rem; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #dcfce7; color: #15803d;">&bull; Selesai</span>
                         @else
-                            <span style="padding: 0.25rem 0.65rem; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1d4ed8;">&bull; {{ $tItem->status }}</span>
+                            <span style="padding: 0.25rem 0.65rem; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1d4ed8;">&bull; {{ ucwords(str_replace('_', ' ', $tItem->status)) }}</span>
                         @endif
                     </td>
                     <td style="padding: 0.9rem 1.25rem;">
-                        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;">
-                            <a href="{{ url('/pelacakan-barang?id=' . $tItem->id) }}" style="padding: 0.35rem 0.65rem; background: #2563eb; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
-                                &#128269; Lacak
+                        <div style="display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;">
+                            <a href="{{ url('/pelacakan-barang?id=' . $tItem->id) }}" style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.75rem; background: #2563eb; color: #ffffff; border-radius: 0.5rem; font-size: 0.74rem; font-weight: 700; text-decoration: none;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                <span>Lacak</span>
                             </a>
                             @if($bisaEditHapus)
-                                <a href="{{ url('/perjalanan/' . ($tItem->perjalanan_id ?? 1) . '/titip?edit=' . $tItem->id) }}" style="padding: 0.35rem 0.65rem; background: #f59e0b; color: #ffffff; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; text-decoration: none;">
-                                    &#9998; Edit
+                                <a href="{{ url('/perjalanan/' . ($tItem->perjalanan_id ?? 1) . '/titip?edit=' . $tItem->id) }}" style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.75rem; background: #fef3c7; color: #b45309; border: 1px solid #fde68a; border-radius: 0.5rem; font-size: 0.74rem; font-weight: 700; text-decoration: none;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                    <span>Edit</span>
                                 </a>
                             @endif
-                            <form action="{{ route('titipan.destroy', $tItem->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Yakin ingin menghapus data titipan ini?');">
+                            <form action="{{ route('titipan.destroy', $tItem->id) }}" method="POST" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus data titipan ini?');">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" style="padding: 0.35rem 0.65rem; background: #dc2626; color: #ffffff; border: none; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
-                                    &#128465; Hapus
+                                <button type="submit" style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.75rem; background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; border-radius: 0.5rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                    <span>Hapus</span>
                                 </button>
                             </form>
                         </div>
