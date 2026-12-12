@@ -6,14 +6,12 @@
     <title>TitipKirim - Titip Barang Lewat Perjalanan</title>
     <style>
         *{box-sizing:border-box;margin:0;padding:0}
-        html,body{width:100%;height:100%;overflow-x:hidden;background:#e5f1ff;font-family:'Segoe UI',system-ui,sans-serif}
+        html,body{width:100%;height:100vh;overflow:hidden;background:#e5f1ff;display:flex;align-items:center;justify-content:center}
         .canvas-stage{
             position:relative;
-            width:100%;
-            max-width:1920px;
-            aspect-ratio:16 / 9;
-            margin:0 auto;
-            background:#dbeafe url("{{ asset('images/hero-referensi.png') }}?v={{ time() }}") center top / 100% 100% no-repeat;
+            width:min(100vw, calc(100vh * 16 / 9));
+            height:min(100vh, calc(100vw * 9 / 16));
+            background:url("{{ asset('images/hero-referensi.png') }}") center / 100% 100% no-repeat;
         }
         .hotspot{position:absolute;display:block;border-radius:9999px;cursor:pointer;transition:background .15s}
         .hotspot:hover{background:rgba(255,255,255,.16)}
