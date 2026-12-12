@@ -182,4 +182,76 @@
         </table>
     </div>
 </div>
+
+@if(auth()->check())
+@php
+    $myTitipans = \Illuminate\Support\Facades\DB::table('titipans')
+        ->leftJoin('users as tv', 'titipans.traveler_id', '=', 'tv.id')
+        ->leftJoin('perjalanans as pj', 'titipans.perjalanan_id', '=', 'pj.id')
+        ->leftJoin('users as pj_tv', 'pj.user_id', '=', 'pj_tv.id')
+        ->where('titipans.pengirim_id', auth()->id())
+        ->select(
+            'titipans.*',
+            \Illuminate\Support\Facades\DB::raw('COALESCE(tv.name, pj_tv.name, "Menunggu Traveler") as nama_traveler'),
+            \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_asal, titipans.kota_asal, titipans.asal, "-") as rute_asal'),
+            \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_tujuan, titipans.kota_tujuan, titipans.tujuan, "-") as rute_tujuan')
+        )
+        ->orderByDesc('titipans.id')
+        ->get();
+@endphp
+
+@if($myTitipans->count() > 0)
+<div style="margin-top: 2rem; background: #ffffff; border-radius: 1rem; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden;">
+    <div style="padding: 1rem 1.5rem; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-weight: 800; font-size: 0.95rem; color: #0f172a;">
+            ?? Barang Titipan Saya di Rute Perjalanan ({{ $myTitipans->count() }} Paket)
+        </div>
+        <a href="{{ url('/riwayat-titipan') }}" style="font-size: 0.78rem; font-weight: 700; color: #2563eb; text-decoration: none;">Lihat Semua Riwayat ?</a>
+    </div>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+            <thead style="background: #f8fafc; color: #64748b; font-size: 0.72rem; text-transform: uppercase;">
+                <tr>
+                    <th style="padding: 0.75rem 1.25rem;">Barang & Berat</th>
+                    <th style="padding: 0.75rem 1rem;">Rute Tujuan</th>
+                    <th style="padding: 0.75rem 1rem;">Traveler / Kurir</th>
+                    <th style="padding: 0.75rem 1rem;">Penerima</th>
+                    <th style="padding: 0.75rem 1rem;">Status</th>
+                    <th style="padding: 0.75rem 1.25rem; text-align: right;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($myTitipans as $item)
+                <tr style="border-top: 1px solid #f1f5f9;">
+                    <td style="padding: 0.85rem 1.25rem;">
+                        <div style="font-weight: 700; color: #0f172a;">{{ $item->nama_barang ?? $item->barang ?? 'Paket' }}</div>
+                        <div style="font-size: 0.75rem; color: #64748b;">Berat: {{ $item->berat ?? $item->berat_kg ?? 1 }} kg</div>
+                    </td>
+                    <td style="padding: 0.85rem 1rem; font-weight: 600; color: #334155;">
+                        {{ $item->rute_asal }} ? {{ $item->rute_tujuan }}
+                    </td>
+                    <td style="padding: 0.85rem 1rem; color: #1e293b; font-weight: 600;">
+                        {{ $item->nama_traveler }}
+                    </td>
+                    <td style="padding: 0.85rem 1rem; color: #475569;">
+                        {{ $item->nama_penerima ?? '-' }}
+                    </td>
+                    <td style="padding: 0.85rem 1rem;">
+                        <span style="display: inline-block; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: #eff6ff; color: #1d4ed8;">
+                            {{ $item->status ?? 'Menunggu Traveler' }}
+                        </span>
+                    </td>
+                    <td style="padding: 0.85rem 1.25rem; text-align: right;">
+                        <a href="{{ url('/lacak-barang?id=' . $item->id) }}" style="display: inline-block; padding: 0.4rem 0.85rem; background: #2563eb; color: #fff; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; text-decoration: none;">
+                            Lacak Sampai Tujuan
+                        </a>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+</div>
+@endif
+@endif
 @endsection
