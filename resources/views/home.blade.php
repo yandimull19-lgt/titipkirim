@@ -65,7 +65,7 @@
         .hero-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .88rem;background:#dbeafe;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:9999px;font-size:.74rem;font-weight:700;margin-bottom:.7rem}
         .hero-h1{font-size:2.35rem;font-weight:900;line-height:1.06;color:#0b1936;letter-spacing:-.03em;margin-bottom:.75rem;text-shadow:0 2px 10px rgba(255,255,255,.8)}
         .hero-h1 .line-blue{color:#1d63ed;position:relative;display:inline-block}
-        .hero-h1 .line-blue::after{content:'';position:absolute;left:-2px;bottom:-4px;width:104%;height:5px;background:linear-gradient(90deg,#f59e0b 0%,#facc15 100%);border-radius:9999px;transform:rotate(-1.2deg)}
+        .hero-h1 .line-blue::after{content:'';position:absolute;left:-3px;bottom:-5px;width:106%;height:6px;background:linear-gradient(90deg,#f59e0b 0%,#facc15 100%);border-radius:9999px;transform:rotate(-1.8deg);box-shadow:0 2px 6px rgba(245,158,11,.35)}
         .hero-desc{font-size:.84rem;line-height:1.52;color:#1e293b;font-weight:500;margin-bottom:1.15rem;max-width:395px;text-shadow:0 1px 6px rgba(255,255,255,.85)}
         .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
         .cta-primary{display:inline-flex;align-items:center;gap:.45rem;padding:.68rem 1.2rem;border-radius:9999px;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#ffffff;font-size:.8rem;font-weight:700;text-decoration:none;box-shadow:0 8px 18px rgba(29,78,216,.32);transition:.2s}
@@ -83,7 +83,7 @@
         .side-card-head h2{font-size:.86rem;font-weight:800;line-height:1.15}
         .side-card-head p{font-size:.63rem;opacity:.92}
         .side-card-body{padding:.68rem .85rem;display:flex;flex-direction:column;gap:.48rem}
-        .benefit-row{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.72rem}
+        .benefit-row{display:flex;align-items:center;gap:.62rem;padding:.48rem .64rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:.75rem;box-shadow:0 2px 6px rgba(15,23,42,.03);transition:.18s}.benefit-row:hover{border-color:#bfdbfe;transform:translateX(2px)}
         .benefit-badge{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
         .benefit-row h3{font-size:.77rem;font-weight:800;color:#0f172a;line-height:1.15}
         .benefit-row p{font-size:.64rem;color:#475569;line-height:1.25}
@@ -334,6 +334,20 @@
             navLinks.forEach(l => l.classList.remove('active'));
             link.classList.add('active');
         });
+    });
+
+    const sections = ['beranda', 'fitur', 'tentang', 'panduan', 'kontak'];
+    window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 140;
+        for (let i = sections.length - 1; i >= 0; i--) {
+            const el = document.getElementById(sections[i]);
+            if (el && scrollPos >= el.offsetTop) {
+                navLinks.forEach(l => {
+                    l.classList.toggle('active', l.getAttribute('href') === '#' + sections[i]);
+                });
+                break;
+            }
+        }
     });
 </script>
 
