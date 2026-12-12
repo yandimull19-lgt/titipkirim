@@ -9,9 +9,9 @@
         *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
         body{font-family:'Plus Jakarta Sans',sans-serif;background:#ffffff;color:#0f172a;overflow-x:hidden}
 
-        /* Navbar */
+        /* ================= NAVBAR ATAS ================= */
         .topbar{background:#ffffff;border-bottom:1px solid #e5eefb;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.04)}
-        .topbar-inner{max-width:1440px;margin:0 auto;padding:.5rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .topbar-inner{max-width:1440px;margin:0 auto;padding:.52rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
         .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
         .brand-box{width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,#2563eb 0%,#1e40af 100%);display:flex;align-items:center;justify-content:center;color:#facc15;box-shadow:0 6px 14px rgba(37,99,235,.22)}
         .brand-name{font-size:1.42rem;font-weight:900;color:#091736;line-height:1.05;letter-spacing:-.03em}
@@ -26,122 +26,120 @@
         .btn-masuk{display:inline-flex;align-items:center;gap:.42rem;padding:.46rem 1.15rem;border-radius:9999px;background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;font-size:.83rem;font-weight:700;text-decoration:none}
         .btn-daftar{display:inline-flex;align-items:center;gap:.42rem;padding:.48rem 1.25rem;border-radius:9999px;background:linear-gradient(135deg,#1e40af 0%,#091736 100%);color:#ffffff;font-size:.83rem;font-weight:700;text-decoration:none;box-shadow:0 5px 14px rgba(9,23,54,.2)}
 
-        /* Hero Section */
-        .hero-wrap{
+        /* ================= BAGIAN 1: HERO TERANG ================= */
+        .hero-light{
             position:relative;
             background:linear-gradient(180deg,#5ba4f5 0%,#9ecbf9 35%,#d8ebff 72%,#eef6ff 100%);
-            min-height:465px;
+            min-height:485px;
             display:flex;
             align-items:center;
-            padding:1.15rem 1.75rem 2.1rem;
+            padding:1.25rem 1.75rem 2.6rem;
             overflow:hidden;
         }
-        .hero-bg-img{
+        .hero-light-bg{
             position:absolute;
             inset:0;
             width:100%;
             height:100%;
             object-fit:cover;
-            object-position:50% 42%;
+            object-position:43% 45%;
             pointer-events:none;
             z-index:1;
         }
-        .hero-left-fade{
+        .hero-light-fade{
             position:absolute;
             inset:0;
-            background:linear-gradient(90deg,rgba(241,247,255,.97) 0%,rgba(241,247,255,.86) 30%,rgba(241,247,255,.22) 48%,rgba(241,247,255,0) 65%);
+            background:linear-gradient(90deg,rgba(241,247,255,.98) 0%,rgba(241,247,255,.88) 28%,rgba(241,247,255,.15) 45%,rgba(241,247,255,0) 60%);
             pointer-events:none;
             z-index:2;
         }
-        .dots-grid{
+        .dots-tr{
             position:absolute;
-            top:16px;
-            right:20px;
+            top:18px;
+            right:22px;
             display:grid;
             grid-template-columns:repeat(3,6px);
             gap:6px;
-            opacity:.95;
-            pointer-events:none;
             z-index:4;
+            pointer-events:none;
         }
-        .dots-grid span{width:6px;height:6px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.15)}
+        .dots-tr span{width:6px;height:6px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.15)}
 
-        .hero-waves-svg{
+        .waves-bottom{
             position:absolute;
             left:0;
             right:0;
             bottom:0;
             width:100%;
-            height:104px;
+            height:115px;
             pointer-events:none;
             z-index:4;
         }
 
-        .hero-inner{
+        .hero-light-inner{
             max-width:1440px;
             width:100%;
             margin:0 auto;
             display:grid;
-            grid-template-columns:420px 1fr 296px;
+            grid-template-columns:400px 1fr 292px;
             align-items:center;
             gap:1rem;
             position:relative;
             z-index:5;
         }
-
-        .hero-badge{
+        .badge-pill{
             display:inline-flex;
             align-items:center;
             gap:.45rem;
-            padding:.36rem .92rem;
+            padding:.38rem .95rem;
             background:#e2efff;
             color:#1e3a8a;
             border:1px solid #bfd7fe;
             border-radius:9999px;
             font-size:.75rem;
             font-weight:700;
-            margin-bottom:.6rem;
+            margin-bottom:.65rem;
             box-shadow:0 2px 8px rgba(37,99,235,.08);
         }
-        .hero-h1{
+        .hero-title{
             font-size:3rem;
             font-weight:900;
             line-height:.98;
             color:#081636;
             letter-spacing:-.04em;
-            margin-bottom:.75rem;
+            margin-bottom:.85rem;
         }
-        .hero-h1 .line-blue{
+        .hero-title .accent{
             color:#1d63ed;
             position:relative;
             display:inline-block;
             font-style:italic;
         }
-        .hero-h1 .line-blue::after{
+        .hero-title .accent::after{
             content:'';
             position:absolute;
             left:-4px;
-            bottom:-9px;
+            bottom:-10px;
             width:106%;
             height:10px;
             border-bottom:4.5px solid #f59e0b;
             border-radius:0 0 65% 35%;
             transform:rotate(-2deg);
         }
-        .hero-desc{
+        .hero-text{
             font-size:.84rem;
-            line-height:1.48;
+            line-height:1.5;
             color:#1e293b;
             font-weight:500;
-            margin-bottom:1.1rem;
-            max-width:400px;
+            margin-bottom:1.15rem;
+            max-width:390px;
         }
-        .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
-        .cta-primary{
+        .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+        .btn-blue{
             display:inline-flex;
             align-items:center;
             gap:.48rem;
-            padding:.72rem 1.3rem;
+            padding:.74rem 1.32rem;
             border-radius:9999px;
             background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
             color:#ffffff;
@@ -150,11 +148,11 @@
             text-decoration:none;
             box-shadow:0 10px 20px rgba(29,78,216,.32);
         }
-        .cta-secondary{
+        .btn-white{
             display:inline-flex;
             align-items:center;
             gap:.48rem;
-            padding:.72rem 1.15rem;
+            padding:.74rem 1.18rem;
             border-radius:9999px;
             background:#ffffff;
             color:#0f172a;
@@ -165,19 +163,18 @@
             box-shadow:0 5px 14px rgba(15,23,42,.08);
         }
 
-        .center-spacer{min-height:350px}
+        .center-gap{min-height:360px}
 
-        /* Right Feature Card */
-        .side-card{
-            background:rgba(255,255,255,.94);
+        /* Card Kanan Atas */
+        .why-card{
+            background:rgba(255,255,255,.95);
             backdrop-filter:blur(12px);
-            border:1.5px solid rgba(255,255,255,.95);
+            border:1.5px solid #ffffff;
             border-radius:1.25rem;
             overflow:hidden;
             box-shadow:0 18px 38px rgba(15,23,42,.2);
-            width:100%;
         }
-        .side-card-head{
+        .why-head{
             background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
             color:#ffffff;
             padding:.8rem 1rem;
@@ -187,7 +184,7 @@
             border-bottom-left-radius:1.15rem;
             border-bottom-right-radius:1.15rem;
         }
-        .side-card-head-ico{
+        .why-head-ico{
             width:30px;
             height:30px;
             border-radius:50%;
@@ -197,46 +194,47 @@
             justify-content:center;
             flex-shrink:0;
         }
-        .side-card-head h2{font-size:.9rem;font-weight:800;line-height:1.15}
-        .side-card-head p{font-size:.64rem;opacity:.92;margin-top:.08rem}
-        .side-card-body{padding:.68rem .8rem;display:flex;flex-direction:column;gap:.46rem}
-        .benefit-row{
+        .why-head h2{font-size:.88rem;font-weight:800;line-height:1.15}
+        .why-head p{font-size:.63rem;opacity:.92;margin-top:.08rem}
+        .why-body{padding:.68rem .78rem;display:flex;flex-direction:column;gap:.45rem}
+        .why-item{
             display:flex;
             align-items:center;
-            gap:.65rem;
-            padding:.46rem .65rem;
+            gap:.62rem;
+            padding:.46rem .62rem;
             background:#ffffff;
             border:1px solid #e2e8f0;
             border-radius:.8rem;
             box-shadow:0 2px 7px rgba(15,23,42,.04);
         }
-        .benefit-badge{
-            width:32px;
-            height:32px;
+        .why-ico{
+            width:31px;
+            height:31px;
             border-radius:50%;
             display:flex;
             align-items:center;
             justify-content:center;
             flex-shrink:0;
         }
-        .benefit-row h3{font-size:.79rem;font-weight:800;color:#0f172a;line-height:1.15}
-        .benefit-row p{font-size:.64rem;color:#475569;line-height:1.2;margin-top:.06rem}
+        .why-item h3{font-size:.78rem;font-weight:800;color:#0f172a;line-height:1.15}
+        .why-item p{font-size:.63rem;color:#475569;line-height:1.2;margin-top:.06rem}
 
-        /* Bottom Feature Strip */
-        .bottom-strip{
+        /* ================= STRIP FITUR TENGAH ================= */
+        .strip-bar{
             background:linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%);
-            padding:.78rem 1.75rem;
+            padding:.82rem 1.75rem;
             position:relative;
             z-index:6;
+            border-bottom:4px solid #ffffff;
         }
-        .bottom-inner{
+        .strip-inner{
             max-width:1440px;
             margin:0 auto;
             display:grid;
             grid-template-columns:repeat(4,1fr);
             gap:.5rem;
         }
-        .strip-item{
+        .strip-col{
             display:flex;
             align-items:center;
             justify-content:center;
@@ -244,8 +242,8 @@
             padding:.15rem .7rem;
             border-right:1px solid #dbe4f0;
         }
-        .strip-item:last-child{border-right:none}
-        .strip-ico{
+        .strip-col:last-child{border-right:none}
+        .strip-badge{
             width:36px;
             height:36px;
             border-radius:10px;
@@ -256,23 +254,347 @@
             justify-content:center;
             flex-shrink:0;
         }
-        .strip-item h4{font-size:.82rem;font-weight:800;color:#0f172a}
-        .strip-item p{font-size:.68rem;color:#475569;margin-top:1px}
+        .strip-col h4{font-size:.82rem;font-weight:800;color:#0f172a}
+        .strip-col p{font-size:.68rem;color:#475569;margin-top:1px}
+
+        /* ================= BAGIAN 2: HERO GELAP BAWAH ================= */
+        .hero-dark{
+            position:relative;
+            background:linear-gradient(105deg,#061333 0%,#0b2154 26%,#164499 54%,#5198e6 80%,#9ac6f5 100%);
+            color:#ffffff;
+            padding:1.4rem 1.75rem 2.4rem;
+            overflow:hidden;
+        }
+        /* Siluet skyline & monumen latar belakang */
+        .dark-skyline{
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            pointer-events:none;
+            z-index:1;
+        }
+        .dots-bl{
+            position:absolute;
+            left:20px;
+            bottom:18px;
+            display:grid;
+            grid-template-columns:repeat(4,5px);
+            gap:6px;
+            opacity:.85;
+            z-index:4;
+            pointer-events:none;
+        }
+        .dots-bl span{width:5px;height:5px;border-radius:50%;background:#ffffff}
+        .corner-orange{
+            position:absolute;
+            right:-34px;
+            bottom:-38px;
+            width:145px;
+            height:145px;
+            border-radius:50%;
+            background:linear-gradient(135deg,#f59e0b 0%,#ea580c 100%);
+            z-index:3;
+            pointer-events:none;
+        }
+        .hero-dark-inner{
+            max-width:1440px;
+            margin:0 auto;
+            position:relative;
+            z-index:5;
+        }
+        .dark-nav{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:1rem;
+            margin-bottom:1.65rem;
+            flex-wrap:wrap;
+        }
+        .dark-brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:#ffffff}
+        .dark-brand-title{font-size:1.38rem;font-weight:900;line-height:1.05;letter-spacing:-.02em}
+        .dark-brand-sub{font-size:.66rem;color:#cbd5e1;font-weight:600}
+        .dark-menu{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+        .dark-link{
+            display:inline-flex;
+            align-items:center;
+            gap:.38rem;
+            padding:.42rem .95rem;
+            border-radius:9999px;
+            font-size:.8rem;
+            font-weight:700;
+            color:#e2e8f0;
+            text-decoration:none;
+        }
+        .dark-link.active{background:#2563eb;color:#ffffff;box-shadow:0 4px 12px rgba(37,99,235,.4)}
+        .dark-auth{display:flex;align-items:center;gap:.55rem}
+        .dark-login{
+            display:inline-flex;
+            align-items:center;
+            gap:.38rem;
+            padding:.44rem 1.05rem;
+            border-radius:9999px;
+            background:rgba(255,255,255,.12);
+            border:1px solid rgba(255,255,255,.32);
+            color:#ffffff;
+            font-size:.8rem;
+            font-weight:700;
+            text-decoration:none;
+        }
+        .dark-reg{
+            display:inline-flex;
+            align-items:center;
+            gap:.38rem;
+            padding:.46rem 1.2rem;
+            border-radius:9999px;
+            background:linear-gradient(135deg,#f59e0b 0%,#ea580c 100%);
+            color:#ffffff;
+            font-size:.8rem;
+            font-weight:800;
+            text-decoration:none;
+            box-shadow:0 5px 14px rgba(234,88,12,.35);
+        }
+
+        .dark-grid{
+            display:grid;
+            grid-template-columns:410px 1fr 315px;
+            align-items:center;
+            gap:1.25rem;
+        }
+        .dark-badge{
+            display:inline-flex;
+            align-items:center;
+            gap:.42rem;
+            padding:.36rem .9rem;
+            border-radius:9999px;
+            background:rgba(16,185,129,.16);
+            border:1px solid rgba(52,211,153,.45);
+            color:#d1fae5;
+            font-size:.73rem;
+            font-weight:700;
+            margin-bottom:.75rem;
+        }
+        .dark-title{
+            font-size:2.95rem;
+            font-weight:900;
+            line-height:1.01;
+            letter-spacing:-.035em;
+            margin-bottom:.85rem;
+        }
+        .dark-title .gold{color:#facc15}
+        .dark-desc{
+            font-size:.84rem;
+            line-height:1.52;
+            color:#dbeafe;
+            margin-bottom:1.2rem;
+            max-width:385px;
+        }
+        .dark-cta{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+        .btn-gold{
+            display:inline-flex;
+            align-items:center;
+            gap:.45rem;
+            padding:.72rem 1.3rem;
+            border-radius:9999px;
+            background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);
+            color:#ffffff;
+            font-size:.83rem;
+            font-weight:800;
+            text-decoration:none;
+            box-shadow:0 8px 20px rgba(217,119,6,.38);
+        }
+        .btn-glass{
+            display:inline-flex;
+            align-items:center;
+            gap:.45rem;
+            padding:.7rem 1.2rem;
+            border-radius:9999px;
+            background:rgba(15,23,42,.38);
+            border:1px solid rgba(255,255,255,.38);
+            color:#ffffff;
+            font-size:.83rem;
+            font-weight:700;
+            text-decoration:none;
+        }
+
+        /* Panggung Tengah: Koper + Kardus TitipKirim + HP */
+        .stage-center{
+            position:relative;
+            min-height:320px;
+            display:flex;
+            align-items:flex-end;
+            justify-content:center;
+        }
+        .stage-podium{
+            width:410px;
+            max-width:100%;
+            height:46px;
+            border-radius:999px;
+            background:linear-gradient(90deg,#0f172a 0%,#334155 50%,#0f172a 100%);
+            border-top:2px solid #93c5fd;
+            box-shadow:0 18px 34px rgba(2,6,23,.65);
+            position:relative;
+            z-index:1;
+        }
+        .stage-props{
+            position:absolute;
+            bottom:18px;
+            display:flex;
+            align-items:flex-end;
+            justify-content:center;
+            z-index:2;
+        }
+        .prop-suitcase{
+            width:102px;
+            height:185px;
+            border-radius:18px 18px 10px 10px;
+            background:linear-gradient(135deg,#475569 0%,#1e293b 60%,#0f172a 100%);
+            border:2px solid #94a3b8;
+            box-shadow:0 14px 28px rgba(2,6,23,.55);
+            position:relative;
+        }
+        .prop-suitcase::before{
+            content:'';
+            position:absolute;
+            top:-32px;
+            left:50%;
+            transform:translateX(-50%);
+            width:38px;
+            height:32px;
+            border:3.5px solid #cbd5e1;
+            border-bottom:none;
+            border-radius:7px 7px 0 0;
+        }
+        .prop-suitcase::after{
+            content:'';
+            position:absolute;
+            inset:16px 22px;
+            border-left:2px solid rgba(255,255,255,.15);
+            border-right:2px solid rgba(255,255,255,.15);
+        }
+        .prop-box{
+            width:162px;
+            height:138px;
+            border-radius:10px;
+            background:linear-gradient(180deg,#eab308 0%,#ca8a04 100%);
+            color:#091736;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            gap:.3rem;
+            font-weight:900;
+            font-size:1.18rem;
+            box-shadow:0 16px 30px rgba(2,6,23,.55);
+            border:1.5px solid #fef08a;
+            margin-left:-16px;
+            position:relative;
+            z-index:2;
+        }
+        .prop-pin{
+            position:absolute;
+            top:-28px;
+            left:12px;
+            width:26px;
+            height:26px;
+            border-radius:50% 50% 50% 0;
+            transform:rotate(-45deg);
+            background:#ef4444;
+            border:2px solid #ffffff;
+            box-shadow:0 4px 10px rgba(0,0,0,.3);
+        }
+        .prop-phone{
+            width:82px;
+            height:158px;
+            border-radius:16px;
+            background:#091736;
+            border:3px solid #e2e8f0;
+            padding:6px;
+            box-shadow:0 16px 30px rgba(2,6,23,.6);
+            margin-left:-12px;
+            position:relative;
+            z-index:3;
+        }
+        .prop-phone-screen{
+            width:100%;
+            height:100%;
+            border-radius:10px;
+            background:linear-gradient(180deg,#ffffff 0%,#e0edff 100%);
+            color:#091736;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            gap:.25rem;
+            font-size:.72rem;
+            font-weight:900;
+        }
+
+        /* Kartu Keunggulan Kami (Kanan Bawah) */
+        .keunggulan-card{
+            background:rgba(255,255,255,.95);
+            color:#0f172a;
+            border-radius:1.4rem;
+            padding:1rem;
+            box-shadow:0 20px 40px rgba(2,6,23,.35);
+        }
+        .keunggulan-badge{
+            display:inline-flex;
+            align-items:center;
+            gap:.45rem;
+            background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
+            color:#ffffff;
+            padding:.44rem .95rem;
+            border-radius:.85rem;
+            font-size:.82rem;
+            font-weight:800;
+            margin-bottom:.85rem;
+            box-shadow:0 6px 14px rgba(37,99,235,.28);
+        }
+        .keunggulan-grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:.65rem;
+        }
+        .keunggulan-box{
+            background:#f8fafc;
+            border:1px solid #e2e8f0;
+            border-radius:1rem;
+            padding:.78rem .55rem;
+            text-align:center;
+        }
+        .keunggulan-circle{
+            width:38px;
+            height:38px;
+            margin:0 auto .42rem;
+            border-radius:11px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .keunggulan-box h4{
+            font-size:.76rem;
+            font-weight:800;
+            color:#0f172a;
+            line-height:1.22;
+        }
 
         @media(max-width:1120px){
-            .hero-inner{grid-template-columns:1fr}
-            .center-spacer{min-height:220px}
-            .bottom-inner{grid-template-columns:repeat(2,1fr)}
-            .strip-item{border-right:none;justify-content:flex-start}
+            .hero-light-inner,.dark-grid{grid-template-columns:1fr}
+            .center-gap{min-height:220px}
+            .strip-inner{grid-template-columns:repeat(2,1fr)}
+            .strip-col{border-right:none;justify-content:flex-start}
         }
         @media(max-width:768px){
-            .nav-menu{display:none}
-            .hero-h1{font-size:2.2rem}
-            .bottom-inner{grid-template-columns:1fr}
+            .nav-menu,.dark-menu{display:none}
+            .hero-title,.dark-title{font-size:2.2rem}
+            .strip-inner{grid-template-columns:1fr}
         }
     </style>
 </head>
 <body id="beranda">
+
+<!-- NAVBAR UTAMA -->
 <header class="topbar">
     <div class="topbar-inner">
         <a href="{{ url('/') }}" class="brand">
@@ -325,43 +647,44 @@
     </div>
 </header>
 
-<section class="hero-wrap">
-    <img src="{{ asset('images/hero-traveler.jpg') }}" alt="Ilustrasi Traveler TitipKirim" class="hero-bg-img">
-    <div class="hero-left-fade"></div>
-    <div class="dots-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<!-- BAGIAN ATAS: HERO TERANG + KARAKTER TRAVELER -->
+<section class="hero-light">
+    <img src="{{ asset('images/hero-traveler.jpg') }}" alt="Traveler TitipKirim" class="hero-light-bg">
+    <div class="hero-light-fade"></div>
+    <div class="dots-tr"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
-    <svg class="hero-waves-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path d="M0,76 C220,120 430,108 710,84 C980,60 1220,76 1440,60 L1440,120 L0,120 Z" fill="#ffffff" fill-opacity="0.96"/>
-        <path d="M0,84 C200,120 390,104 580,86 L580,120 L0,120 Z" fill="#2563eb"/>
-        <path d="M960,120 C1140,86 1300,72 1440,64 L1440,120 Z" fill="#f59e0b"/>
-        <path d="M1110,120 C1240,100 1350,92 1440,88 L1440,120 Z" fill="#1e40af"/>
+    <svg class="waves-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,66 C230,118 450,104 720,76 C990,48 1220,66 1440,52 L1440,120 L0,120 Z" fill="#ffffff" fill-opacity="0.98"/>
+        <path d="M0,74 C210,120 400,102 600,82 L600,120 L0,120 Z" fill="#2563eb"/>
+        <path d="M920,120 C1120,82 1290,68 1440,58 L1440,120 Z" fill="#f59e0b"/>
+        <path d="M1080,120 C1220,96 1340,86 1440,82 L1440,120 Z" fill="#1e40af"/>
     </svg>
 
-    <div class="hero-inner">
+    <div class="hero-light-inner">
         <div>
-            <div class="hero-badge">
+            <div class="badge-pill">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 Solusi Praktis Kirim Barang
             </div>
-            <h1 class="hero-h1">TitipKirim<br>Titip Barang Lewat<br><span class="line-blue">Perjalanan</span></h1>
-            <p class="hero-desc">TitipKirim menghubungkan pengirim barang dengan traveler yang memiliki rute perjalanan searah. Hemat biaya, aman, dan sampai tujuan dengan lebih mudah.</p>
-            <div class="hero-cta">
-                <a href="{{ Auth::check() ? url('/perjalanan') : route('register') }}" class="cta-primary">
+            <h1 class="hero-title">TitipKirim<br>Titip Barang Lewat<br><span class="accent">Perjalanan</span></h1>
+            <p class="hero-text">TitipKirim menghubungkan pengirim barang dengan traveler yang memiliki rute perjalanan searah. Hemat biaya, aman, dan sampai tujuan dengan lebih mudah.</p>
+            <div class="cta-row">
+                <a href="{{ Auth::check() ? url('/perjalanan') : route('register') }}" class="btn-blue">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                     Mulai Kirim Sekarang &rarr;
                 </a>
-                <a href="#panduan" class="cta-secondary">
+                <a href="#panduan" class="btn-white">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                     Lihat Cara Kerja
                 </a>
             </div>
         </div>
 
-        <div class="center-spacer"></div>
+        <div class="center-gap"></div>
 
-        <aside class="side-card">
-            <div class="side-card-head">
-                <div class="side-card-head-ico">
+        <aside class="why-card">
+            <div class="why-head">
+                <div class="why-head-ico">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 </div>
                 <div>
@@ -369,75 +692,190 @@
                     <p>Keuntungan untuk pengirim maupun traveler</p>
                 </div>
             </div>
-            <div class="side-card-body">
-                <div class="benefit-row">
-                    <div class="benefit-badge" style="background:#fef3c7;color:#f59e0b;">
+            <div class="why-body">
+                <div class="why-item">
+                    <div class="why-ico" style="background:#fef3c7;color:#f59e0b;">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     </div>
-                    <div>
-                        <h3>Rute Fleksibel</h3>
-                        <p>Jadwal keberangkatan setiap hari.</p>
-                    </div>
+                    <div><h3>Rute Fleksibel</h3><p>Jadwal keberangkatan setiap hari.</p></div>
                 </div>
-                <div class="benefit-row">
-                    <div class="benefit-badge" style="background:#dcfce7;color:#16a34a;">
+                <div class="why-item">
+                    <div class="why-ico" style="background:#dcfce7;color:#16a34a;">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                     </div>
-                    <div>
-                        <h3>Tarif Terjangkau</h3>
-                        <p>Biaya dihitung jelas per kilogram.</p>
-                    </div>
+                    <div><h3>Tarif Terjangkau</h3><p>Biaya dihitung jelas per kilogram.</p></div>
                 </div>
-                <div class="benefit-row">
-                    <div class="benefit-badge" style="background:#ffedd5;color:#ea580c;">
+                <div class="why-item">
+                    <div class="why-ico" style="background:#ffedd5;color:#ea580c;">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg>
                     </div>
-                    <div>
-                        <h3>Aman &amp; Terpercaya</h3>
-                        <p>Barang lebih aman sampai tujuan.</p>
-                    </div>
+                    <div><h3>Aman &amp; Terpercaya</h3><p>Barang lebih aman sampai tujuan.</p></div>
                 </div>
-                <div class="benefit-row">
-                    <div class="benefit-badge" style="background:#dbeafe;color:#2563eb;">
+                <div class="why-item">
+                    <div class="why-ico" style="background:#dbeafe;color:#2563eb;">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     </div>
-                    <div>
-                        <h3>Proses Cepat</h3>
-                        <p>Pengiriman lebih mudah dan efisien.</p>
-                    </div>
+                    <div><h3>Proses Cepat</h3><p>Pengiriman lebih mudah dan efisien.</p></div>
                 </div>
             </div>
         </aside>
     </div>
 </section>
 
-<section id="fitur" class="bottom-strip">
-    <div class="bottom-inner">
-        <div class="strip-item">
-            <div class="strip-ico">
+<!-- STRIP 4 FITUR UTAMA -->
+<section id="fitur" class="strip-bar">
+    <div class="strip-inner">
+        <div class="strip-col">
+            <div class="strip-badge">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             </div>
             <div><h4>Hemat Biaya</h4><p>Lebih terjangkau</p></div>
         </div>
-        <div class="strip-item">
-            <div class="strip-ico" style="background:#dcfce7;color:#16a34a;">
+        <div class="strip-col">
+            <div class="strip-badge" style="background:#dcfce7;color:#16a34a;">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <div><h4>Aman &amp; Terpercaya</h4><p>Barang sampai aman</p></div>
         </div>
-        <div class="strip-item">
-            <div class="strip-ico">
+        <div class="strip-col">
+            <div class="strip-badge">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
             </div>
             <div><h4>Layanan Support</h4><p>Siap membantu Anda</p></div>
         </div>
-        <div class="strip-item">
-            <div class="strip-ico" style="background:#fef3c7;color:#d97706;">
+        <div class="strip-col">
+            <div class="strip-badge" style="background:#fef3c7;color:#d97706;">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
             </div>
             <div><h4>Harga Bersahabat</h4><p>Untuk semua kalangan</p></div>
         </div>
     </div>
 </section>
+
+<!-- BAGIAN BAWAH: HERO GELAP + KOPER, KARDUS, HP & KEUNGGULAN KAMI -->
+<section id="tentang" class="hero-dark">
+    <svg class="dark-skyline" viewBox="0 0 1440 460" preserveAspectRatio="none">
+        <!-- Latar kota & monumen halus -->
+        <g fill="#ffffff" fill-opacity="0.06">
+            <rect x="440" y="170" width="38" height="230"/>
+            <rect x="490" y="130" width="46" height="270"/>
+            <rect x="550" y="190" width="34" height="210"/>
+            <rect x="920" y="160" width="42" height="240"/>
+            <rect x="975" y="135" width="36" height="265"/>
+            <!-- Siluet Tugu/Monumen -->
+            <rect x="1055" y="155" width="14" height="225"/>
+            <polygon points="1048,155 1076,155 1062,125"/>
+            <rect x="1038" y="365" width="48" height="35"/>
+        </g>
+        <!-- Garis rute pesawat putus-putus -->
+        <path d="M770,225 Q865,195 945,145" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.75"/>
+    </svg>
+
+    <div class="dots-bl">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="corner-orange"></div>
+
+    <div class="hero-dark-inner">
+        <div class="dark-nav">
+            <a href="{{ url('/') }}" class="dark-brand">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <div>
+                    <div class="dark-brand-title">TitipKirim</div>
+                    <div class="dark-brand-sub">Titip Barang Lewat Perjalanan</div>
+                </div>
+            </a>
+            <div class="dark-menu">
+                <a href="#beranda" class="dark-link active">Beranda</a>
+                <a href="#tentang" class="dark-link">Tentang</a>
+                <a href="#fitur" class="dark-link">Fitur</a>
+                <a href="#panduan" class="dark-link">Panduan</a>
+                <a href="#kontak" class="dark-link">Kontak</a>
+            </div>
+            <div class="dark-auth">
+                @auth
+                    <a href="{{ url('/dashboard') }}" class="dark-reg">Dashboard &rarr;</a>
+                @else
+                    <a href="{{ route('login') }}" class="dark-login">Masuk</a>
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="dark-reg">Daftar Sekarang &rarr;</a>
+                    @endif
+                @endauth
+            </div>
+        </div>
+
+        <div class="dark-grid">
+            <div>
+                <div class="dark-badge">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                    Lebih Mudah &bull; Lebih Hemat &bull; Lebih Aman
+                </div>
+                <h2 class="dark-title">Titip<span class="gold">Kirim</span><br>Titip Barang Lewat<br>Perjalanan</h2>
+                <p class="dark-desc">Solusi cerdas untuk mengirim barang melalui traveler dengan rute searah. Hemat biaya, aman, dan sampai tujuan tepat waktu.</p>
+                <div class="dark-cta">
+                    <a href="{{ Auth::check() ? url('/perjalanan') : route('register') }}" class="btn-gold">Mulai Kirim Sekarang &rarr;</a>
+                    <a href="#panduan" class="btn-glass">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Tonton Video
+                    </a>
+                </div>
+            </div>
+
+            <div class="stage-center">
+                <div class="stage-props">
+                    <div class="prop-suitcase"></div>
+                    <div class="prop-box">
+                        <div class="prop-pin"></div>
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#091736" stroke-width="2.4"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        <span>TitipKirim</span>
+                    </div>
+                    <div class="prop-phone">
+                        <div class="prop-phone-screen">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.4"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                            <span>TitipKirim</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage-podium"></div>
+            </div>
+
+            <aside class="keunggulan-card">
+                <div class="keunggulan-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    Keunggulan Kami
+                </div>
+                <div class="keunggulan-grid">
+                    <div class="keunggulan-box">
+                        <div class="keunggulan-circle" style="background:#dbeafe;color:#2563eb;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+                        </div>
+                        <h4>Pengiriman<br>Lebih Cepat</h4>
+                    </div>
+                    <div class="keunggulan-box">
+                        <div class="keunggulan-circle" style="background:#fef3c7;color:#d97706;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+                        </div>
+                        <h4>Biaya<br>Terjangkau</h4>
+                    </div>
+                    <div class="keunggulan-box">
+                        <div class="keunggulan-circle" style="background:#dcfce7;color:#16a34a;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </div>
+                        <h4>Aman &amp;<br>Terpercaya</h4>
+                    </div>
+                    <div class="keunggulan-box">
+                        <div class="keunggulan-circle" style="background:#dbeafe;color:#1d4ed8;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        </div>
+                        <h4>Dukungan<br>24/7</h4>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
 </body>
 </html>
