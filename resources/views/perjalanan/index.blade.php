@@ -158,6 +158,11 @@
                                     <span>Titip Barang</span>
                                     <span>→</span>
                                 </a>
+                                    <form action="{{ route('perjalanan.destroy.custom', $item->id) }}" method="POST" style="display: inline-block; margin-left: 0.35rem;" onsubmit="return confirm('Yakin ingin menghapus data rute ini?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" style="display: inline-flex; align-items: center; padding: 0.45rem 0.7rem; background: #dc2626; color: #ffffff; border: none; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; cursor: pointer;">&#128465; Hapus</button>
+                                    </form>
                             @else
                                 <span class="text-slate-400">-</span>
                             @endif
