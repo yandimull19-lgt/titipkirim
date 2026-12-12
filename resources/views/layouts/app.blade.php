@@ -113,7 +113,7 @@
                         <span>Update Pengiriman</span>
                     </a>
                     <div class="my-3 border-t border-white/10"></div>
-                    <p class="px-4 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-300/60">Akun Traveler (1–6)</p>
+                    <p class="px-4 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-300/60">Akun Traveler (1-6)</p>
                     <div class="space-y-1 px-1">
                         @foreach(\App\Models\User::where('role', 'traveler')->orderBy('id')->get() as $tv)
                             <a href="{{ route('traveler.switch', $tv->id) }}"
