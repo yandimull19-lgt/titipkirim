@@ -193,8 +193,8 @@
         ->select(
             'titipans.*',
             \Illuminate\Support\Facades\DB::raw('COALESCE(tv.name, pj_tv.name, "Menunggu Traveler") as nama_traveler'),
-            \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_asal, titipans.kota_asal, titipans.asal, "-") as rute_asal'),
-            \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_tujuan, titipans.kota_tujuan, titipans.tujuan, "-") as rute_tujuan')
+            \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_asal, "-") as rute_asal'),
+            \Illuminate\Support\Facades\DB::raw('COALESCE(pj.kota_tujuan, "-") as rute_tujuan')
         )
         ->orderByDesc('titipans.id')
         ->get();
