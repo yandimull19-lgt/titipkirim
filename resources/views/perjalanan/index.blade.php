@@ -345,7 +345,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" style="display: inline-flex; align-items: center; padding: 0.35rem 0.65rem; background: #dc2626; color: #ffffff; border: none; border-radius: 0.375rem; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
-                                        ?&#128465;&#65039; Hapus
+                                        &#128465; Hapus
                                     </button>
                                 </form>
                             @elseif($isSelesai)
