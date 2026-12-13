@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -7,118 +7,82 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0e69e6;
+            background-image: url('{{ asset('images/login-bg.png') }}?v=20261214062858');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+        }
+        @media (max-width: 767px) {
+            body {
+                background-size: cover;
+            }
+        }
     </style>
 </head>
-<body class="min-h-screen bg-[#F3F6FB] text-slate-800 flex items-center justify-center p-4 sm:p-6">
+<body class="min-h-screen relative text-slate-800 flex items-center justify-center md:justify-end md:items-center px-3 py-3 md:pr-20 lg:pr-28 overflow-x-hidden">
 
-    <div class="w-full max-w-md">
-        <!-- Tombol Kembali ke Beranda -->
-        <div class="mb-4 text-center">
+    <div class="fixed inset-0 bg-slate-950/10 pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-[268px]">
+        <div class="mb-1.5 text-center md:text-left">
             <a href="{{ url('/') }}"
-               class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0F388A] transition">
-                <span>←</span>
-                <span>Kembali ke Beranda</span>
+               class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-900/75 hover:bg-slate-900/90 text-white text-[9.5px] font-semibold backdrop-blur-sm transition">
+                <span>&larr; Kembali ke Beranda</span>
             </a>
         </div>
 
-        <!-- Kartu Login -->
-        <div class="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/80 shadow-xl shadow-blue-950/5">
-            <!-- Logo & Judul -->
-            <div class="text-center mb-7">
-                <a href="{{ url('/') }}" class="inline-flex items-center justify-center gap-2.5 mb-3">
-                    <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-900 font-extrabold text-base flex items-center justify-center shadow-sm">
-                        📦
-                    </div>
-                    <span class="font-extrabold text-xl tracking-tight text-[#0F2C67]">
-                        TITIPKIRIM
-                    </span>
-                </a>
-                <h1 class="text-lg font-extrabold text-slate-800">Selamat Datang Kembali</h1>
-                <p class="text-xs text-slate-500 mt-1">Masuk ke akun Anda untuk mengelola penitipan barang</p>
+        <div class="bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-white/85 px-3.5 py-3">
+            <div class="text-center mb-2.5">
+                <div class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-extrabold text-[10px] shadow-sm mb-1">
+                    TK
+                </div>
+                <div class="text-[8.5px] font-extrabold tracking-wider text-[#0F388A] leading-tight">TITIPKIRIM</div>
+                <h1 class="text-xs font-extrabold text-slate-900 leading-tight mt-0.5">Selamat Datang Kembali</h1>
+                <p class="text-[9px] text-slate-500 leading-snug mt-0.5">Masuk ke akun Anda untuk mengelola penitipan barang</p>
             </div>
 
-            <!-- Status Session (misal setelah reset password) -->
-            @if (session('status'))
-                <div class="mb-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium">
-                    {{ session('status') }}
-                </div>
-            @endif
-
-            <!-- Pesan Error Validasi -->
             @if ($errors->any())
-                <div class="mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
-                    <ul class="list-disc list-inside space-y-0.5">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
+                <div class="mb-2 rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1 text-[9px] text-rose-700 leading-snug">
+                    {{ $errors->first() }}
                 </div>
             @endif
 
-            <!-- Form Login -->
-            <form method="POST" action="{{ route('login') }}" class="space-y-4">
+            <form method="POST" action="{{ route('login') }}" class="space-y-2">
                 @csrf
 
-                <!-- Email -->
                 <div>
-                    <label for="email" class="block text-xs font-bold text-slate-700 mb-1.5">
-                        Email
-                    </label>
-                    <input id="email" type="email" name="email"
-                           value="{{ old('email') }}" required autofocus autocomplete="username"
-                           placeholder="nama@email.com"
-                           class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+                    <label for="email" class="block text-[9.5px] font-bold text-slate-700 mb-0.5">Email</label>
+                    <input id="email" type="email" name="email" value="{{ old('email', 'mullyandi123@gmail.com') }}" required autofocus
+                           class="w-full px-2.5 py-1 rounded-lg border border-slate-300 focus:border-[#0F388A] focus:ring-2 focus:ring-blue-500/20 outline-none text-[10px] text-slate-800 bg-white transition">
                 </div>
 
-                <!-- Kata Sandi -->
                 <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label for="password" class="block text-xs font-bold text-slate-700">
-                            Kata Sandi
-                        </label>
-                        @if (Route::has('password.request'))
-                            <a href="{{ route('password.request') }}"
-                               class="text-[11px] font-semibold text-blue-600 hover:text-[#0F388A] transition">
-                                Lupa kata sandi?
-                            </a>
-                        @endif
-                    </div>
-                    <input id="password" type="password" name="password"
-                           required autocomplete="current-password"
-                           placeholder="••••••••"
-                           class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+                    <label for="password" class="block text-[9.5px] font-bold text-slate-700 mb-0.5">Kata Sandi</label>
+                    <input id="password" type="password" name="password" required
+                           class="w-full px-2.5 py-1 rounded-lg border border-slate-300 focus:border-[#0F388A] focus:ring-2 focus:ring-blue-500/20 outline-none text-[10px] text-slate-800 bg-white transition">
                 </div>
 
-                <!-- Ingat Saya -->
-                <div class="flex items-center justify-between pt-1">
-                    <label for="remember_me" class="inline-flex items-center gap-2 cursor-pointer select-none">
-                        <input id="remember_me" type="checkbox" name="remember"
-                               class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500/30">
-                        <span class="text-xs font-medium text-slate-600">Ingat saya</span>
+                <div class="flex items-center justify-between text-[9.5px] pt-0.5 pb-0.5">
+                    <label class="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer select-none">
+                        <input type="checkbox" name="remember" class="rounded border-slate-300 text-[#0F388A] focus:ring-0 w-3 h-3">
+                        <span>Ingat saya</span>
                     </label>
                 </div>
 
-                <!-- Tombol Masuk -->
-                <div class="pt-2">
-                    <button type="submit"
-                            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#0F388A] to-[#1D56C9] hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-900/20 transition cursor-pointer">
-                        Masuk →
-                    </button>
-                </div>
+                <button type="submit"
+                        class="w-full py-1.5 rounded-lg bg-gradient-to-r from-[#0F388A] to-[#1D5FD6] hover:opacity-95 text-white font-bold text-[10px] shadow transition cursor-pointer">
+                    Masuk &rarr;
+                </button>
             </form>
 
-            <!-- Tautan Register -->
-            @if (Route::has('register'))
-                <div class="mt-6 pt-5 border-t border-slate-100 text-center">
-                    <p class="text-xs text-slate-500">
-                        Belum punya akun?
-                        <a href="{{ route('register') }}"
-                           class="font-bold text-[#0F388A] hover:text-blue-600 underline underline-offset-2 transition">
-                            Daftar sekarang
-                        </a>
-                    </p>
-                </div>
+            @if (\Illuminate\Support\Facades\Route::has('register'))
+                <p class="mt-2.5 pt-2 border-t border-slate-100 text-center text-[9px] text-slate-500 leading-snug">
+                    Belum punya akun?
+                    <a href="{{ route('register') }}" class="font-bold text-[#0F388A] hover:underline">Daftar sekarang</a>
+                </p>
             @endif
         </div>
     </div>
