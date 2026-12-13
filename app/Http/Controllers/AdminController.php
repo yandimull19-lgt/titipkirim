@@ -15,12 +15,24 @@ class AdminController extends Controller
     }
 
     public function users()
-    {
-        $this->pastikanAdmin();
-        $pengguna = User::latest()->paginate(15);
+{
+    $this->pastikanAdmin();
 
-        return view('admin.users', compact('pengguna'));
-    }
+    $pengguna = User::latest()->paginate(15);
+
+    $totalPengguna = User::count();
+    $totalPengirim = User::where('role', 'pengirim')->count();
+    $totalTraveler = User::where('role', 'traveler')->count();
+    $totalAdmin = User::where('role', 'admin')->count();
+
+    return view('admin.users', compact(
+        'pengguna',
+        'totalPengguna',
+        'totalPengirim',
+        'totalTraveler',
+        'totalAdmin'
+    ));
+}
 
     public function updateUserRole(Request $request, User $user)
     {

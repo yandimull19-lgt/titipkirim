@@ -11,43 +11,8 @@ class TitipanController extends Controller
 {
             private function sinkronStatusOtomatis($titipans): void
     {
-        foreach ($titipans as $t) {
-            if (in_array($t->status, ['ditolak', 'dibatalkan', 'selesai'])) {
-                continue;
-            }
-            $perjalanan = $t->perjalanan;
-            $tgl = $perjalanan->tanggal_berangkat ?? null;
-            if (!$tgl) continue;
-
-            $jam = $perjalanan->jam_berangkat ?? '08:00:00';
-            $berangkat = \Carbon\Carbon::parse(\Carbon\Carbon::parse($tgl)->format('Y-m-d') . ' ' . $jam);
-
-            // Tentukan waktu tiba dari kolom tanggal_tiba/estimasi_tiba, atau default berdasarkan jarak kota
-            $tglTibaRaw = $perjalanan->tanggal_tiba ?? $perjalanan->estimasi_tiba ?? null;
-            if ($tglTibaRaw) {
-                $jamTiba = $perjalanan->jam_tiba ?? '15:00:00'; $tiba = \Carbon\Carbon::parse(\Carbon\Carbon::parse($tglTibaRaw)->format('Y-m-d') . ' ' . $jamTiba);
-                if ($tiba->lessThanOrEqualTo($berangkat)) {
-                    $tiba = $berangkat->copy()->addHours(6);
-                }
-            } else {
-                $tujuanLower = strtolower($perjalanan->kota_tujuan ?? '');
-                $jamTempuh = str_contains($tujuanLower, 'jakarta') || str_contains($tujuanLower, 'medan') ? 48 : 5;
-                $tiba = $berangkat->copy()->addHours($jamTempuh);
-            }
-
-            $statusBaru = match(true) {
-                now()->greaterThanOrEqualTo($tiba) => 'selesai',
-                now()->greaterThanOrEqualTo($berangkat) => 'dalam_perjalanan',
-                now()->greaterThanOrEqualTo($berangkat->copy()->subMinutes(45)) => 'dijemput',
-                now()->greaterThanOrEqualTo($berangkat->copy()->subHours(2)) => 'diterima',
-                default => 'menunggu',
-            };
-
-            $urutan = ['menunggu' => 1, 'diterima' => 2, 'dijemput' => 3, 'dalam_perjalanan' => 4, 'selesai' => 5];
-            if (($urutan[$statusBaru] ?? 1) > ($urutan[$t->status] ?? 1)) {
-                $t->update(['status' => $statusBaru]);
-            }
-        }
+        // Dinonaktifkan agar status titipan baru tetap 'menunggu' hingga diproses sesuai alur
+        return;
     }
 
     public function index()

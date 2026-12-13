@@ -128,28 +128,6 @@
                 $statusRaw = strtolower(str_replace('_', ' ', $titipan->status ?? 'menunggu'));
                 $isDitolak = in_array($statusRaw, ['ditolak', 'dibatalkan', 'cancelled', 'rejected']);
 
-                $waktuBuatAuto = $titipan->created_at ? \Carbon\Carbon::parse($titipan->created_at) : now();
-                $tglBerangkatAuto = !empty($titipan->perjalanan->tanggal_berangkat)
-                    ? \Carbon\Carbon::parse($titipan->perjalanan->tanggal_berangkat)
-                    : $waktuBuatAuto->copy();
-                $jamBerangkatAuto = !empty($titipan->perjalanan->jam_berangkat)
-                    ? \Carbon\Carbon::parse($titipan->perjalanan->jam_berangkat)->format('H:i')
-                    : '08:00';
-                $jadwalBerangkatAuto = \Carbon\Carbon::parse($tglBerangkatAuto->format('Y-m-d') . ' ' . $jamBerangkatAuto);
-
-                $stepAktif = 1;
-                if (!$isDitolak) {
-                    if (now()->greaterThanOrEqualTo($jadwalBerangkatAuto->copy()->addHours(3))) {
-                        $stepAktif = ($titipan->status === 'selesai' ? 5 : 4);
-                    } elseif (now()->greaterThanOrEqualTo($jadwalBerangkatAuto)) {
-                        $stepAktif = 4;
-                    } elseif (now()->greaterThanOrEqualTo($jadwalBerangkatAuto->copy()->subMinutes(45))) {
-                        $stepAktif = 3;
-                    } elseif (now()->greaterThanOrEqualTo($jadwalBerangkatAuto->copy()->subHours(2))) {
-                        $stepAktif = 2;
-                    }
-                }
-
                 $dbStep = match($statusRaw) {
                     'menunggu', 'pending' => 1,
                     'diterima', 'disetujui', 'accepted' => 2,
@@ -159,13 +137,7 @@
                     default => 1,
                 };
 
-                $stepAktif = $isDitolak ? 1 : max($dbStep, $stepAktif);
-
-                $statusKeyMap = [1 => 'menunggu', 2 => 'diterima', 3 => 'dijemput', 4 => 'dalam_perjalanan', 5 => 'selesai'];
-                if (!$isDitolak && $stepAktif > $dbStep && isset($statusKeyMap[$stepAktif])) {
-                    $titipan->update(['status' => $statusKeyMap[$stepAktif]]);
-                    $statusRaw = str_replace('_', ' ', $statusKeyMap[$stepAktif]);
-                }
+                $stepAktif = $isDitolak ? 1 : $dbStep;
 
                 // Persentase posisi kurir di peta berdasarkan tahap pengiriman
                 $progressRatio = match($stepAktif) {
@@ -512,15 +484,7 @@
                                         <span class="text-xs">{{ $step['label'] }}</span>
                                     </div>
                                 
-{{-- Form Penentuan Kos Jalan oleh Traveler --}}
-<div style="margin-top:8px;">
-    <form action="{{ url('/titipan/' . $titipan->id . '/kos-jalan') }}" method="POST" style="display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; background:#fffbeb; border:1px solid #f59e0b; padding:6px 10px; border-radius:8px;">
-        @csrf
-        <span style="font-size:0.75rem; font-weight:700; color:#92400e;">🛣️ Kos Jalan (Rp):</span>
-        <input type="number" name="kos_jalan" value="{{ $titipan->kos_jalan ?? 0 }}" min="0" step="1000" placeholder="Contoh: 15000" style="width:110px; padding:4px 8px; font-size:0.78rem; border:1px solid #d97706; border-radius:6px; background:#fff; color:#0f172a; font-weight:600;" required>
-        <button type="submit" style="background:#d97706; color:#fff; border:none; padding:5px 12px; border-radius:6px; font-size:0.75rem; font-weight:700; cursor:pointer;">Simpan Kos Jalan</button>
-    </form>
-</div>
+
 @endforeach
                             </div>
                         </div>

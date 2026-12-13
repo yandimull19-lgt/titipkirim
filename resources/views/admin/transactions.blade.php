@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Laporan Transaksi')
 
@@ -14,7 +14,7 @@
     <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold text-blue-100 mb-2">
-                <span>💳</span> Keuangan & Rekapitulasi Pembayaran
+                <span>ðŸ’³</span> Keuangan & Rekapitulasi Pembayaran
             </span>
             <h1 class="text-2xl font-extrabold tracking-tight">Laporan Transaksi & Pembayaran</h1>
             <p class="text-xs md:text-sm text-blue-100 mt-1">
@@ -35,7 +35,7 @@
     <div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-sm flex items-center justify-between">
         <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-2">
-                <span>✅</span> Sudah Terverifikasi
+                <span>âœ…</span> Sudah Terverifikasi
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Pembayaran Lunas</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-600 mt-1">
@@ -53,7 +53,7 @@
     <div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-sm flex items-center justify-between">
         <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-bold mb-2">
-                <span>⏳</span> Tagihan Berjalan
+                <span>â³</span> Tagihan Berjalan
             </span>
             <p class="text-xs font-semibold text-slate-500">Menunggu Pelunasan</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-amber-600 mt-1">
@@ -87,7 +87,8 @@
                     <th class="py-4 px-5">Traveler</th>
                     <th class="py-4 px-5">Nominal</th>
                     <th class="py-4 px-5">Metode</th>
-                    <th class="py-4 px-6 text-right">Status Pembayaran</th>
+                    <th class="py-4 px-5 text-center">Status Pembayaran</th>
+                    <th class="py-4 px-6 text-right">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-xs">
@@ -104,12 +105,12 @@
                             : '-';
                         $pengirimName = $trx->pengirim->name ?? $trx->user->name ?? '-';
                         $travelerName = $trx->perjalanan->user->name ?? $trx->perjalanan->traveler->name ?? '-';
-                        $nominal = $trx->biaya_pengiriman ?? $trx->total_biaya ?? $trx->nominal ?? 0;
+                        $nominal = ($trx->biaya_titip ?? $trx->biaya_pengiriman ?? $trx->total_biaya ?? $trx->nominal ?? 0) + ($trx->kos_jalan ?? 0);
                         $metode = $trx->metode_pembayaran ?? $trx->payment_method ?? null;
                     @endphp
                     <tr class="hover:bg-blue-50/30 transition">
                         <td class="py-4 px-6 whitespace-nowrap text-slate-600 font-semibold">
-                            📅 {{ $tanggalTrx }}
+                            ðŸ“… {{ $tanggalTrx }}
                         </td>
 
                         <td class="py-4 px-5 whitespace-nowrap">
@@ -141,16 +142,36 @@
                             @endif
                         </td>
 
-                        <td class="py-4 px-6 whitespace-nowrap text-right">
+                        <td class="py-4 px-5 whitespace-nowrap text-center">
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border {{ $badgeBayar }}">
                                 <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
                                 {{ $labelBayar }}
                             </span>
                         </td>
+
+                        <td class="py-4 px-6 whitespace-nowrap text-right">
+                            <button type="button"
+                                onclick="bukaKuitansiAdmin(this)"
+                                data-resi="#TK-{{ str_pad($trx->id, 5, '0', STR_PAD_LEFT) }}"
+                                data-tanggal="{{ $tanggalTrx }}"
+                                data-barang="{{ $trx->nama_barang ?? '-' }}"
+                                data-berat="{{ $trx->berat_kg ?? '-' }}"
+                                data-rute="{{ ($trx->perjalanan->kota_asal ?? 'Asal') . ' -> ' . ($trx->perjalanan->kota_tujuan ?? 'Tujuan') }}"
+                                data-pengirim="{{ $pengirimName }}"
+                                data-traveler="{{ $travelerName }}"
+                                data-penerima="{{ $trx->nama_penerima ?? '-' }}"
+                                data-nominal="Rp {{ number_format((float)$nominal, 0, ',', '.') }}"
+                                data-metode="{{ strtoupper($metode ?? 'Belum dipilih') }}"
+                                data-status="{{ $labelBayar }}"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white font-bold text-[11px] border border-slate-200 hover:border-blue-600 transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                <span>Kuitansi</span>
+                            </button>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="py-10 text-center text-slate-500">
+                        <td colspan="8" class="py-10 text-center text-slate-500">
                             Belum ada data transaksi pembayaran.
                         </td>
                     </tr>
@@ -165,4 +186,89 @@
         </div>
     @endif
 </div>
+
+<!-- Modal Kuitansi Transaksi Admin -->
+<div id="modalKuitansiAdmin" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-700 px-6 py-4 text-white flex items-center justify-between">
+            <div>
+                <p class="text-[11px] uppercase tracking-wider text-blue-200 font-bold">Bukti Transaksi TitipKirim</p>
+                <h3 class="text-lg font-extrabold" id="kuiResi">#TK-00000</h3>
+            </div>
+            <button type="button" onclick="tutupKuitansiAdmin()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">x</button>
+        </div>
+
+        <div class="p-6 space-y-3 text-xs text-slate-700">
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Tanggal Transaksi</span>
+                <span class="font-bold text-slate-800" id="kuiTanggal">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Barang & Berat</span>
+                <span class="font-bold text-slate-800" id="kuiBarang">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Rute Perjalanan</span>
+                <span class="font-bold text-slate-800" id="kuiRute">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Pengirim</span>
+                <span class="font-bold text-slate-800" id="kuiPengirim">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Traveler</span>
+                <span class="font-bold text-slate-800" id="kuiTraveler">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Penerima</span>
+                <span class="font-bold text-slate-800" id="kuiPenerima">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Metode Pembayaran</span>
+                <span class="font-bold text-blue-700" id="kuiMetode">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-400">Status Pelunasan</span>
+                <span class="font-bold text-emerald-700" id="kuiStatus">-</span>
+            </div>
+            <div class="mt-3 p-4 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-between">
+                <span class="font-bold text-slate-600">Total Pembayaran</span>
+                <span class="text-lg font-extrabold text-blue-700" id="kuiNominal">Rp 0</span>
+            </div>
+        </div>
+
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer">
+                Cetak Kuitansi
+            </button>
+            <button type="button" onclick="tutupKuitansiAdmin()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs cursor-pointer">
+                Tutup
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+function bukaKuitansiAdmin(btn) {
+    document.getElementById('kuiResi').textContent = btn.dataset.resi;
+    document.getElementById('kuiTanggal').textContent = btn.dataset.tanggal;
+    document.getElementById('kuiBarang').textContent = btn.dataset.barang + ' (' + btn.dataset.berat + ' kg)';
+    document.getElementById('kuiRute').textContent = btn.dataset.rute;
+    document.getElementById('kuiPengirim').textContent = btn.dataset.pengirim;
+    document.getElementById('kuiTraveler').textContent = btn.dataset.traveler;
+    document.getElementById('kuiPenerima').textContent = btn.dataset.penerima;
+    document.getElementById('kuiMetode').textContent = btn.dataset.metode;
+    document.getElementById('kuiStatus').textContent = btn.dataset.status;
+    document.getElementById('kuiNominal').textContent = btn.dataset.nominal;
+
+    const modal = document.getElementById('modalKuitansiAdmin');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+function tutupKuitansiAdmin() {
+    const modal = document.getElementById('modalKuitansiAdmin');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+</script>
 @endsection

@@ -1,0 +1,467 @@
+
+@extends('layouts.app')
+
+@section('title', 'Manajemen Pengguna')
+
+@section('content')
+
+@php
+    $daftarPengguna = $users ?? $penggunas ?? $pengguna ?? collect();
+
+    $dataUsers = $daftarPengguna instanceof
+        \Illuminate\Contracts\Pagination\Paginator
+        ? collect($daftarPengguna->items())
+        : collect($daftarPengguna);
+
+    $totalPengguna = method_exists($daftarPengguna, 'total')
+        ? $daftarPengguna->total()
+        : $dataUsers->count();
+
+    $totalPengirim = $dataUsers->where('role', 'pengirim')->count();
+    $totalTraveler = $dataUsers->where('role', 'traveler')->count();
+    $totalAdmin = $dataUsers->where('role', 'admin')->count();
+@endphp
+
+<style>
+    .user-page {
+        color: #172554;
+    }
+
+    .user-hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        padding: 38px;
+        color: white;
+        background: linear-gradient(115deg, #173b91, #2563eb, #4385f5);
+        box-shadow: 0 12px 30px rgba(37, 99, 235, .15);
+    }
+
+    .user-hero h1 {
+        font-size: 34px;
+        font-weight: 800;
+        margin: 20px 0 12px;
+    }
+
+    .user-hero p {
+        max-width: 620px;
+        line-height: 1.7;
+        color: #e0edff;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        padding: 9px 17px;
+        border-radius: 30px;
+        background: rgba(255,255,255,.17);
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .hero-box {
+        margin-top: 22px;
+        display: inline-block;
+        padding: 14px 22px;
+        border-radius: 15px;
+        background: rgba(255,255,255,.17);
+    }
+
+    .hero-illustration {
+        position: absolute;
+        right: 5%;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 115px;
+        opacity: .95;
+    }
+
+    .user-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin: 25px 0;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 23px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, .05);
+    }
+
+    .stat-card .number {
+        font-size: 34px;
+        font-weight: 800;
+        margin-top: 10px;
+    }
+
+    .stat-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+    }
+
+    .user-table-card {
+        background: white;
+        border-radius: 22px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, .05);
+    }
+
+    .user-search {
+        width: 100%;
+        max-width: 320px;
+        padding: 11px 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        outline: none;
+    }
+
+    .user-search:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+    }
+
+    .user-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 22px;
+    }
+
+    .user-table th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 12px;
+        text-transform: uppercase;
+        padding: 15px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .user-table td {
+        padding: 16px 15px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .user-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+
+    .role-select {
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        padding: 8px;
+        background: white;
+        font-size: 12px;
+    }
+
+    .save-role {
+        border: none;
+        background: #2563eb;
+        color: white;
+        padding: 9px 13px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .save-role:hover {
+        background: #1d4ed8;
+    }
+
+    .role-badge {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    @media(max-width: 900px) {
+        .user-stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero-illustration {
+            opacity: .18;
+            right: 10px;
+        }
+    }
+
+    @media(max-width: 600px) {
+        .user-hero {
+            padding: 25px;
+        }
+
+        .user-hero h1 {
+            font-size: 25px;
+        }
+
+        .user-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .user-table-card {
+            padding: 15px;
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<div class="user-page">
+
+    {{-- BANNER --}}
+    <div class="user-hero">
+        <span class="hero-tag">✦ PANEL ADMINISTRATOR</span>
+
+        <h1>Manajemen Pengguna</h1>
+
+        <p>
+            Kelola seluruh akun TitipKirim, pantau pengguna,
+            dan atur hak akses Pengirim, Traveler, serta Admin
+            dengan mudah dalam satu tempat.
+        </p>
+
+        <div class="hero-box">
+            <div style="font-size:13px;">👥 Total akun terdaftar</div>
+            <div style="font-size:25px;font-weight:800;">
+                {{ $totalPengguna }} Pengguna
+            </div>
+        </div>
+
+        <div class="hero-illustration">📦</div>
+    </div>
+
+    {{-- STATISTIK --}}
+    <div class="user-stats">
+
+        <div class="stat-card">
+            <div class="flex justify-between items-center">
+                <div>
+                    <div class="text-sm text-gray-500">Total Pengguna</div>
+                    <div class="number">{{ $totalPengguna }}</div>
+                    <div class="text-sm text-blue-600">Seluruh akun terdaftar</div>
+                </div>
+                <div class="stat-icon" style="background:#dbeafe;">👥</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="flex justify-between items-center">
+                <div>
+                    <div class="text-sm text-gray-500">Pengguna Pengirim</div>
+                    <div class="number">{{ $totalPengirim }}</div>
+                    <div class="text-sm text-green-600">Role Pengirim</div>
+                </div>
+                <div class="stat-icon" style="background:#d1fae5;">📦</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="flex justify-between items-center">
+                <div>
+                    <div class="text-sm text-gray-500">Pengguna Traveler</div>
+                    <div class="number">{{ $totalTraveler }}</div>
+                    <div class="text-sm text-orange-600">Role Traveler</div>
+                </div>
+                <div class="stat-icon" style="background:#ffedd5;">🚚</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="flex justify-between items-center">
+                <div>
+                    <div class="text-sm text-gray-500">Administrator</div>
+                    <div class="number">{{ $totalAdmin }}</div>
+                    <div class="text-sm text-purple-600">Role Admin</div>
+                </div>
+                <div class="stat-icon" style="background:#f3e8ff;">🛡️</div>
+            </div>
+        </div>
+
+    </div>
+
+    {{-- NOTIFIKASI --}}
+    @if(session('success'))
+        <div class="mb-4 rounded-xl bg-green-100 text-green-700 p-4">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="mb-4 rounded-xl bg-red-100 text-red-700 p-4">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    {{-- TABEL PENGGUNA --}}
+    <div class="user-table-card">
+
+        <div class="flex flex-wrap justify-between items-center gap-4">
+            <div>
+                <h2 class="text-xl font-bold text-gray-800">
+                    Daftar Pengguna
+                </h2>
+                <p class="text-sm text-gray-500 mt-1">
+                    Informasi akun dan pengaturan hak akses pengguna.
+                </p>
+            </div>
+
+            <input
+                type="text"
+                id="searchUser"
+                class="user-search"
+                placeholder="🔍 Cari nama atau email pengguna..."
+            >
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>Pengguna</th>
+                        <th>Email</th>
+                        <th>No. HP</th>
+                        <th>Peran Saat Ini</th>
+                        <th>Ubah Peran</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTableBody">
+                    @forelse($dataUsers as $user)
+
+                        @php
+                            $nama = $user->name ?? 'Pengguna';
+                            $email = $user->email ?? '-';
+                            $telepon = $user->phone
+                                ?? $user->no_hp
+                                ?? $user->nomor_hp
+                                ?? '-';
+                            $role = $user->role ?? 'pengirim';
+                        @endphp
+
+                        <tr class="user-row">
+                            <td>
+                                <div class="flex items-center gap-3">
+                                    <div class="user-avatar">
+                                        {{ strtoupper(substr($nama, 0, 1)) }}
+                                    </div>
+
+                                    <div>
+                                        <div class="font-bold text-gray-800 user-name">
+                                            {{ $nama }}
+                                        </div>
+                                        <div class="text-xs text-gray-400">
+                                            ID: {{ $user->id }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="user-email">{{ $email }}</td>
+
+                            <td>{{ $telepon }}</td>
+
+                            <td>
+                                <span class="role-badge">
+                                    {{ ucfirst($role) }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <form
+                                    action="{{ route('admin.users.role', $user->id) }}"
+                                    method="POST"
+                                    class="flex items-center gap-2"
+                                >
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <select name="role" class="role-select">
+                                        <option value="pengirim"
+                                            {{ $role == 'pengirim' ? 'selected' : '' }}>
+                                            Pengirim
+                                        </option>
+
+                                        <option value="traveler"
+                                            {{ $role == 'traveler' ? 'selected' : '' }}>
+                                            Traveler
+                                        </option>
+
+                                        <option value="admin"
+                                            {{ $role == 'admin' ? 'selected' : '' }}>
+                                            Admin
+                                        </option>
+                                    </select>
+
+                                    <button type="submit" class="save-role">
+                                        Simpan
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center text-gray-500 py-8">
+                                Belum ada data pengguna.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        {{-- PAGINATION --}}
+        @if(method_exists($daftarPengguna, 'links'))
+            <div class="mt-5">
+                {{ $daftarPengguna->links() }}
+            </div>
+        @endif
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('searchUser');
+
+        searchInput.addEventListener('input', function () {
+            const keyword = this.value.toLowerCase();
+
+            document.querySelectorAll('.user-row').forEach(function (row) {
+                const name = row.querySelector('.user-name')
+                    ?.textContent.toLowerCase() ?? '';
+
+                const email = row.querySelector('.user-email')
+                    ?.textContent.toLowerCase() ?? '';
+
+                row.style.display =
+                    name.includes(keyword) || email.includes(keyword)
+                    ? ''
+                    : 'none';
+            });
+        });
+    });
+</script>
+
+@endsection
