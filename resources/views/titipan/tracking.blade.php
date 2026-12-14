@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Status & Pelacakan Barang')
 
@@ -49,23 +49,44 @@
 </style>
 
 <!-- Header Halaman -->
-<div class="rounded-3xl bg-gradient-to-r from-[#0F388A] via-[#1D56C9] to-[#4A89F3] p-6 md:p-7 text-white relative overflow-hidden shadow-lg shadow-blue-900/15 mb-6">
-    <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold text-blue-100 mb-2">
-                <span>📍</span> Monitoring Peta & Estimasi Tiba Real-Time
-            </span>
-            <h1 class="text-2xl font-extrabold tracking-tight">Status & Pelacakan Barang</h1>
-            <p class="text-xs md:text-sm text-blue-100 mt-1">
-                Pantau posisi perjalanan traveler di peta, estimasi tanggal tiba, serta riwayat waktu pengiriman barang titipanmu.
-            </p>
-        </div>
+<div class="rounded-3xl bg-gradient-to-r from-[#082F8A] via-[#1356CE] to-[#287DF4] text-white relative overflow-hidden shadow-lg shadow-blue-900/15 mb-6 min-h-[225px] flex items-center">
+    <!-- Gradasi penutup halus di sisi kiri -->
+    <div class="hidden lg:block absolute inset-y-0 left-0 w-[48%] bg-gradient-to-r from-[#082F8A] via-[#1356CE]/85 to-transparent z-15 pointer-events-none"></div>
+    <!-- Penutup celah tipis di bagian atas & bawah -->
+    <div class="hidden lg:block absolute inset-x-0 top-0 h-7 bg-gradient-to-b from-[#082F8A]/90 via-[#1356CE]/35 to-transparent z-15 pointer-events-none"></div>
+    <div class="hidden lg:block absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-[#1356CE]/80 via-[#287DF4]/25 to-transparent z-15 pointer-events-none"></div>
 
-        <a href="{{ route('perjalanan.index') }}"
-           class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs shadow-md transition inline-flex items-center gap-2 self-start md:self-auto">
-            <span>+</span>
-            <span>Titip Barang Baru</span>
-        </a>
+    <!-- Konten Kiri (Teks & Tombol Utama) -->
+    <div class="relative z-20 p-6 md:p-8 max-w-xl">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-semibold text-blue-50 mb-3 border border-white/15">
+            <span>&#128205;</span>
+            <span>Monitoring Peta &amp; Estimasi Tiba Real-Time</span>
+        </span>
+        <h1 class="text-2xl md:text-[32px] font-extrabold tracking-tight leading-tight">
+            Status &amp; <span class="text-amber-300">Pelacakan Barang</span>
+        </h1>
+        <p class="text-xs md:text-sm text-blue-100 mt-2 leading-relaxed">
+            Pantau posisi perjalanan traveler di peta, estimasi tanggal tiba, serta riwayat waktu pengiriman barang titipanmu dengan mudah dan cepat.
+        </p>
+
+        <div class="mt-5">
+            <a href="{{ route('perjalanan.index') }}"
+               class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-md shadow-amber-950/25 transition inline-flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-slate-950 text-amber-400 flex items-center justify-center text-[11px] font-black">+</span>
+                <span>Titip Barang Baru</span>
+                <span>&rarr;</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Ilustrasi Kanan Rapi Atas-Bawah -->
+    <div class="hidden lg:block absolute right-0 bottom-0 top-0 w-[64%] overflow-hidden pointer-events-none select-none z-10">
+        @if(file_exists(public_path('images/banner-pelacakan.png')))
+            <img src="{{ asset('images/banner-pelacakan.png') }}?v={{ filemtime(public_path('images/banner-pelacakan.png')) }}"
+                 alt="Ilustrasi Pelacakan TitipKirim"
+                 class="w-full h-full object-cover object-[84%_56%] scale-[1.42] origin-center"
+                 style="-webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 18%, rgba(0,0,0,0.35) 32%, rgba(0,0,0,0.8) 46%, black 58%); mask-image: linear-gradient(to right, transparent 0%, transparent 18%, rgba(0,0,0,0.35) 32%, rgba(0,0,0,0.8) 46%, black 58%);">
+        @endif
     </div>
 </div>
 
@@ -248,40 +269,42 @@
             @endphp
 
             <div class="bg-white rounded-3xl border border-slate-200/70 shadow-sm hover:shadow-md transition overflow-hidden">
-                <!-- Banner Estimasi Tiba ala Shopee -->
+                <!-- Banner Estimasi Tiba & Resi -->
                 @if(!$isDitolak)
-                    <div class="px-6 py-3.5 {{ $stepAktif === 5 ? 'bg-emerald-600' : 'bg-gradient-to-r from-teal-600 to-emerald-600' }} text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-lg">{{ $stepAktif === 5 ? '🎉' : '🚚' }}</span>
+                    <div class="px-6 py-4 {{ $stepAktif === 5 ? 'bg-emerald-600' : 'bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700' }} text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center text-lg shrink-0">
+                                {{ $stepAktif === 5 ? '🎉' : '🚚' }}
+                            </div>
                             <div>
                                 <p class="text-xs md:text-sm font-extrabold tracking-tight">
                                     @if($stepAktif === 5)
-                                        Pesanan Selesai • Diterima pada {{ $waktuSampai->format('d M Y, H:i') }} WIB
+                                        Pesanan Selesai &bull; Diterima pada {{ $waktuSampai->format('d M Y, H:i') }} WIB
                                     @else
                                         Estimasi barang tiba: {{ $rentangEstimasi }}
                                     @endif
                                 </p>
-                                <p class="text-[11px] text-emerald-100">
+                                <p class="text-[11px] text-emerald-100 mt-0.5">
                                     {{ $statusPetaLabel }}
                                 </p>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2">
-                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold">
                                 <span>Resi: {{ $kodeResi }}</span>
                                 <button type="button"
                                         onclick="salinResi('{{ $kodeResi }}', this)"
                                         title="Salin Nomor Resi"
-                                        class="ml-1 px-2 py-0.5 rounded-full bg-white/20 hover:bg-white text-white hover:text-teal-800 text-[10px] font-extrabold transition cursor-pointer inline-flex items-center gap-1">
+                                        class="px-2.5 py-0.5 rounded-full bg-white/25 hover:bg-white text-white hover:text-teal-800 text-[10px] font-extrabold transition cursor-pointer inline-flex items-center gap-1">
                                     <span>&#128203;</span>
                                     <span>Salin</span>
                                 </button>
                             </div>
-                            @if($stepAktif === 5 && empty($titipan->rating) && auth()->id() ===$titipan->pengirim_id)
+                            @if($stepAktif === 5 && empty($titipan->rating) && auth()->id() === $titipan->pengirim_id)
                                 <a href="{{ route('titipan.index') }}"
-                                   class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-extrabold transition">
-                                    ★ Nilai Traveler
+                                   class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-extrabold shadow-xs transition">
+                                    &#9733; Nilai Traveler
                                 </a>
                             @endif
                         </div>
@@ -289,11 +312,11 @@
                 @endif
 
                 <div class="p-6 md:p-7">
-                    <!-- Peta Live Rute Perjalanan Traveler ala Shopee -->
+                    <!-- Peta Live Rute Perjalanan Traveler -->
                     @if(!$isDitolak)
-                        <div class="mb-6 rounded-2xl overflow-hidden border border-slate-200 shadow-xs relative bg-slate-100">
+                        <div class="mb-6 rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs bg-slate-100">
                             <div id="map-titipan-{{ $titipan->id }}"
-                                 class="w-full h-40 md:h-44 z-10"
+                                 class="w-full h-44 md:h-48 z-10"
                                  data-asal="{{ $kotaAsal }}"
                                  data-tujuan="{{ $kotaTujuan }}"
                                  data-progress="{{ $progressRatio }}"
@@ -301,21 +324,25 @@
                                  data-status="{{ $statusPetaLabel }}">
                             </div>
 
-                            <!-- Kartu Melayang Info Rute di Bawah Peta -->
-                            <div class="bg-white/95 backdrop-blur-xs px-4 py-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+                            <!-- Info Ringkas Rute & Progres Peta -->
+                            <div class="bg-white px-4 py-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs">
                                 <div class="flex items-center gap-2.5">
-                                    <span class="inline-flex items-center gap-1 font-bold text-[#0F388A]">
+                                    <span class="inline-flex items-center gap-1.5 font-bold text-[#0F388A]">
                                         <span class="w-2.5 h-2.5 rounded-full bg-[#0F388A] inline-block"></span>
                                         {{ $kotaAsal }}
                                     </span>
-                                    <span class="text-slate-400 font-bold">➔</span>
-                                    <span class="inline-flex items-center gap-1 font-bold text-[#EE4D2D]">
+                                    <span class="text-slate-400 font-bold">&rarr;</span>
+                                    <span class="inline-flex items-center gap-1.5 font-bold text-[#EE4D2D]">
                                         <span class="w-2.5 h-2.5 rounded-full bg-[#EE4D2D] inline-block"></span>
                                         {{ $kotaTujuan }}
                                     </span>
                                 </div>
-                                <div class="text-[11px] font-semibold text-slate-600">
-                                    Kurir Traveler: <strong class="text-slate-800">{{ $namaTraveler }}</strong> • Progres Peta: <strong class="text-blue-700">{{ (int)($progressRatio * 100) }}%</strong>
+                                <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-600">
+                                    <span>Kurir Traveler: <strong class="text-slate-800">{{ $namaTraveler }}</strong></span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-bold">
+                                        Progres Peta: {{ (int)($progressRatio * 100) }}%
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -727,3 +754,33 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <script>setInterval(() => { if (!document.hidden) window.location.reload(); }, 15000);</script>
 @endsection
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
