@@ -62,7 +62,33 @@ class PerjalananController extends Controller
             $asalVal = $request->input('kota_asal') ?? $request->input('asal') ?? '-';
             $tujuanVal = $request->input('kota_tujuan') ?? $request->input('tujuan') ?? '-';
             $beratVal = floatval($request->input('berat') ?? $request->input('berat_kg') ?? $request->input('estimasi_berat') ?? 1) ?: 1;
-            $tarifDasar = (int) ($request->input('tarif_dasar_pengirim') ?? 0) ?: (int) round($beratVal * 15000);
+            $normAsal = strtolower(trim((string) $asalVal));
+            $normTujuan = strtolower(trim((string) $tujuanVal));
+            $pairKey = ($normAsal <= $normTujuan) ? ($normAsal . '|' . $normTujuan) : ($normTujuan . '|' . $normAsal);
+
+            // Master jarak & tarif per rute kota (bolak-balik): [jarak_km, tarif_dasar_rute, tarif_per_km, tarif_per_kg]
+            $routeMatrix = [
+                'batusangkar|padang'         => [95,  10000, 150, 4000],
+                'batusangkar|payakumbuh'     => [45,  8000,  150, 3500],
+                'padang|payakumbuh'          => [125, 12000, 150, 4500],
+                'batusangkar|bukittinggi'    => [48,  8000,  150, 3500],
+                'bukittinggi|padang'         => [90,  10000, 150, 4000],
+                'batusangkar|solok'          => [65,  9000,  150, 3500],
+                'batusangkar|padang panjang' => [22,  7000,  150, 3000],
+                'jakarta|bandung'            => [150, 15000, 150, 5000],
+            ];
+
+            if (isset($routeMatrix[$pairKey])) {
+                [$jarakKm, $baseTarif, $tarifPerKm, $tarifPerKg] = $routeMatrix[$pairKey];
+            } else {
+                $jarakKm = ($normAsal !== '' && $normTujuan !== '' && $normAsal !== $normTujuan) ? 50 : 15;
+                $baseTarif = 8000;
+                $tarifPerKm = 150;
+                $tarifPerKg = 4000;
+            }
+
+            $rawTarif = $baseTarif + ($jarakKm * $tarifPerKm) + ($beratVal * $tarifPerKg);
+            $tarifDasar = max(15000, (int) (round($rawTarif / 500) * 500));
 
             if (in_array('asal', $tCols)) $tData['asal'] = $asalVal;
             if (in_array('kota_asal', $tCols)) $tData['kota_asal'] = $asalVal;

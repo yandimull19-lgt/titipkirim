@@ -170,11 +170,11 @@
                 <label style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Estimasi Berat (Kg) *</label>
                 <input type="number" name="berat_kg" value="2" min="1" required style="width:100%; padding:0.65rem 0.85rem; border-radius:0.75rem; border:1px solid #cbd5e1; background:#fff; font-size:0.875rem;">
 <div class="mt-3">
-    <label class="block text-xs font-bold text-slate-700 mb-1">Tarif Dasar Pengirim (Rp) — <span class="text-blue-600">Tentukan Langsung</span></label>
-    <input type="number" name="tarif_dasar_pengirim" min="5000" step="1000" value="30000" required
-        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
-        placeholder="Contoh: 35000">
-    <p class="text-[11px] text-slate-500 mt-1">Nominal ongkos dasar yang Anda ajukan langsung untuk pengiriman barang ini (di luar Kos Jalan Kurir).</p>
+    <label class="block text-xs font-bold text-slate-700 mb-1">Tarif Dasar Pengirim (Rp) — <span class="text-blue-600">Otomatis (Jarak + Berat)</span></label>
+    <input type="number" id="tarif_dasar_pengirim" name="tarif_dasar_pengirim" min="15000" step="500" value="32500" readonly required
+        class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:outline-none"
+        placeholder="Otomatis terhitung">
+    <p id="info_tarif_otomatis" class="text-[11px] text-slate-500 mt-1">Tarif dihitung otomatis dari jarak rute (km) dan estimasi berat barang (kg), di luar Kos Jalan Kurir.</p>
 </div>
             </div>
             <div>
@@ -310,3 +310,56 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 @endsection
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const asalEl = document.querySelector('input[name="kota_asal"], select[name="kota_asal"]');
+    const tujuanEl = document.querySelector('input[name="kota_tujuan"], select[name="kota_tujuan"]');
+    const beratEl = document.querySelector('input[name="berat_kg"]');
+    const tarifEl = document.getElementById('tarif_dasar_pengirim');
+    const infoEl = document.getElementById('info_tarif_otomatis');
+
+    if (!asalEl || !tujuanEl || !beratEl || !tarifEl) return;
+
+    const routeMatrix = {
+        'batusangkar|padang':         { km: 95,  base: 10000, perKm: 150, perKg: 4000 },
+        'batusangkar|payakumbuh':     { km: 45,  base: 8000,  perKm: 150, perKg: 3500 },
+        'padang|payakumbuh':          { km: 125, base: 12000, perKm: 150, perKg: 4500 },
+        'batusangkar|bukittinggi':    { km: 48,  base: 8000,  perKm: 150, perKg: 3500 },
+        'bukittinggi|padang':         { km: 90,  base: 10000, perKm: 150, perKg: 4000 },
+        'batusangkar|solok':          { km: 65,  base: 9000,  perKm: 150, perKg: 3500 },
+        'batusangkar|padang panjang': { km: 22,  base: 7000,  perKm: 150, perKg: 3000 },
+        'jakarta|bandung':            { km: 150, base: 15000, perKm: 150, perKg: 5000 }
+    };
+
+    function hitungOtomatis() {
+        const a = (asalEl.value || '').trim().toLowerCase();
+        const t = (tujuanEl.value || '').trim().toLowerCase();
+        const kg = Math.max(0.5, parseFloat(beratEl.value || '1') || 1);
+
+        const key = (a <= t) ? `${a}|${t}` : `${t}|${a}`;
+        const r = routeMatrix[key] || {
+            km: (a && t && a !== t) ? 50 : 15,
+            base: 8000,
+            perKm: 150,
+            perKg: 4000
+        };
+
+        const raw = r.base + (r.km * r.perKm) + (kg * r.perKg);
+        const total = Math.max(15000, Math.round(raw / 500) * 500);
+        tarifEl.value = total;
+
+        if (infoEl) {
+            const labelRute = (a && t) ? `${asalEl.value} ↔ ${tujuanEl.value}` : 'rute standar';
+            infoEl.textContent = `${labelRute} (~${r.km} km, ${kg} kg): dasar Rp ${r.base.toLocaleString('id-ID')} + jarak Rp ${(r.km * r.perKm).toLocaleString('id-ID')} + berat Rp ${r.perKg.toLocaleString('id-ID')}/kg.`;
+        }
+    }
+
+    ['input', 'change'].forEach(evt => {
+        asalEl.addEventListener(evt, hitungOtomatis);
+        tujuanEl.addEventListener(evt, hitungOtomatis);
+        beratEl.addEventListener(evt, hitungOtomatis);
+    });
+
+    hitungOtomatis();
+});
+</script>
