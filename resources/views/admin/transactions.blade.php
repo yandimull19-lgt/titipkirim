@@ -1,8 +1,10 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Laporan Transaksi')
 
 @section('content')
+<div class="mb-4 flex justify-end"><!-- TK_EXPORT_EXCEL -->
+<a href="{{ route('admin.transactions.export.excel') }}" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition inline-flex items-center gap-2">Export Excel</a></div>
 @php
     $daftarTransaksi = $transaksis ?? $transactions ?? $titipans ?? collect();
     $totalLunas = $totalLunas ?? $totalPaid ?? $daftarTransaksi->whereIn('status_pembayaran', ['dibayar', 'lunas', 'paid'])->sum('biaya_pengiriman');

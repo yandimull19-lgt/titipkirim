@@ -3,6 +3,9 @@
 @section('title', 'Riwayat & Data Titipan')
 
 @section('content')
+<div class="mb-4 flex justify-end"><!-- TK_EXPORT_PDF -->
+<a href="{{ route('admin.shipments.export.pdf') }}" target="_blank" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow transition inline-flex items-center gap-2">Export PDF</a>
+</div>
 <!-- Header Halaman -->
 <div class="rounded-3xl bg-gradient-to-r from-[#0F388A] via-[#1D56C9] to-[#4A89F3] p-6 md:p-7 text-white relative overflow-hidden shadow-lg shadow-blue-900/15 mb-6">
     <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">

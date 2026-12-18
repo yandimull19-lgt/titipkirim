@@ -3,6 +3,9 @@
 @section('title', 'Manajemen Pengguna')
 
 @section('content')
+<div class="mb-4 flex justify-end"><!-- TK_EXPORT_PDF -->
+<a href="{{ route('admin.users.export.pdf') }}" target="_blank" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow transition inline-flex items-center gap-2">Export PDF</a>
+</div>
 @php
     $daftarPengguna = $users ?? $penggunas ?? $pengguna ?? collect();
     $totalPengguna = method_exists($daftarPengguna, 'total') ? $daftarPengguna->total() : $daftarPengguna->count();

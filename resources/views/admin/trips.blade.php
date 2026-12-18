@@ -3,6 +3,9 @@
 @section('title', 'Manajemen Perjalanan')
 
 @section('content')
+<div class="mb-4 flex justify-end"><!-- TK_EXPORT_PDF -->
+<a href="{{ route('admin.trips.export.pdf') }}" target="_blank" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow transition inline-flex items-center gap-2">Export PDF</a>
+</div>
 @php
     $daftarPerjalanan = $perjalanans ?? $trips ?? collect();
     $totalPerjalanan = method_exists($daftarPerjalanan, 'total') ? $daftarPerjalanan->total() : $daftarPerjalanan->count();

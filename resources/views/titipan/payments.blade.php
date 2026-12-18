@@ -3,6 +3,8 @@
 @section('title', 'Pembayaran Titipan')
 
 @section('content')
+<div class="mb-4 flex justify-end"><!-- TK_EXPORT_EXCEL -->
+<a href="{{ route('admin.transactions.export.excel') }}" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition inline-flex items-center gap-2">Export Excel</a></div>
 @php
     $daftarTitipan = $titipans ?? collect();
     $belumBayarList = $daftarTitipan->whereNotIn('status_pembayaran', ['dibayar', 'lunas', 'paid']);
@@ -234,7 +236,7 @@
                 <div style="font-weight:800; font-size:1rem;">✏️ Edit Pembayaran Titipan</div>
                 <div id="editPaySubtitle" style="font-size:0.78rem; color:#dbeafe;">Ubah metode atau nominal</div>
             </div>
-            <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;" data-id="{{ $item->id }}" data-barang="{{ $item->nama_barang ?? $item->barang ?? "Paket Titipan" }}" data-penerima="{{ $item->nama_penerima ?? $item->penerima ?? "Penerima Paket" }}" data-traveler="{{ $item->perjalanan->traveler->name ?? $item->traveler->name ?? "Traveler TitipKirim" }}" data-rute="{{ ($item->perjalanan->kota_asal ?? $item->asal ?? "") . " → " . ($item->perjalanan->kota_tujuan ?? $item->tujuan ?? "") }}" data-berat="{{ floatval($item->berat ?? $item->berat_kg ?? 1) ?: 1 }}" data-kosjalan="{{ (int) ($item->kos_jalan ?? 0) }}">✕</button>
+            <button type="button" onclick="document.getElementById('modalEditPembayaran').style.display='none'" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:9999px; cursor:pointer; font-weight:bold;">✕</button>
         </div>
         <form id="formEditPembayaran" method="POST" action="" style="padding:1.25rem; display:flex; flex-direction:column; gap:0.85rem;">
             @csrf

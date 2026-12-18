@@ -52,6 +52,10 @@ Route::middleware('auth')->group(function () {
         Route::patch('/pengguna/{user}/role', [AdminController::class, 'updateUserRole'])->name('users.role');
         Route::get('/perjalanan', [AdminController::class, 'trips'])->name('trips');
         Route::get('/titipan', [AdminController::class, 'shipments'])->name('shipments');
+        Route::get('/pengguna/export-pdf', [AdminController::class, 'exportUsersPdf'])->name('users.export.pdf');
+        Route::get('/perjalanan/export-pdf', [AdminController::class, 'exportTripsPdf'])->name('trips.export.pdf');
+        Route::get('/titipan/export-pdf', [AdminController::class, 'exportShipmentsPdf'])->name('shipments.export.pdf');
+        Route::get('/transaksi/export-excel', [AdminController::class, 'exportTransactionsExcel'])->name('transactions.export.excel');
         Route::get('/transaksi', [AdminController::class, 'transactions'])->name('transactions');
     });
 
