@@ -16,7 +16,7 @@
     <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold text-blue-100 mb-2">
-                <span>ðŸ’³</span> Keuangan & Rekapitulasi Pembayaran
+                <span>💳</span> Keuangan & Rekapitulasi Pembayaran
             </span>
             <h1 class="text-2xl font-extrabold tracking-tight">Laporan Transaksi & Pembayaran</h1>
             <p class="text-xs md:text-sm text-blue-100 mt-1">
@@ -37,7 +37,7 @@
     <div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-sm flex items-center justify-between">
         <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-2">
-                <span>âœ…</span> Sudah Terverifikasi
+                <span>✓</span> Sudah Terverifikasi
             </span>
             <p class="text-xs font-semibold text-slate-500">Total Pembayaran Lunas</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-600 mt-1">
@@ -55,7 +55,7 @@
     <div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-sm flex items-center justify-between">
         <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-bold mb-2">
-                <span>â³</span> Tagihan Berjalan
+                <span>⏳</span> Tagihan Berjalan
             </span>
             <p class="text-xs font-semibold text-slate-500">Menunggu Pelunasan</p>
             <h2 class="text-2xl md:text-3xl font-extrabold text-amber-600 mt-1">

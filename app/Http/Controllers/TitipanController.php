@@ -242,4 +242,16 @@ class TitipanController extends Controller
 
         return back()->with('success', 'Data titipan berhasil dihapus.');
     }
+
+    public function exportMasukPdf()
+    {
+        $userId = auth()->id();
+        $titipanMasuk = \App\Models\Titipan::with(['pengirim', 'perjalanan'])
+            ->whereHas('perjalanan', function ($q) use ($userId) {
+                $q->where('user_id', $userId);
+            })
+            ->latest()
+            ->get();
+        return view('titipan.masuk-pdf', compact('titipanMasuk'));
+    }
 }

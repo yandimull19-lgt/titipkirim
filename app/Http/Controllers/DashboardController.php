@@ -11,7 +11,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $totalOngkos = Titipan::sum('total_biaya');
+        $totalOngkos = Titipan::sum('biaya_titip');
         $totalPaket = Titipan::count();
         $travelerAktif = Perjalanan::count();
 
@@ -40,7 +40,7 @@ class DashboardController extends Controller
             ->latest()
             ->get();
         $perjalananSaya = Perjalanan::with('traveler')
-            ->where('traveler_id', auth()->id())
+            ->where('user_id', auth()->id())
             ->latest()
             ->get();
 

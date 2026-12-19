@@ -35,7 +35,8 @@
             <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-sm">&#128203;</span>
             <h2 class="text-sm md:text-base font-extrabold text-slate-800">Daftar Permintaan Titipan pada Jadwal Rute Anda</h2>
         </div>
-        <span class="text-xs font-bold text-slate-500">Menampilkan {{ $titipans->count() }} data</span>
+        <span class="text-xs font-bold text-slate-500">Menampilkan {{ $titipans->count() }} data
+            <a href="{{ route('titipan.masuk.export.pdf') }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700">Export PDF</a></span>
     </div>
 
     <div class="overflow-x-auto">

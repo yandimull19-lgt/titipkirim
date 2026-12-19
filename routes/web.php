@@ -43,6 +43,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/perjalanan/{perjalanan}', [PerjalananController::class, 'update'])->name('perjalanan.update');
     Route::delete('/perjalanan/{perjalanan}', [PerjalananController::class, 'destroy'])->name('perjalanan.destroy');
     Route::get('/titipan-masuk', [TitipanController::class, 'incoming'])->name('titipan.incoming');
+    Route::get('/titipan-masuk/export-pdf', [TitipanController::class, 'exportMasukPdf'])->name('titipan.masuk.export.pdf');
     Route::get('/update-pengiriman', [TitipanController::class, 'deliveryUpdates'])->name('titipan.updates');
     Route::patch('/titipan/{titipan}/status', [TitipanController::class, 'updateStatus'])->name('titipan.status');
 
